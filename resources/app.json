@@ -18,7 +18,7 @@
     "minHeight": 480
   },
   "updater": {
-    "pubkey": "",
+    "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IEE2RjI2MjYxNjY5ODI0NUMKUldSY0pKaG1ZV0x5cHEyMlpUWExIR1ZmREdsZHRZVndWS1lGUWowQTFoS0FSNWpCWkYzK0pKekYK",
     "pqPubkeys": [],
     "pqRequired": false
   }
