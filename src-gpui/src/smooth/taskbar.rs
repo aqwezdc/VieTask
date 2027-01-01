@@ -397,9 +397,20 @@ mod tests {
             keeper.keep(Taskbar::Clear, true);
             std::thread::sleep(Duration::from_millis(200));
         }
-        println!("width {} at {}", keeper.width, lies());
-        assert!(keeper.width > 0 && lies() > 0);
+        let (place, _) = buttons().unwrap();
+        println!(
+            "room {:?}, buttons {}, at {}",
+            rect(place),
+            keeper.width,
+            lies()
+        );
+        assert!(keeper.width > 0);
         assert_eq!(lies(), keeper.at);
+        // The middle of a small display may lie before the room there is;
+        // the buttons move all the same.
+        keeper.slide(60);
+        std::thread::sleep(Duration::from_millis(300));
+        assert_eq!(lies(), 60);
         keeper.keep(Taskbar::Own, false);
         std::thread::sleep(Duration::from_millis(500));
         assert_eq!(lies(), 0);
