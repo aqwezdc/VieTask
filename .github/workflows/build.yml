@@ -116,6 +116,9 @@ jobs:
       - name: Chụp với dữ liệu thật
         if: success() || failure()
         run: node scripts/ui-shots.mjs viettask-live tools/window-probe/steps/viettask-live.json --executable staged/VietTask-portable.exe --language vi-VN
+      - name: Chi tiết các chỗ cần xem lại
+        if: success() || failure()
+        run: Get-ChildItem target/native-validation/*/findings.json | ForEach-Object { $_.FullName; Get-Content $_.FullName -Encoding utf8 }
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: success() || failure()
         with:

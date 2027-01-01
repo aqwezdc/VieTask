@@ -33,7 +33,7 @@
   },
   "search": "Tìm theo tên, nhà phát hành hoặc lệnh",
   "column": {
-    "publisher": "Nhà phát hành",
+    "publisher": "Hãng",
     "location": "Vị trí",
     "trigger": "Thời điểm chạy"
   },
