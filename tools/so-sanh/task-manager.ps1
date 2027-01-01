@@ -13,6 +13,8 @@ $ErrorActionPreference = "Stop"
 $cores = [Environment]::ProcessorCount
 Add-Type -Namespace SoSanh -Name User32 -MemberDefinition @'
 [DllImport("user32.dll")] public static extern bool ShowWindowAsync(System.IntPtr window, int how);
+[DllImport("user32.dll")] public static extern bool SetForegroundWindow(System.IntPtr window);
+[DllImport("user32.dll")] public static extern System.IntPtr GetForegroundWindow();
 '@
 
 # Bộ nhớ riêng đang nằm trong RAM (cột "Memory" của Task Manager), cả các tiến
@@ -54,6 +56,7 @@ function Measure-App([string] $name, [string] $exe) {
     Start-Sleep -Milliseconds 10
   }
   $opened = $clock.ElapsedMilliseconds
+  [void][SoSanh.User32]::SetForegroundWindow($process.MainWindowHandle)
   Start-Sleep $Settle
   $ids = Get-Family $process.Id
   $open = Measure-Phase $ids
@@ -82,6 +85,19 @@ if ($first.MainWindowHandle -ne 0) {
   $more = & $find "More details"
   if ($more) { $more.GetCurrentPattern([Windows.Automation.InvokePattern]::Pattern).Invoke(); Start-Sleep 3 }
   "Task Manager bản đầy đủ: $([bool](& $find 'Fewer details'))"
+  # Nó có đang cập nhật không: đọc các con số hai lần, rồi đo CPU khi ở trước
+  # và khi bị che.
+  $read = { @($window.FindAll("Descendants", [Windows.Automation.Condition]::TrueCondition) | ForEach-Object { $_.Current.Name } | Where-Object { $_ -match "[0-9][.,0-9]* ?(%|MB)" } | Select-Object -First 14) -join " | " }
+  & $read; Start-Sleep 4; & $read
+  foreach ($front in $true, $false) {
+    if ($front) { [void][SoSanh.User32]::SetForegroundWindow($first.MainWindowHandle) }
+    $before = (Get-Process -Id $first.Id).TotalProcessorTime.TotalMilliseconds
+    $raw = (Get-CimInstance Win32_PerfRawData_PerfProc_Process -Filter "IDProcess=$($first.Id)").PercentProcessorTime
+    Start-Sleep 10
+    $after = (Get-Process -Id $first.Id).TotalProcessorTime.TotalMilliseconds
+    $raw = (Get-CimInstance Win32_PerfRawData_PerfProc_Process -Filter "IDProcess=$($first.Id)").PercentProcessorTime - $raw
+    "Task Manager trong 10 giây: $($after - $before) ms CPU (bộ đếm: $($raw / 10000) ms); ở trước: $([SoSanh.User32]::GetForegroundWindow() -eq $first.MainWindowHandle)"
+  }
   [void]$first.CloseMainWindow()
   Start-Sleep 3
 }

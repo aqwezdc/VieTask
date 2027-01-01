@@ -761,14 +761,18 @@ mod tests {
             .filter(|locale| {
                 !matches!(
                     locale,
-                    Locale::PtBr | Locale::ItIt | Locale::HeIl | Locale::ArSa
+                    Locale::PtBr
+                        | Locale::ItIt
+                        | Locale::HeIl
+                        | Locale::ArSa
+                        | Locale::ViVn
                 )
             })
             .map(|locale| {
                 app_commands::website_page("https://argustask.com", *locale, "/download/")
             })
             .collect::<std::collections::HashSet<_>>();
-        assert_eq!(pages.len(), Locale::ALL.len() - 4);
+        assert_eq!(pages.len(), Locale::ALL.len() - 5);
         assert_eq!(
             app_commands::website_page("https://argustask.com", Locale::KoKr, "/download/"),
             "https://argustask.com/ko/download/"

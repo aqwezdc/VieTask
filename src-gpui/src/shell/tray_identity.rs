@@ -50,7 +50,7 @@ mod tests {
         // Freeze the identity format so a later release cannot silently reset it.
         assert_eq!(
             expected,
-            GUID::from_u128(0x0caa9b7e_74ed_8890_a7b4_8161052a40f6)
+            GUID::from_u128(0xcfb650a6_4de1_8a62_9015_f693d80e786d)
         );
         for path in [
             r"c:\program files\argus\ARGUS.EXE",

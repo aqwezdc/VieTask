@@ -196,7 +196,8 @@ impl Sort {
     /// The order `page`'s table opens in, if the page has one.
     pub(in crate::frontend) fn initial(page: Page) -> Option<Sort> {
         let (key, descending) = match page {
-            Page::Processes => (SortColumn::Process(ProcessColumn::Cpu), true),
+            // By name, so that the rows stay where they are (VieTask).
+            Page::Processes => (SortColumn::Process(ProcessColumn::Name), false),
             Page::Services => (SortColumn::Service(ServiceSort::DisplayName), false),
             Page::Startup => (SortColumn::Startup(StartupSort::Name), false),
             Page::Network => (SortColumn::Connection(ConnectionSort::LocalPort), false),
