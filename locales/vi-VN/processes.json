@@ -375,7 +375,7 @@
     },
     "signature": {
       "label": "Chữ ký số",
-      "title": "Ai đã ký tệp chương trình, hoặc cho biết tệp chưa ký hay chữ ký không qua được xác minh."
+      "title": "Ai đã ký tệp chương trình, hay tệp chưa ký hoặc có chữ ký không hợp lệ."
     },
     "netLoopback": {
       "label": "Loopback",
