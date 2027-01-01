@@ -1236,8 +1236,13 @@ pub fn open_release_page(version: &str, mirror_download: bool) -> Result<(), Str
     }
     if mirror_download {
         let arch = crate::platform::INSTALLER_ARCH;
-        let file = format!("Argus_{version}_{arch}.exe");
-        let url = ReleaseSource::Official.release_file(version, &file)?;
+        let file = format!("VieTask_{version}_{arch}.exe");
+        let source = if argus_app::edition::MIRRORS {
+            ReleaseSource::Official
+        } else {
+            ReleaseSource::GitHub
+        };
+        let url = source.release_file(version, &file)?;
         return crate::shell::open_url(url.as_str());
     }
     crate::shell::open_url(&format!("{REPO}/releases/tag/v{version}"))

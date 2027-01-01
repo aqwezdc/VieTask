@@ -6,9 +6,17 @@
 use argus_core::i18n::Locale;
 
 /// Whether the app looks for new versions and downloads them on its own.
-/// Off: the updater stays disabled, the settings for it are not shown, and
-/// the transport (`update_transport::client`) makes no connection.
-pub const SELF_UPDATES: bool = false;
+/// From VieTask's own releases alone (`REPOSITORY`), and only what is signed
+/// with VieTask's own key (`updater.pubkey` in resources/app.json): with no
+/// key there the updater stays disabled.
+pub const SELF_UPDATES: bool = true;
+
+/// Where VieTask's source and releases are.
+pub const REPOSITORY: &str = "https://github.com/aqwezdc/VieTask";
+
+/// Whether updates may come through the original project's servers or other
+/// people's GitHub proxies. No: GitHub itself is the only source.
+pub const MIRRORS: bool = false;
 
 /// Whether the app asks for a star for the original project, or leads to its
 /// installer, its website and its chat groups.

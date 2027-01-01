@@ -4,6 +4,15 @@
 
 User-visible changes in each Argus release. Versions follow [Semantic Versioning](https://semver.org/). This file is translated from the [Simplified Chinese changelog](zh-CN.md), entry for entry.
 
+## [0.11.0](https://github.com/aqwezdc/VieTask/releases/tag/v0.11.0) - 2027-01-01
+
+The first VieTask release that updates itself: no more installers to download by hand.
+
+### Features
+
+- **Updates in the app**: VieTask looks for a new version once a day and installs it only when you click. Updates come only from VieTask’s releases on GitHub and must carry VieTask’s own signature. Automatic checks can be turned off in “Settings → Updates”.
+- **Stable and beta channels**: The stable channel is for everyone. Choose the beta channel to get new versions earlier.
+
 ## [0.10.1](https://github.com/Ray-lea/Argus/compare/v0.10.0...v0.10.1) - 2026-12-29
 
 v0.10.1 lets you arrange the desktop and taskbar monitors right in their preview: drag readings into groups, change graphs, colors and spacing one by one, and save your own styles. More processors, motherboards, memory and SSDs show fan speeds, temperatures, timings and health readings.

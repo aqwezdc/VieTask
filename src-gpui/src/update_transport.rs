@@ -119,7 +119,7 @@ fn configured(
         .connect_timeout(Duration::from_secs(if policy.automatic { 5 } else { 15 }))
         .read_timeout(Duration::from_secs(if policy.automatic { 10 } else { 30 }))
         .timeout(timeout)
-        .user_agent(concat!("Argus/", env!("CARGO_PKG_VERSION")))
+        .user_agent(concat!("VieTask/", env!("CARGO_PKG_VERSION")))
         .build()?)
 }
 /// The most of a manifest that is read; installed copies stop there too.

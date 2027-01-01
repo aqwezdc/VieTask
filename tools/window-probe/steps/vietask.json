@@ -31,6 +31,7 @@
     {"control":{"page":"settings","settingsSection":"privilege"},"wait":500,"capture":"cai-dat-privilege"},
     {"control":{"page":"settings","settingsSection":"data"},"wait":500,"capture":"cai-dat-data"},
     {"control":{"page":"settings","settingsSection":"ai"},"wait":500,"capture":"cai-dat-ai"},
+    {"control":{"page":"settings","settingsSection":"update"},"wait":500,"capture":"cai-dat-update"},
     {"control":{"page":"settings","settingsSection":"transfer"},"wait":500,"capture":"cai-dat-transfer"},
     {"control":{"page":"settings","settingsSection":"motion"},"wait":500,"capture":"cai-dat-motion"},
     {"control":{"page":"settings","settingsSection":"rules"},"wait":500,"capture":"cai-dat-rules"},

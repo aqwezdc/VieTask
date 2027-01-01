@@ -445,7 +445,13 @@ impl Desktop {
             .on_click(cx.listener(|this, _, window, cx| {
                 this.request(
                     crate::app_command::AppCommand::OpenProjectPage {
-                        page: "changelog".to_owned(),
+                        // This edition's own notes are with its releases.
+                        page: if argus_app::edition::UPSTREAM_PROMPTS {
+                            "changelog"
+                        } else {
+                            "releases"
+                        }
+                        .to_owned(),
                     },
                     None,
                     crate::app_command::RequestMeta::default(),

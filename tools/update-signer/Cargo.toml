@@ -14,5 +14,8 @@ getrandom = "0.4.4"
 minisign = "0.11.0"
 semver = "1"
 
+[target.'cfg(windows)'.dependencies]
+windows = { workspace = true }
+
 [dev-dependencies]
 minisign-verify = "0.3.2"

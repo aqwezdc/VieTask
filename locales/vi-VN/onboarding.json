@@ -34,7 +34,7 @@
   },
   "update": {
     "title": "Luôn cập nhật",
-    "body": "VieTask kiểm tra bản cập nhật từ nguồn đã chọn, xác minh chữ ký bộ cài và hỏi lại trước khi cài.",
+    "body": "VieTask kiểm tra bản mới trên GitHub, xác minh chữ ký bộ cài và hỏi lại trước khi cài.",
     "checkHint": "Khoảng một phút sau khi mở, sau đó mỗi ngày một lần.",
     "notifyHint": "Dùng thông báo của Windows khi VieTask đang ẩn hoặc không được chọn.",
     "betaHint": "Bản thử nghiệm nhận cả các bản phát hành sớm: có tính năng mới trước nhưng có thể kém ổn định hơn.",

@@ -4,6 +4,15 @@
 
 Những thay đổi của VieTask so với Argus gốc. Phiên bản lấy theo Argus mà VieTask dựa vào.
 
+## [0.11.0](https://github.com/aqwezdc/VieTask/releases/tag/v0.11.0) - 2027-01-01
+
+Bản đầu tiên có cập nhật ngay trong ứng dụng: từ nay không cần tải bộ cài về cài tay.
+
+### Tính năng mới
+
+- **Cập nhật trong ứng dụng**: VieTask kiểm tra bản mới mỗi ngày một lần và chỉ cài khi bạn bấm. Bản cập nhật chỉ lấy từ trang phát hành của VieTask trên GitHub và phải có đúng chữ ký của VieTask. Có thể tắt tự động kiểm tra trong “Cài đặt → Cập nhật”.
+- **Kênh ổn định và thử nghiệm**: Kênh ổn định dành cho mọi người. Chọn kênh thử nghiệm nếu muốn nhận bản mới sớm hơn.
+
 ## [0.10.1](https://github.com/Ray-lea/Argus/compare/v0.10.0...v0.10.1) - 2026-12-29
 
 Bản VieTask đầu tiên, dựa trên mã nguồn Argus 0.10.1.
@@ -21,5 +30,5 @@ Bản VieTask đầu tiên, dựa trên mã nguồn Argus 0.10.1.
 
 ### Khác
 
-- **Không tự kết nối để cập nhật**: Đã tắt phần tự kiểm tra và tải bản cập nhật. VieTask chỉ kết nối mạng khi bạn bật cảm biến kernel và máy cần tải driver PawnIO, hoặc khi bạn nhấp vào một liên kết.
+- **Không cập nhật từ Argus gốc**: VieTask không tải bản của Argus. VieTask chỉ kết nối mạng khi bạn bật cảm biến kernel và máy cần tải driver PawnIO, hoặc khi bạn nhấp vào một liên kết.
 - **Bỏ lời mời của dự án gốc**: Không còn thẻ xin tặng sao, liên kết tới các nhóm trò chuyện và mục gửi báo cáo phần cứng cho Argus.

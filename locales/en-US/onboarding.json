@@ -34,7 +34,7 @@
   },
   "update": {
     "title": "Stay up to date",
-    "body": "VieTask checks the selected source for updates. It verifies the installer signatures and asks for confirmation before installing.",
+    "body": "VieTask looks for new versions on GitHub, checks the installer’s signature and asks before it installs.",
     "checkHint": "About a minute after start, then once a day.",
     "notifyHint": "Uses Windows notifications while VieTask is hidden or inactive.",
     "betaHint": "Beta also receives pre-releases: new features sooner, but possibly less stable.",

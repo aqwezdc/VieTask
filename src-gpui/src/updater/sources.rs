@@ -9,8 +9,9 @@ use crate::update_signature::SIGNATURE;
 use crate::update_transport::Error;
 use argus_core::tr;
 
-/// The upstream repository and its official release distribution hosts.
-pub(crate) const REPO: &str = "https://github.com/Ray-lea/Argus";
+/// The repository of this edition; the original's own distribution hosts are
+/// asked only with `edition::MIRRORS`.
+pub(crate) const REPO: &str = argus_app::edition::REPOSITORY;
 const OFFICIAL_FEEDS: &str = "https://update.argustask.com";
 const OFFICIAL_DOWNLOADS: &str = "https://dl.argustask.com";
 /// Public GitHub proxies that served release downloads byte for byte when
@@ -109,6 +110,9 @@ fn on_github(url: &Url) -> bool {
 }
 
 pub(super) fn sources(route: UpdateRoute, proxy: &str) -> Vec<ReleaseSource> {
+    if !argus_app::edition::MIRRORS {
+        return vec![ReleaseSource::GitHub];
+    }
     match route {
         UpdateRoute::Direct => vec![ReleaseSource::GitHub],
         UpdateRoute::Official => vec![ReleaseSource::Official],
@@ -167,7 +171,7 @@ fn file_name_for(version: &str, arch: &str) -> Option<String> {
         && version
             .chars()
             .all(|c| c.is_ascii_alphanumeric() || matches!(c, '.' | '-' | '+')))
-    .then(|| format!("Argus_{version}_{arch}-setup.exe"))
+    .then(|| format!("VieTask_{version}_{arch}-setup.exe"))
 }
 
 fn describe(e: &Error) -> String {
@@ -308,6 +312,17 @@ mod tests {
     #[test]
     fn sources_follow_the_route() {
         let proxy = "https://example.org/";
+        if !argus_app::edition::MIRRORS {
+            for route in [
+                UpdateRoute::Auto,
+                UpdateRoute::Direct,
+                UpdateRoute::Official,
+                UpdateRoute::Proxy,
+            ] {
+                assert_eq!(sources(route, proxy), vec![ReleaseSource::GitHub]);
+            }
+            return;
+        }
         assert_eq!(
             sources(UpdateRoute::Official, proxy),
             vec![ReleaseSource::Official]

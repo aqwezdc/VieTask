@@ -560,7 +560,7 @@
       "downloadedOf": "Downloaded {received} of {total} from {source}.",
       "checked": "Last checked: {time}.",
       "checkedFrom": "Last checked: {time}, from {source}.",
-      "source": "Updates come from GitHub Releases or the official VieTask mirror. VieTask verifies the installer signature before installation."
+      "source": "Updates come only from VieTask’s releases on GitHub. An installer runs only if it carries VieTask’s own signature."
     },
     "restart": "Restart and update",
     "download": "Download",

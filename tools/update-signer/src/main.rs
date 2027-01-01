@@ -43,13 +43,24 @@ fn pq_key() -> Result<Option<SecretKey>> {
     }
 }
 
+/// VieTask's key (`vietask-tao-khoa`) has no password: whoever could read the
+/// one in the release environment could read the other.
+fn secret_key(text: &str, password: String) -> Result<minisign::SecretKey> {
+    let key = minisign::SecretKeyBox::from_string(text)?;
+    Ok(if password.is_empty() {
+        key.into_unencrypted_secret_key()?
+    } else {
+        key.into_secret_key(Some(password))?
+    })
+}
+
 fn sign_release(version: &str, files: &[String]) -> Result<()> {
     let encoded =
         std::env::var("ARGUS_SIGNING_PRIVATE_KEY").context("release signing key unavailable")?;
     let text = String::from_utf8(STANDARD.decode(encoded.trim())?)
         .context("invalid signing key encoding")?;
     let password = std::env::var("ARGUS_SIGNING_PRIVATE_KEY_PASSWORD").unwrap_or_default();
-    let key = minisign::SecretKeyBox::from_string(&text)?.into_secret_key(Some(password))?;
+    let key = secret_key(&text, password)?;
     let pq_key = pq_key()?;
     for file in files {
         let data = fs::read(file).with_context(|| format!("reading {file}"))?;
@@ -124,6 +135,16 @@ mod tests {
         key.verify(payload, &signature, false).unwrap();
         assert!(signature.trusted_comment().contains("version:1.2.3-beta.1"));
         assert!(key.verify(b"changed", &signature, false).is_err());
+    }
+
+    #[test]
+    fn keys_with_and_without_a_password_are_read() {
+        let plain =
+            minisign::KeyPair::generate_unencrypted_keypair(minisign::KeyAlgorithm::Ed25519)
+                .unwrap();
+        let text = plain.sk.to_box(None).unwrap().to_string();
+        assert!(secret_key(&text, String::new()).is_ok());
+        assert!(secret_key("nothing of the kind", String::new()).is_err());
     }
 
     #[test]

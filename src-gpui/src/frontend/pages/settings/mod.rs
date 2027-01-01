@@ -37,7 +37,7 @@ pub(in crate::frontend) use cards::BODY_INDENT;
 pub(in crate::frontend) use health::HealthCheck;
 pub(in crate::frontend) use plugins::PluginPanel;
 
-pub(super) const SECTIONS: [&str; 11] = [
+pub(super) const SECTIONS: [&str; 12] = [
     "language",
     "startup",
     "hotkey",
@@ -48,8 +48,7 @@ pub(super) const SECTIONS: [&str; 11] = [
     "data",
     "ai",
     "rules",
-    // "update" is left out: this edition does not update itself
-    // (`argus_app::edition`).
+    "update",
     "transfer",
 ];
 fn section_icon(section: &str) -> &'static str {

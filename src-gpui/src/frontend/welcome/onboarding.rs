@@ -756,33 +756,40 @@ impl Desktop {
                             ),
                         ),
                     )
-                    .child(self.onboarding_row(
-                        label("settings.update.route.label"),
-                        None,
-                        self.select(
-                            "onboarding-route",
+                    .when(argus_app::edition::MIRRORS, |d| {
+                        d.child(self.onboarding_row(
                             label("settings.update.route.label"),
-                            vec![
-                                label("onboarding.update.routeAuto"),
-                                label("settings.update.route.direct"),
-                                label("settings.update.route.official"),
-                                label("settings.update.route.proxy"),
-                            ],
-                            routes.iter().position(|r| *r == route),
-                            false,
-                            move |this, index, window, cx| {
-                                this.preference("updateRoute", json!(routes[index]), window, cx)
-                            },
-                            cx,
-                        ),
-                    ))
-                    .when(route.uses_proxy(), |d| {
-                        d.child(self.onboarding_note(label("settings.update.route.desc"), false))
-                    })
-                    .when(route == UpdateRoute::Official, |d| {
-                        d.child(
-                            self.onboarding_note(label("settings.update.route.mirrorOnly"), false),
-                        )
+                            None,
+                            self.select(
+                                "onboarding-route",
+                                label("settings.update.route.label"),
+                                vec![
+                                    label("onboarding.update.routeAuto"),
+                                    label("settings.update.route.direct"),
+                                    label("settings.update.route.official"),
+                                    label("settings.update.route.proxy"),
+                                ],
+                                routes.iter().position(|r| *r == route),
+                                false,
+                                move |this, index, window, cx| {
+                                    this.preference("updateRoute", json!(routes[index]), window, cx)
+                                },
+                                cx,
+                            ),
+                        ))
+                        .when(route.uses_proxy(), |d| {
+                            d.child(
+                                self.onboarding_note(label("settings.update.route.desc"), false),
+                            )
+                        })
+                        .when(route == UpdateRoute::Official, |d| {
+                            d.child(
+                                self.onboarding_note(
+                                    label("settings.update.route.mirrorOnly"),
+                                    false,
+                                ),
+                            )
+                        })
                     })
                     .when_some(disabled, |d, status| {
                         d.child(

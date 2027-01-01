@@ -365,6 +365,10 @@ impl Desktop {
             "settings.update.channel.desc",
             vec![channel_select],
         ));
+        // GitHub is the only source in this edition: nothing to choose.
+        if !argus_app::edition::MIRRORS {
+            return;
+        }
         let route = self.held.settings.update_route;
         let route_select = self.select(
             "update-route",

@@ -551,7 +551,7 @@
       "downloadedOf": "Đã tải {received} trên {total} từ {source}.",
       "checked": "Lần kiểm tra cuối: {time}.",
       "checkedFrom": "Lần kiểm tra cuối: {time}, từ {source}.",
-      "source": "Bản cập nhật lấy từ GitHub Releases hoặc máy chủ chính thức của VieTask. VieTask xác minh chữ ký bộ cài trước khi cài."
+      "source": "Bản cập nhật chỉ lấy từ trang phát hành của VieTask trên GitHub. Bộ cài phải có đúng chữ ký của VieTask mới được cài."
     },
     "restart": "Khởi động lại và cập nhật",
     "download": "Tải xuống",

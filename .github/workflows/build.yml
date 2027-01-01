@@ -20,6 +20,9 @@ jobs:
     name: Windows x64
     runs-on: windows-latest
     timeout-minutes: 120
+    outputs:
+      release: ${{ steps.phien-ban.outputs.release }}
+      version: ${{ steps.phien-ban.outputs.version }}
     defaults:
       run:
         shell: pwsh
@@ -33,6 +36,20 @@ jobs:
           node-version-file: .node-version
       - name: Kiểm tra bản dịch
         run: node scripts/i18n.mjs
+      # Bản sắp phát hành mang đúng số phiên bản; bản khác có thêm số lần sửa.
+      # Thẻ này chỉ nằm trên máy build.
+      - name: Phiên bản
+        id: phien-ban
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          node scripts/vietask-phat-hanh.mjs can-phat-hanh > phien-ban.txt
+          cat phien-ban.txt | tee -a "$GITHUB_OUTPUT"
+          if grep -q '^release=true$' phien-ban.txt; then
+            git tag "v$(sed -n 's/^version=//p' phien-ban.txt)"
+          fi
+          rm phien-ban.txt
       - name: Cài NSIS
         run: ./scripts/install-nsis.ps1
       - name: Cài Rust
@@ -154,7 +171,7 @@ jobs:
       - name: Phần lõi
         run: cargo test --locked --lib -p argus-view-logic
       - name: Chế độ chơi game, kiểm tra máy, hiệu ứng
-        run: cargo test --locked --lib -p argus -- --nocapture game_mode health sounds ripple sorting settings::tests
+        run: cargo test --locked --lib -p argus -- --nocapture game_mode health sounds ripple sorting settings::tests update
       - name: Toàn bộ phần ứng dụng
         if: success() || failure()
         continue-on-error: true
@@ -190,3 +207,125 @@ jobs:
           New-Item -ItemType Directory -Path $config -Force | Out-Null
           '{"language":"vi-VN","onboarding":1}' | Set-Content (Join-Path $config "settings.json") -Encoding utf8NoBOM
           ./tools/so-sanh/task-manager.ps1 -VieTask (Resolve-Path staged/VieTask-portable.exe).Path
+
+  # Công cụ tạo khóa ký, chỉ chủ dự án chạy một lần.
+  key-tool:
+    name: Công cụ tạo khóa
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[tạo khóa]')
+    runs-on: windows-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Cài Rust
+        run: |
+          $toolchain = "$(Get-Content .rust-version)-x86_64-pc-windows-msvc"
+          rustup toolchain install $toolchain --profile minimal --no-self-update
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          rustup default $toolchain
+      - name: Thử rồi dựng
+        run: |
+          cargo test --locked -p argus-update-signer
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          # Chạy được trên máy chưa có bộ thư viện Visual C++.
+          $env:RUSTFLAGS = "-C target-feature=+crt-static"
+          cargo build --locked -p argus-update-signer --bin vietask-tao-khoa
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          Copy-Item target/debug/vietask-tao-khoa.exe VieTask-tao-khoa.exe
+          (Get-FileHash VieTask-tao-khoa.exe -Algorithm SHA256).Hash
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: VieTask-tao-khoa
+          path: VieTask-tao-khoa.exe
+          if-no-files-found: error
+          retention-days: 7
+
+  # Ký và đăng bản mới. Khóa chỉ nằm trong môi trường "phat-hanh", nơi chủ dự
+  # án phải duyệt thì công việc này mới chạy và mới đọc được khóa. Bản lỗi
+  # kiểm tra không tới được đây.
+  publish:
+    name: Phát hành ${{ needs.build.outputs.version }}
+    needs: [build, tests]
+    if: needs.build.outputs.release == 'true' && github.ref == 'refs/heads/vietask'
+    environment: phat-hanh
+    concurrency:
+      group: phat-hanh
+      cancel-in-progress: false
+    runs-on: windows-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write
+    defaults:
+      run:
+        shell: bash
+    env:
+      VERSION: ${{ needs.build.outputs.version }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .node-version
+      - name: Cài Rust
+        run: |
+          toolchain="$(cat .rust-version)-x86_64-pc-windows-msvc"
+          rustup toolchain install "$toolchain" --profile minimal --no-self-update
+          rustup default "$toolchain"
+      # Không dùng bộ nhớ đệm: công cụ cầm khóa được dựng mới từ mã nguồn.
+      - name: Dựng công cụ ký
+        run: cargo build --locked -p argus-update-signer --bin argus-update-signer
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: VieTask-x64
+          path: staged
+      - name: Chuẩn bị tệp
+        run: |
+          (cd staged && sha256sum -c SHA256SUMS.txt)
+          mkdir assets
+          cp staged/VieTask-setup.exe "assets/VieTask_${VERSION}_x64-setup.exe"
+          cp staged/VieTask-portable.exe "assets/VieTask_${VERSION}_x64.exe"
+          cp LICENSE assets/LICENSE.txt
+          node scripts/vietask-phat-hanh.mjs ghi-chu notes
+      - name: Ký
+        env:
+          ARGUS_SIGNING_PRIVATE_KEY: ${{ secrets.VIETASK_SIGNING_KEY }}
+        run: |
+          if [ -z "$ARGUS_SIGNING_PRIVATE_KEY" ]; then
+            echo "::error::Môi trường phat-hanh chưa có secret VIETASK_SIGNING_KEY"
+            exit 1
+          fi
+          target/debug/argus-update-signer.exe "$VERSION" "assets/VieTask_${VERSION}_x64-setup.exe" notes/*.json
+      - name: Kiểm tra chữ ký
+        run: |
+          for file in "assets/VieTask_${VERSION}_x64-setup.exe" notes/*.json; do
+            node scripts/release.mjs check-signature "$VERSION" "$file" "$file.sig"
+          done
+          node scripts/vietask-phat-hanh.mjs dong-goi notes "assets/VieTask_${VERSION}_x64-setup.exe" assets
+          rm assets/*.sig
+          (cd assets && sha256sum *.exe > SHA256SUMS.txt && cat SHA256SUMS.txt)
+      # Chính ứng dụng phải chấp nhận bản này, như khi nó tự cập nhật.
+      - name: Ứng dụng chấp nhận bản cập nhật
+        run: |
+          "assets/VieTask_${VERSION}_x64.exe" --argus-verify-update manifest-v2.json assets | tee report.json
+          grep -q '"passed":true' report.json
+      - name: Đăng
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          node scripts/vietask-phat-hanh.mjs mo-ta > mo-ta.md
+          if [[ "$VERSION" == *-* ]]; then
+            gh release create "v$VERSION" assets/* --target "$GITHUB_SHA" --prerelease \
+              --title "VieTask $VERSION (thử nghiệm)" --notes-file mo-ta.md
+            # Cả hai kênh đọc bản kê từ bản ổn định mới nhất.
+            node scripts/publish-beta.mjs manifest-v2.json beta-v2.json
+          else
+            cp manifest-v2.json latest-v2.json
+            cp manifest-v2.json beta-v2.json
+            gh release create "v$VERSION" assets/* latest-v2.json beta-v2.json --target "$GITHUB_SHA" --latest \
+              --title "VieTask $VERSION" --notes-file mo-ta.md
+          fi

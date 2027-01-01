@@ -761,11 +761,7 @@ mod tests {
             .filter(|locale| {
                 !matches!(
                     locale,
-                    Locale::PtBr
-                        | Locale::ItIt
-                        | Locale::HeIl
-                        | Locale::ArSa
-                        | Locale::ViVn
+                    Locale::PtBr | Locale::ItIt | Locale::HeIl | Locale::ArSa | Locale::ViVn
                 )
             })
             .map(|locale| {

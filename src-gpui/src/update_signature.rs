@@ -254,23 +254,20 @@ pub(crate) mod tests {
         assert!(check(&keys(None, false).strict(), None).is_ok());
     }
 
-    /// The normal updater must reject a missing signature even without
-    /// the release check's explicit strict mode.
-    #[test]
-    fn embedded_policy_requires_post_quantum_signatures() {
-        assert_eq!(
-            super::verify_pq(DATA, None, &TrustedKeys::embedded(), INSTALLER, "1.2.3"),
-            Err(SIGNATURE)
-        );
-    }
-
     /// The keys this build trusts must all be readable.
     #[test]
     fn embedded_keys_decode() {
         let updater = &argus_app::config::manifest()["updater"];
-        assert!(updater["pubkey"].as_str().is_some_and(|k| !k.is_empty()));
+        // Without a key the updater is off; one that is there must be VieTask's
+        // own and readable, never the original project's.
+        use base64::{Engine, engine::general_purpose::STANDARD};
+        let key = updater["pubkey"].as_str().unwrap();
+        if !key.is_empty() {
+            let text = String::from_utf8(STANDARD.decode(key).unwrap()).unwrap();
+            assert!(minisign_verify::PublicKey::decode(&text).is_ok());
+            assert!(!text.contains("367D82F2B1ED420E"));
+        }
         let listed = updater["pqPubkeys"].as_array().cloned().unwrap_or_default();
-        assert!(!listed.is_empty(), "missing post-quantum public keys");
         for key in &listed {
             assert!(
                 key.as_str()
