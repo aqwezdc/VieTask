@@ -9,6 +9,7 @@ use gpui_kit::base::SelectableText;
 use sheet::{Fact, Look};
 use std::hash::{Hash, Hasher};
 
+mod known;
 mod picked;
 mod sheet;
 
@@ -729,7 +730,9 @@ impl Desktop {
             .flex()
             .flex_col()
             .child(head)
+            .children(self.suspicion_card(key, &picked.members))
             .children(leak)
+            .children(self.known_card(process))
             .child(charts);
 
         let hosted = self.hosted_service_list(&picked.members);

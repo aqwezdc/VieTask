@@ -885,7 +885,9 @@
     "elevatedDesc": "Only processes in a user's session that are not system processes.",
     "signature": "Digital signature",
     "signatureDesc": "Marks programs that are unsigned or whose signature is invalid. When this is off, signatures are checked only while the Digital signature column is shown or details are open.",
-    "summary": "{on} of {total} on"
+    "summary": "{on} of {total} on",
+    "suspicious": "Suspicious programs",
+    "suspiciousDesc": "Programs posing as a part of Windows or a document, or changed after signing. Only a hint; nothing is ended."
   },
   "hardwareSupport": {
     "title": "Hardware support",
@@ -1000,5 +1002,14 @@
   "deviceApps": {
     "title": "Busiest apps on hover",
     "desc": "Hover over a device on the Performance page to see the five apps using the most of that resource."
+  },
+  "game": {
+    "title": "Game mode",
+    "desc": "While on, the apps below get less CPU priority so the game comes first. Turned off, or when VietTask exits, they go back to normal. It is always off when VietTask starts.",
+    "none": "No apps chosen yet. Choose one below, or right-click a process and pick “Lower in game mode”.",
+    "list": "Lowered in game mode (click to remove):",
+    "offers": "Running now, usually not needed while playing (click to add):",
+    "add": "Add {name}",
+    "remove": "Remove {name}"
   }
 }

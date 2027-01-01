@@ -1,0 +1,9 @@
+{
+  "about": "VietTask chạy với dữ liệu thật của máy: ứng dụng mở được, lấy được số liệu và vẽ các trang chính.",
+  "window": [1480, 920],
+  "run": {"live": true},
+  "steps": [
+    {"control":{"page":"processes","view":"list","details":"closed"},"wait":6000,"capture":"that-tien-trinh"},
+    {"control":{"page":"performance"},"wait":3000,"capture":"that-hieu-nang"}
+  ]
+}

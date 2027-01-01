@@ -895,7 +895,9 @@
     "elevatedDesc": "רק תהליכים שאינם תהליכי מערכת בהפעלות של משתמשים.",
     "signature": "חתימה דיגיטלית",
     "signatureDesc": "מסמן תוכניות ללא חתימה או עם חתימה לא תקפה. כשהאפשרות כבויה, החתימות מאומתות רק כשהעמודה „חתימה דיגיטלית” מוצגת או כשהפרטים פתוחים.",
-    "summary": "{on} מתוך {total} מופעלים"
+    "summary": "{on} מתוך {total} מופעלים",
+    "suspicious": "Suspicious programs",
+    "suspiciousDesc": "Programs posing as a part of Windows or a document, or changed after signing. Only a hint; nothing is ended."
   },
   "hardwareSupport": {
     "title": "תמיכה בחומרה",
@@ -1010,5 +1012,14 @@
   "deviceApps": {
     "title": "יישומים פעילים בריחוף",
     "desc": "בריחוף מעל התקן בדף הביצועים יוצגו חמשת היישומים שצורכים הכי הרבה ממשאב זה."
+  },
+  "game": {
+    "title": "Game mode",
+    "desc": "While on, the apps below get less CPU priority so the game comes first. Turned off, or when VietTask exits, they go back to normal. It is always off when VietTask starts.",
+    "none": "No apps chosen yet. Choose one below, or right-click a process and pick “Lower in game mode”.",
+    "list": "Lowered in game mode (click to remove):",
+    "offers": "Running now, usually not needed while playing (click to add):",
+    "add": "Add {name}",
+    "remove": "Remove {name}"
   }
 }

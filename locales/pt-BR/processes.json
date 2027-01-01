@@ -760,5 +760,41 @@
     },
     "reset": "Restaurar padrão",
     "apply": "Aplicar"
+  },
+  "known": {
+    "title": "What this program is",
+    "keep": "Do not end it.",
+    "careful": "Think before ending it: unsaved work or a feature may be lost.",
+    "ok": "Safe to end when you do not need it."
+  },
+  "suspicion": {
+    "mark": "Suspicious",
+    "markHint": "There is a sign worth checking; select the program to see why in its details",
+    "title": "Signs worth checking",
+    "impostor": "It has the name of a part of Windows but does not run from the Windows folder. Malware often borrows such names.",
+    "lookalike": "Its name differs from a part of Windows by a single letter.",
+    "disguised": "Its name makes the program look like a document or a picture.",
+    "modified": "The file was changed after it was signed.",
+    "temporary": "It runs from a temporary folder and has no valid signature. Some installers do this too.",
+    "advice": "This is only a hint, not proof of malware. If you do not recognize the program, check its file location and scan it with Windows Security."
+  },
+  "game": {
+    "title": "Game mode",
+    "turnOn": "Turn game mode on",
+    "turnOff": "Turn game mode off",
+    "hint": "Lowers the CPU priority of the background apps you chose. They go back to normal when you turn it off.",
+    "off": "Off.",
+    "active": {
+      "one": "On: {count} process lowered.",
+      "many": "On: {count} processes lowered.",
+      "other": "On: {count} processes lowered."
+    },
+    "refused": {
+      "one": "{count} process did not allow it.",
+      "many": "{count} processes did not allow it.",
+      "other": "{count} processes did not allow it."
+    },
+    "addProcess": "Lower in game mode",
+    "removeProcess": "Do not lower in game mode"
   }
 }

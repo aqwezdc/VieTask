@@ -18,6 +18,7 @@ mod featured;
 mod file_picker;
 mod fixture;
 mod flip;
+mod game;
 mod hardware_support;
 mod held;
 mod hundred;
@@ -209,6 +210,11 @@ pub(in crate::frontend) enum FrontendAction {
     Feature(Vec<String>, bool),
     /// Shows only the featured processes on the process page, or all again.
     FeaturedOnly(bool),
+    /// Turns game mode on or off (`game_mode`).
+    GameMode(bool),
+    /// Adds these executable names to game mode's programs, or with false
+    /// removes them.
+    GameProgram(Vec<String>, bool),
     /// Reveals a target process payload (`pid`, optional `createTime`/`historyFrame`).
     RevealProcess(Value),
     /// Toggles a saved process rule by id.

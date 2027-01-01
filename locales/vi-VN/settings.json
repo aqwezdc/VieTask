@@ -875,7 +875,9 @@
     "elevatedDesc": "Chỉ gồm tiến trình trong phiên của người dùng và không phải tiến trình hệ thống.",
     "signature": "Chữ ký số",
     "signatureDesc": "Đánh dấu chương trình chưa ký hoặc có chữ ký không hợp lệ. Khi tắt, chữ ký chỉ được kiểm tra lúc đang hiện cột Chữ ký số hoặc mở phần chi tiết.",
-    "summary": "Đang bật {on} trên {total}"
+    "summary": "Đang bật {on} trên {total}",
+    "suspicious": "Chương trình đáng ngờ",
+    "suspiciousDesc": "Đánh dấu chương trình giả tên Windows, giả tài liệu hoặc bị thay đổi sau khi ký. Chỉ nhắc, không tự kết thúc gì."
   },
   "hardwareSupport": {
     "title": "Hỗ trợ phần cứng",
@@ -990,5 +992,14 @@
   "deviceApps": {
     "title": "Ứng dụng bận nhất khi rê chuột",
     "desc": "Rê chuột lên một thiết bị ở trang Hiệu năng để xem năm ứng dụng đang dùng tài nguyên đó nhiều nhất."
+  },
+  "game": {
+    "title": "Chế độ chơi game",
+    "desc": "Khi bật, các ứng dụng bên dưới được giảm ưu tiên CPU để nhường cho game. Khi tắt hoặc thoát VietTask, chúng trở lại như cũ. Mỗi lần mở VietTask, chế độ này luôn tắt.",
+    "none": "Chưa chọn ứng dụng nào. Hãy chọn bên dưới, hoặc bấm chuột phải vào một tiến trình rồi chọn “Giảm ưu tiên khi chơi game”.",
+    "list": "Sẽ giảm ưu tiên (bấm để bỏ):",
+    "offers": "Đang chạy và thường không cần khi chơi game (bấm để thêm):",
+    "add": "Thêm {name}",
+    "remove": "Bỏ {name}"
   }
 }

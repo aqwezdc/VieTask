@@ -855,7 +855,9 @@
     "elevatedDesc": "只標出使用者工作階段中的非系統處理程序。",
     "signature": "數位簽章",
     "signatureDesc": "標出未簽署或簽章無效的程式。關閉後，只在顯示「數位簽章」欄或檢視詳細資訊時驗證。",
-    "summary": "已開啟 {on}/{total} 項"
+    "summary": "已開啟 {on}/{total} 項",
+    "suspicious": "Suspicious programs",
+    "suspiciousDesc": "Programs posing as a part of Windows or a document, or changed after signing. Only a hint; nothing is ended."
   },
   "hardwareSupport": {
     "title": "硬體支援",
@@ -970,5 +972,14 @@
   "deviceApps": {
     "title": "停留時顯示高用量應用程式",
     "desc": "將指標停在效能頁面的裝置上，查看使用該資源最多的五個應用程式。"
+  },
+  "game": {
+    "title": "Game mode",
+    "desc": "While on, the apps below get less CPU priority so the game comes first. Turned off, or when VietTask exits, they go back to normal. It is always off when VietTask starts.",
+    "none": "No apps chosen yet. Choose one below, or right-click a process and pick “Lower in game mode”.",
+    "list": "Lowered in game mode (click to remove):",
+    "offers": "Running now, usually not needed while playing (click to add):",
+    "add": "Add {name}",
+    "remove": "Remove {name}"
   }
 }

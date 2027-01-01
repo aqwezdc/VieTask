@@ -855,7 +855,9 @@
     "elevatedDesc": "사용자 세션의 시스템 외 프로세스만 표시합니다.",
     "signature": "디지털 서명",
     "signatureDesc": "서명이 없거나 서명이 무효인 프로그램을 표시합니다. 끄면 ‘디지털 서명’ 열을 표시하거나 세부 정보를 볼 때만 확인합니다.",
-    "summary": "{on}/{total}개 켜짐"
+    "summary": "{on}/{total}개 켜짐",
+    "suspicious": "Suspicious programs",
+    "suspiciousDesc": "Programs posing as a part of Windows or a document, or changed after signing. Only a hint; nothing is ended."
   },
   "hardwareSupport": {
     "title": "하드웨어 지원",
@@ -970,5 +972,14 @@
   "deviceApps": {
     "title": "사용량이 많은 앱 표시",
     "desc": "성능 페이지의 장치에 마우스를 올리면 해당 리소스를 가장 많이 사용하는 앱 5개를 표시합니다."
+  },
+  "game": {
+    "title": "Game mode",
+    "desc": "While on, the apps below get less CPU priority so the game comes first. Turned off, or when VietTask exits, they go back to normal. It is always off when VietTask starts.",
+    "none": "No apps chosen yet. Choose one below, or right-click a process and pick “Lower in game mode”.",
+    "list": "Lowered in game mode (click to remove):",
+    "offers": "Running now, usually not needed while playing (click to add):",
+    "add": "Add {name}",
+    "remove": "Remove {name}"
   }
 }

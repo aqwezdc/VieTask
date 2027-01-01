@@ -11,6 +11,9 @@ Bản VietTask đầu tiên, dựa trên mã nguồn Argus 0.10.1.
 ### Tính năng mới
 
 - **Tiếng Việt**: Toàn bộ giao diện, hộp thoại và trình cài đặt có tiếng Việt, kể cả các cảnh báo quan trọng. Tiếng Việt là ngôn ngữ mặc định; có thể chuyển sang tiếng Anh trong “Cài đặt → Ngôn ngữ và giao diện”.
+- **Giải thích tiến trình**: Chọn một chương trình thường gặp để xem nó là gì và có nên kết thúc hay không, ngay trong phần chi tiết.
+- **Nhắc chương trình đáng ngờ**: Đánh dấu chương trình giả tên Windows, giả tài liệu hoặc bị thay đổi sau khi ký, kèm lý do. VietTask chỉ nhắc, không tự kết thúc gì. Có thể tắt trong phần “Dấu hiệu bên cạnh tên” của Cài đặt.
+- **Chế độ chơi game**: Một nút ở trang Tiến trình giảm ưu tiên CPU của các ứng dụng nền bạn chọn. Khi tắt hoặc thoát, chúng trở lại như cũ. Chọn ứng dụng trong “Cài đặt → Quy tắc” hoặc từ menu chuột phải.
 - **Cài song song**: VietTask dùng tên, thư mục và dịch vụ riêng nên không ghi đè lên Argus gốc.
 
 ### Khác

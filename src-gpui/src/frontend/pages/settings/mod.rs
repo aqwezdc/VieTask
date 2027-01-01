@@ -16,6 +16,7 @@ mod animation;
 mod cards;
 mod data;
 mod fonts;
+mod game;
 mod hotkey;
 mod language;
 mod name_marks;
@@ -593,7 +594,10 @@ impl Desktop {
             }
             "data" => self.data_cards(&mut cards, window, cx),
             "ai" => self.ai_cards(&mut cards, window, cx),
-            "rules" => cards.push(self.rules_setting(cx)),
+            "rules" => {
+                cards.push(self.rules_setting(cx));
+                cards.push(self.game_setting(window, cx));
+            }
             "update" => self.update_cards(&mut cards, window, cx),
             "transfer" => self.transfer_cards(&mut cards, cx),
             _ => {}

@@ -1260,6 +1260,7 @@ impl Desktop {
                 row.children(before)
                     .child(self.segments("process-view", views, cx))
                     .child(self.featured_button(cx))
+                    .child(self.game_button(cx))
                     .child(self.visibility_controls(cx))
                     .child(self.details_button(cx))
                     .children(after)
@@ -1472,6 +1473,15 @@ impl Desktop {
                 )
                 .icon("StarIcon")
                 .checked(featured_only),
+            );
+            let game = crate::game_mode::on();
+            controls.push(
+                MenuItem::new(
+                    label("processes.game.title"),
+                    FrontendAction::GameMode(!game),
+                )
+                .icon("GameIcon")
+                .checked(game),
             );
             controls.push(
                 MenuItem::new(

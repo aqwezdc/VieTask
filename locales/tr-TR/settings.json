@@ -885,7 +885,9 @@
     "elevatedDesc": "Yalnızca kullanıcı oturumlarındaki sistem dışı işlemler.",
     "signature": "Dijital imza",
     "signatureDesc": "İmzasız veya imzası geçersiz programları işaretler. Kapalıyken imzalar yalnızca “Dijital imza” sütunu gösterilirken veya ayrıntılar açıkken denetlenir.",
-    "summary": "{on}/{total} açık"
+    "summary": "{on}/{total} açık",
+    "suspicious": "Suspicious programs",
+    "suspiciousDesc": "Programs posing as a part of Windows or a document, or changed after signing. Only a hint; nothing is ended."
   },
   "hardwareSupport": {
     "title": "Donanım desteği",
@@ -1000,5 +1002,14 @@
   "deviceApps": {
     "title": "En çok kaynak kullanan uygulamalar",
     "desc": "Performans sayfasında bir aygıtın üzerine gelerek o kaynağı en çok kullanan beş uygulamayı görüntüleyin."
+  },
+  "game": {
+    "title": "Game mode",
+    "desc": "While on, the apps below get less CPU priority so the game comes first. Turned off, or when VietTask exits, they go back to normal. It is always off when VietTask starts.",
+    "none": "No apps chosen yet. Choose one below, or right-click a process and pick “Lower in game mode”.",
+    "list": "Lowered in game mode (click to remove):",
+    "offers": "Running now, usually not needed while playing (click to add):",
+    "add": "Add {name}",
+    "remove": "Remove {name}"
   }
 }

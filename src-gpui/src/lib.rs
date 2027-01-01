@@ -12,6 +12,7 @@ mod disk_reads;
 mod errors;
 mod explorer;
 mod frontend;
+mod game_mode;
 mod graphics_startup;
 mod help;
 mod hotkey;
@@ -430,6 +431,9 @@ pub fn run() -> anyhow::Result<()> {
                 .send(Control::SetKernelSensors(saved.kernel_sensors));
         }
     }
+    if !options.test {
+        game_mode::install(&host, &local_data);
+    }
     state.sampler.send(saved.background_intervals());
     state.sampler.send(Control::Subscribe(Channel::new({
         let host = host.clone();
@@ -444,7 +448,9 @@ pub fn run() -> anyhow::Result<()> {
             if !test || shell::test_tray_delay().is_some() {
                 shell::set_tray_reading(&snapshot);
             }
-            *host.latest().0.write().unwrap() = Some(Arc::new(snapshot));
+            let snapshot = Arc::new(snapshot);
+            *host.latest().0.write().unwrap() = Some(snapshot.clone());
+            game_mode::sample(snapshot);
             let begun = argus_core::history::write_failures_begun();
             let changed = argus_core::history::write_failures_changed();
             let began = failures_heard.swap(begun, Ordering::AcqRel) != begun;
@@ -545,6 +551,9 @@ pub fn shutdown_all(host: &native_runtime::HostServices) {
     graphics_startup::finish();
     language_plugins::finish();
     automation::shutdown();
+    // Before the sampler stops and the process ends: no program stays
+    // lowered once the app is gone.
+    game_mode::shutdown();
     flush_settings(host);
     host.app().sampler.shutdown();
     shell::shutdown(host);

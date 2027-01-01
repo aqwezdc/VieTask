@@ -855,7 +855,9 @@
     "elevatedDesc": "只标出用户会话中的非系统进程。",
     "signature": "数字签名",
     "signatureDesc": "标出未签名或签名无效的程序。关闭后，只在显示“数字签名”列或查看详细信息时校验。",
-    "summary": "已开启 {on}/{total} 项"
+    "summary": "已开启 {on}/{total} 项",
+    "suspicious": "Suspicious programs",
+    "suspiciousDesc": "Programs posing as a part of Windows or a document, or changed after signing. Only a hint; nothing is ended."
   },
   "hardwareSupport": {
     "title": "硬件适配",
@@ -970,5 +972,14 @@
   "deviceApps": {
     "title": "悬停显示高占用应用",
     "desc": "将指针停在性能页的设备上，查看占用该资源最多的五个应用。"
+  },
+  "game": {
+    "title": "Game mode",
+    "desc": "While on, the apps below get less CPU priority so the game comes first. Turned off, or when VietTask exits, they go back to normal. It is always off when VietTask starts.",
+    "none": "No apps chosen yet. Choose one below, or right-click a process and pick “Lower in game mode”.",
+    "list": "Lowered in game mode (click to remove):",
+    "offers": "Running now, usually not needed while playing (click to add):",
+    "add": "Add {name}",
+    "remove": "Remove {name}"
   }
 }

@@ -1,0 +1,28 @@
+{
+  "about": "VietTask: các phần thêm vào so với Argus, với dữ liệu giả lập. Khung chi tiết của chrome.exe có thẻ giải thích; một tiến trình tên svch0st.exe và một svchost.exe ngoài thư mục Windows có nhãn đáng ngờ và thẻ nêu lý do; nút chế độ chơi game khi chưa chọn ứng dụng dẫn tới thẻ của nó trong Cài đặt → Quy tắc, chọn rồi thì bật tắt được.",
+  "window": [1480, 920],
+  "steps": [
+    {"control":{"page":"processes","view":"list","details":"open","sample":{"set":{"/processes/89/name":"svch0st.exe","/processes/89/path":"C:\\Users\\me\\AppData\\Local\\Temp\\svch0st.exe","/processes/89/description":"svch0st","/processes/89/signature":{"state":"unsigned"},"/processes/90/name":"svchost.exe","/processes/90/path":"C:\\Users\\me\\AppData\\Roaming\\svchost.exe"}}},"wait":800},
+    {"control":{"sort":"name"},"capture":"danh-sach"},
+    {"control":{"query":"chrome"}},
+    {"control":{"selectRow":0},"wait":400,"capture":"giai-thich"},
+    {"control":{"query":"svch0st"}},
+    {"control":{"selectRow":0},"wait":400,"capture":"dang-ngo"},
+    {"control":{"query":"Roaming"}},
+    {"control":{"query":"chrome"}},
+    {"control":{"rowMenu":0},"wait":300,"capture":"menu"},
+    {"control":{"dismiss":true}},
+    {"control":{"query":""}},
+    {"control":{"clickAnchor":"toolbar-game"},"wait":600,"inspect":"layout","label":"rules","expect":{"page":"settings","sections.settings":"rules"},"capture":"choi-game-trong"},
+    {"control":{"preference":{"gameMode.programs":["chrome.exe","steamwebhelper.exe"]}},"wait":2200,"capture":"choi-game-da-chon"},
+    {"control":{"page":"processes"}},
+    {"control":{"clickAnchor":"toolbar-game"},"wait":500,"capture":"choi-game-bat"},
+    {"control":{"page":"settings","settingsSection":"language"},"wait":400,"capture":"cai-dat"},
+    {"control":{"page":"performance"},"wait":600,"capture":"hieu-nang"},
+    {"control":{"page":"startup"},"wait":500,"capture":"khoi-dong"},
+    {"control":{"page":"services"},"wait":500,"capture":"dich-vu"},
+    {"control":{"page":"network"},"wait":500,"capture":"mang"},
+    {"control":{"page":"history"},"wait":500,"capture":"lich-su"},
+    {"control":{"page":"about"},"wait":500,"capture":"gioi-thieu"}
+  ]
+}

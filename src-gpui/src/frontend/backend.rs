@@ -1757,6 +1757,10 @@ impl Desktop {
             FrontendAction::ClearSearch => self.clear_search(window, cx),
             FrontendAction::Feature(names, keep) => self.set_featured_names(&names, keep, cx),
             FrontendAction::FeaturedOnly(only) => self.set_featured_only(only, window, cx),
+            FrontendAction::GameMode(on) => self.set_game_mode(on, window, cx),
+            FrontendAction::GameProgram(names, keep) => {
+                self.set_game_programs(&names, keep, cx);
+            }
             FrontendAction::RevealProcess(value) => self.reveal_process_payload(value, window, cx),
             FrontendAction::RuleToggle(id) => self.update_rule_enabled(id, false, window, cx),
             FrontendAction::RuleDelete(id) => self.update_rule_enabled(id, true, window, cx),

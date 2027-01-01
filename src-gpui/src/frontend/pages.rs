@@ -574,6 +574,7 @@ impl Desktop {
             // out again; the history table reads them as it is drawn.
             argus_view_logic::name_marks::HUNG
             | argus_view_logic::name_marks::SIGNATURE
+            | argus_view_logic::name_marks::SUSPICIOUS
             | argus_view_logic::name_marks::X86
             | argus_view_logic::name_marks::ELEVATED => {
                 self.prefs.set(key, value.as_bool().unwrap_or(true));

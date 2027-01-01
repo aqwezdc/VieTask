@@ -131,6 +131,7 @@ export const STEP_RULES = [
   [/^src-gpui\/src\/frontend\/dialogs(\.rs$|\/(frame|scrim|toasts|outcomes|presence)\.rs$)/, ["localization"]],
   [/^src-gpui\/src\/frontend\/dialogs\/(frame|toasts)\.rs$/, ["toast-over-dialog"]],
   [/^src-gpui\/src\/frontend\/dialogs\/toasts\.rs$/, ["restore-notice"]],
+  [/^src-gpui\/src\/(game_mode|frontend\/(game|pages\/(settings\/game|details\/known)))\.rs$/, ["viettask", "viettask-live"]],
   [/^src-gpui\/src\/frontend\/leaks\.rs$/, ["leak-alerts"]],
   [/^src-gpui\/src\/frontend\/star\.rs$/, ["star-reminder"]],
   [/^src-gpui\/src\/frontend\/(portable\.rs$|welcome(\.rs$|\/onboarding\.rs$))/, ["portable-notice", "onboarding-steps"]],

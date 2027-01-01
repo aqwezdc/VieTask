@@ -730,5 +730,37 @@
     },
     "reset": "Khôi phục mặc định",
     "apply": "Áp dụng"
+  },
+  "known": {
+    "title": "Chương trình này là gì",
+    "keep": "Không nên kết thúc.",
+    "careful": "Nên cân nhắc trước khi kết thúc: có thể mất việc đang làm hoặc một chức năng tạm ngừng.",
+    "ok": "Có thể kết thúc khi không dùng."
+  },
+  "suspicion": {
+    "mark": "Đáng ngờ",
+    "markHint": "Có dấu hiệu cần kiểm tra; chọn chương trình để xem lý do trong phần chi tiết",
+    "title": "Có dấu hiệu cần kiểm tra",
+    "impostor": "Tên trùng với một thành phần của Windows nhưng tệp không nằm trong thư mục Windows. Mã độc hay mượn tên kiểu này.",
+    "lookalike": "Tên chỉ khác tên một thành phần của Windows đúng một chữ, dễ nhìn nhầm.",
+    "disguised": "Tên tệp khiến chương trình trông giống tài liệu hoặc ảnh, ví dụ hoa-don.pdf.exe.",
+    "modified": "Tệp đã bị thay đổi sau khi nhà phát hành ký.",
+    "temporary": "Chạy từ thư mục tạm và không có chữ ký hợp lệ. Một số bộ cài cũng làm vậy.",
+    "advice": "Đây chỉ là gợi ý, chưa chắc là virus. Nếu không nhận ra chương trình, hãy xem vị trí tệp rồi quét bằng Windows Security."
+  },
+  "game": {
+    "title": "Chế độ chơi game",
+    "turnOn": "Bật chế độ chơi game",
+    "turnOff": "Tắt chế độ chơi game",
+    "hint": "Giảm ưu tiên CPU của các ứng dụng nền bạn đã chọn. Khi tắt, chúng trở lại như cũ.",
+    "off": "Đang tắt.",
+    "active": {
+      "other": "Đang bật: {count} tiến trình được giảm ưu tiên."
+    },
+    "refused": {
+      "other": "{count} tiến trình không cho phép thay đổi."
+    },
+    "addProcess": "Giảm ưu tiên khi chơi game",
+    "removeProcess": "Không giảm ưu tiên khi chơi game"
   }
 }

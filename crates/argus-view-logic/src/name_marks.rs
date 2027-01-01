@@ -29,6 +29,10 @@ pub const ELEVATED: &str = "nameMarks.elevated";
 /// in the background.
 pub const SIGNATURE: &str = "nameMarks.signature";
 
+/// The preference that marks programs that may not be what they seem
+/// (`bool`, on by default; `suspicion`).
+pub const SUSPICIOUS: &str = "nameMarks.suspicious";
+
 /// The marks shown, as the settings choose them.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct Shown {
@@ -36,6 +40,7 @@ pub struct Shown {
     pub signature: bool,
     pub x86: bool,
     pub elevated: bool,
+    pub suspicious: bool,
 }
 
 impl Default for Shown {
@@ -45,6 +50,7 @@ impl Default for Shown {
             signature: true,
             x86: true,
             elevated: true,
+            suspicious: true,
         }
     }
 }
@@ -58,6 +64,7 @@ impl Shown {
             signature: prefs.get(SIGNATURE, all.signature),
             x86: prefs.get(X86, all.x86),
             elevated: prefs.get(ELEVATED, all.elevated),
+            suspicious: prefs.get(SUSPICIOUS, all.suspicious),
         }
     }
 }
@@ -141,6 +148,8 @@ pub struct Counts {
     pub elevated: usize,
     /// Processes whose program is not signed.
     pub unsigned: usize,
+    /// Processes that may not be what they seem (`suspicion`).
+    pub suspicious: usize,
 }
 
 impl Counts {
@@ -151,6 +160,7 @@ impl Counts {
         for process in members {
             counts.invalid += usize::from(invalid(process));
             counts.unsigned += usize::from(unsigned(process));
+            counts.suspicious += usize::from(crate::suspicion::marked(process));
             counts.x86 += usize::from(x86(process));
             counts.elevated += usize::from(elevated(process));
         }
@@ -185,6 +195,7 @@ impl Counts {
             hung_ms: if shown.hung { self.hung_ms } else { 0 },
             invalid: if shown.signature { self.invalid } else { 0 },
             unsigned: if shown.signature { self.unsigned } else { 0 },
+            suspicious: if shown.suspicious { self.suspicious } else { 0 },
             x86: if shown.x86 { self.x86 } else { 0 },
             elevated: if shown.elevated { self.elevated } else { 0 },
         }
@@ -303,8 +314,11 @@ mod tests {
         assert!(invalid(&members[2]) && !unsigned(&members[2]));
         let counts = Counts::of(&members);
         assert_eq!((counts.unsigned, counts.invalid), (2, 2));
+        // A changed file is suspicious as well, under a switch of its own.
+        assert_eq!(counts.suspicious, 1);
         let off = counts.shown(Shown {
             signature: false,
+            suspicious: false,
             ..Shown::default()
         });
         assert!(off.is_empty(), "one switch for both");
@@ -318,7 +332,8 @@ mod tests {
                 hung: true,
                 signature: true,
                 x86: true,
-                elevated: true
+                elevated: true,
+                suspicious: true,
             }
         );
     }

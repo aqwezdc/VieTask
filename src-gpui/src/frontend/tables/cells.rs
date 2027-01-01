@@ -1372,6 +1372,9 @@ impl NativeTable {
         if marks.hung > 0 {
             parts.push(hung_hint(row, marks));
         }
+        if marks.suspicious > 0 {
+            parts.push(label("processes.suspicion.markHint"));
+        }
         if marks.invalid > 0 {
             parts.push(invalid_hint(row, marks.invalid));
         }
@@ -1791,6 +1794,13 @@ impl NativeTable {
             if marks.hung > 0 {
                 let mark = tag(label("processes.marks.hung"), p.io.opacity(0.55), p.io);
                 element = element.child(hint(mark, "hung", near.then(|| hung_hint(row, marks))));
+            }
+            // A program that may not be what it seems (VietTask): why is in
+            // the details.
+            if marks.suspicious > 0 {
+                let mark = tag(label("processes.suspicion.mark"), p.io.opacity(0.55), p.io);
+                let why = near.then(|| label("processes.suspicion.markHint"));
+                element = element.child(hint(mark, "suspicious", why));
             }
             // A signature that does not verify, and why under the pointer.
             if marks.invalid > 0 {

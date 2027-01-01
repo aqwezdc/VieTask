@@ -905,7 +905,9 @@
     "elevatedDesc": "Лише несистемні процеси в сеансах користувачів.",
     "signature": "Цифровий підпис",
     "signatureDesc": "Позначає програми без підпису або з недійсним підписом. Якщо вимкнути, підписи перевіряються лише під час показу стовпця «Цифровий підпис» або перегляду відомостей.",
-    "summary": "Увімкнено: {on} з {total}"
+    "summary": "Увімкнено: {on} з {total}",
+    "suspicious": "Suspicious programs",
+    "suspiciousDesc": "Programs posing as a part of Windows or a document, or changed after signing. Only a hint; nothing is ended."
   },
   "hardwareSupport": {
     "title": "Підтримка обладнання",
@@ -1020,5 +1022,14 @@
   "deviceApps": {
     "title": "Найактивніші програми",
     "desc": "Наведіть вказівник на пристрій на сторінці продуктивності, щоб побачити п’ять програм, які найбільше використовують цей ресурс."
+  },
+  "game": {
+    "title": "Game mode",
+    "desc": "While on, the apps below get less CPU priority so the game comes first. Turned off, or when VietTask exits, they go back to normal. It is always off when VietTask starts.",
+    "none": "No apps chosen yet. Choose one below, or right-click a process and pick “Lower in game mode”.",
+    "list": "Lowered in game mode (click to remove):",
+    "offers": "Running now, usually not needed while playing (click to add):",
+    "add": "Add {name}",
+    "remove": "Remove {name}"
   }
 }

@@ -863,7 +863,9 @@
     "elevatedDesc": "ユーザー セッション内のシステム以外のプロセスのみを示します。",
     "signature": "デジタル署名",
     "signatureDesc": "署名がない、または署名が無効なプログラムを示します。オフにすると、「デジタル署名」列を表示しているときか、詳細を開いたときだけ検証します。",
-    "summary": "{on}/{total} 件がオン"
+    "summary": "{on}/{total} 件がオン",
+    "suspicious": "Suspicious programs",
+    "suspiciousDesc": "Programs posing as a part of Windows or a document, or changed after signing. Only a hint; nothing is ended."
   },
   "hardwareSupport": {
     "title": "ハードウェア対応",
@@ -978,5 +980,14 @@
   "deviceApps": {
     "title": "負荷の高いアプリを表示",
     "desc": "パフォーマンスページのデバイスにポインターを合わせると、そのリソースの使用量が多い上位 5 件のアプリを表示します。"
+  },
+  "game": {
+    "title": "Game mode",
+    "desc": "While on, the apps below get less CPU priority so the game comes first. Turned off, or when VietTask exits, they go back to normal. It is always off when VietTask starts.",
+    "none": "No apps chosen yet. Choose one below, or right-click a process and pick “Lower in game mode”.",
+    "list": "Lowered in game mode (click to remove):",
+    "offers": "Running now, usually not needed while playing (click to add):",
+    "add": "Add {name}",
+    "remove": "Remove {name}"
   }
 }

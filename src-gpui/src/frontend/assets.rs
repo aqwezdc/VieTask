@@ -73,6 +73,7 @@ product_icons! {
     "RefreshIcon" | "RestartIcon" => RotateCw,
     "ResetIcon" => RotateCcw,
     "KeyboardIcon" => Keyboard,
+    "GameIcon" => Gamepad2,
     "ShieldIcon" => Shield,
     "MotionIcon" | "SparkleIcon" => Sparkles,
     "InfoIcon" => Info,

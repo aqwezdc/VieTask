@@ -895,7 +895,9 @@
     "elevatedDesc": "Solo procesos de sesiones de usuario que no son procesos del sistema.",
     "signature": "Firma digital",
     "signatureDesc": "Marca los programas sin firma o con una firma no válida. Si se desactiva, las firmas solo se comprueban mientras se muestra la columna «Firma digital» o al ver los detalles.",
-    "summary": "{on} de {total} activadas"
+    "summary": "{on} de {total} activadas",
+    "suspicious": "Suspicious programs",
+    "suspiciousDesc": "Programs posing as a part of Windows or a document, or changed after signing. Only a hint; nothing is ended."
   },
   "hardwareSupport": {
     "title": "Compatibilidad de hardware",
@@ -1010,5 +1012,14 @@
   "deviceApps": {
     "title": "Aplicaciones con mayor uso",
     "desc": "Pasa el cursor sobre un dispositivo en Rendimiento para ver las cinco aplicaciones que más usan ese recurso."
+  },
+  "game": {
+    "title": "Game mode",
+    "desc": "While on, the apps below get less CPU priority so the game comes first. Turned off, or when VietTask exits, they go back to normal. It is always off when VietTask starts.",
+    "none": "No apps chosen yet. Choose one below, or right-click a process and pick “Lower in game mode”.",
+    "list": "Lowered in game mode (click to remove):",
+    "offers": "Running now, usually not needed while playing (click to add):",
+    "add": "Add {name}",
+    "remove": "Remove {name}"
   }
 }

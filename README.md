@@ -9,6 +9,9 @@ VietTask không do nhóm phát triển Argus phát hành. Nếu gặp lỗi, đ�
 Những thay đổi dưới đây được thực hiện vào tháng 1/2027:
 
 - **Tiếng Việt** cho toàn bộ giao diện, hộp thoại và trình cài đặt, là ngôn ngữ mặc định. Có thể chuyển sang tiếng Anh.
+- **Giải thích tiến trình** bằng tiếng Việt cho 168 chương trình thường gặp, kèm lời khuyên có nên kết thúc hay không ([danh sách](resources/known-programs.json)).
+- **Nhắc chương trình đáng ngờ**: giả tên Windows, giả tài liệu, tệp bị sửa sau khi ký. Chỉ nêu lý do, không tự kết thúc và không thay thế phần mềm diệt virus. Tắt được trong Cài đặt → Dấu hiệu bên cạnh tên.
+- **Chế độ chơi game**: giảm ưu tiên CPU của các ứng dụng nền bạn chọn, trả lại như cũ khi tắt hoặc thoát. Luôn tắt khi mở VietTask; không đụng tới tiến trình Windows, bộ gõ và phần mềm chống gian lận.
 - **Không tự cập nhật qua mạng.** Đường kết nối của phần cập nhật bị chặn ngay trong code, mục cài đặt tương ứng đã được bỏ.
 - **Tên, logo, thư mục và dịch vụ riêng**, để không ghi đè lên Argus gốc nếu máy có cả hai. Tệp chạy bên trong vẫn tên là `argus.exe`.
 - **Bỏ lời mời của dự án gốc**: thẻ xin tặng sao, liên kết nhóm trò chuyện, mục gửi báo cáo phần cứng.
