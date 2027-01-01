@@ -287,6 +287,7 @@ mod tests {
     use argus_view_logic::game_mode::Lowered;
     use std::collections::{BTreeSet, HashSet};
     use std::os::windows::io::AsRawHandle;
+    use std::os::windows::process::CommandExt;
     use std::process::{Child, Command, Stdio};
     use std::sync::Arc;
     use std::sync::mpsc::channel;
@@ -329,6 +330,8 @@ mod tests {
         fn start(image: &std::path::Path) -> Self {
             let child = Command::new(image)
                 .args(["-n", "60", "127.0.0.1"])
+                // Not that of the test run, which may itself be lowered.
+                .creation_flags(NORMAL_PRIORITY_CLASS.0)
                 .stdout(Stdio::null())
                 .spawn()
                 .unwrap();
