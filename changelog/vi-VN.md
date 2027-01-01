@@ -10,6 +10,7 @@ VieTask hỏi bạn trước khi tải bản mới.
 
 ### Tính năng mới
 
+- **Danh sách chế độ chơi game**: Mỗi ứng dụng một dòng, có biểu tượng, số tiến trình, trạng thái hiện tại và nút Thêm hoặc Bỏ. Có thể chọn từ mọi ứng dụng đang chạy.
 - **Hỏi trước khi tải**: Khi có bản mới, VieTask cho xem có gì thay đổi rồi để bạn chọn tải xuống, để sau hoặc bỏ qua bản đó. Tải xong, VieTask hỏi lại lần nữa trước khi cài.
 
 ### Sửa lỗi

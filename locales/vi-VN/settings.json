@@ -999,14 +999,29 @@
   "game": {
     "title": "Chế độ chơi game",
     "desc": "Khi bật, các ứng dụng bên dưới được giảm ưu tiên CPU để nhường cho game. Khi tắt hoặc thoát VieTask, chúng trở lại như cũ.",
-    "none": "Chưa chọn ứng dụng nào. Hãy chọn bên dưới, hoặc bấm chuột phải vào một tiến trình rồi chọn “Giảm ưu tiên khi chơi game”.",
-    "list": "Sẽ giảm ưu tiên (bấm để bỏ):",
-    "offers": "Đang chạy và thường không cần khi chơi game (bấm để thêm):",
+    "none": "Chưa chọn ứng dụng nào. Hãy bấm Thêm ở danh sách bên dưới.",
+    "list": "Sẽ giảm ưu tiên khi chơi game ({count}):",
+    "offers": "Gợi ý thêm, đang chạy và thường không cần khi chơi game:",
     "add": "Thêm {name}",
     "remove": "Bỏ {name}",
     "auto": {
       "title": "Tự bật khi vào game",
       "desc": "Bật khi mở game và tắt khi game đóng. Ứng dụng đang phát nhạc, gọi thoại hoặc dùng mic sẽ không bị giảm ưu tiên. Nếu game không được nhận ra, hãy bấm chuột phải vào nó ở trang Tiến trình rồi chọn “Đây là game”."
+    },
+    "processes": {
+      "other": "{count} tiến trình"
+    },
+    "addShort": "Thêm",
+    "removeShort": "Bỏ",
+    "othersShow": "Chọn ứng dụng khác đang chạy ({count})",
+    "othersHide": "Ẩn các ứng dụng khác",
+    "state": {
+      "closed": "Chưa mở",
+      "waiting": "Đang chạy, chưa giảm",
+      "lowered": "Đang giảm ưu tiên",
+      "spared": "Chừa ra: có tiếng hoặc dùng mic",
+      "front": "Chừa ra: bạn đang dùng",
+      "low": "Vốn đã ở mức thấp"
     }
   },
   "smooth": {

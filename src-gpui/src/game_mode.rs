@@ -46,7 +46,11 @@ pub struct Choice {
 #[derive(Clone, Default)]
 pub struct Status {
     pub lowered: usize,
+    /// The programs lowered now, in lower case.
+    pub programs: BTreeSet<String>,
     pub refused: usize,
+    /// The program whose window is in front, in lower case.
+    pub front: Option<String>,
     /// The game that turned it on.
     pub game: Option<String>,
     /// Programs left alone for the sound they make.
@@ -268,8 +272,20 @@ impl Worker {
         if !(plan.lower.is_empty() && plan.raise.is_empty() && plan.forget.is_empty()) {
             write(&self.file, &self.held);
         }
+        let held: HashSet<u32> = self.held.iter().map(|held| held.pid).collect();
         *STATUS.lock().unwrap() = Some(Status {
             lowered: self.held.len(),
+            programs: snapshot
+                .processes
+                .iter()
+                .filter(|process| held.contains(&process.pid))
+                .map(|process| process.name.to_lowercase())
+                .collect(),
+            front: snapshot
+                .processes
+                .iter()
+                .find(|process| Some(process.pid) == front)
+                .map(|process| process.name.to_lowercase()),
             refused: self.refused.len(),
             game: plays.then(|| self.auto.game().unwrap_or_default().to_owned()),
             spared: told,

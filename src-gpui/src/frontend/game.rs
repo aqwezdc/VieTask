@@ -68,7 +68,7 @@ impl Desktop {
         cx.notify();
     }
 
-    fn games_told(&self) -> Told {
+    pub(in crate::frontend) fn games_told(&self) -> Told {
         Told {
             games: lower(self.prefs.get(GAMES, Vec::new())),
             no_games: lower(self.prefs.get(NO_GAMES, Vec::new())),

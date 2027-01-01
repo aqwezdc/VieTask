@@ -10,6 +10,7 @@ VieTask asks before it downloads a new version.
 
 ### Features
 
+- **Game mode’s list**: One line for each app, with its icon, its processes, what is done with it now and a button to add or remove it. Choose from every running app.
 - **Asks before downloading**: When there is a new version, VieTask shows what changed and lets you download it, decide later or skip it. After the download it asks once more before installing.
 
 ### Bug fixes

@@ -1009,14 +1009,30 @@
   "game": {
     "title": "Game mode",
     "desc": "While on, the apps below get less CPU priority so the game comes first. Turned off, or when VieTask exits, they go back to normal.",
-    "none": "No apps chosen yet. Choose one below, or right-click a process and pick “Lower in game mode”.",
-    "list": "Lowered in game mode (click to remove):",
-    "offers": "Running now, usually not needed while playing (click to add):",
+    "none": "No apps chosen yet. Click Add in the list below.",
+    "list": "Lowered in game mode ({count}):",
+    "offers": "Suggested: running now, usually not needed while playing:",
     "add": "Add {name}",
     "remove": "Remove {name}",
     "auto": {
       "title": "Turn game mode on by itself",
       "desc": "On when a game comes to the front, off when it ends. Apps that play sound or use the microphone (music, calls) are left alone. If a game is not recognized, right-click it on the Processes page and pick “This is a game”."
+    },
+    "processes": {
+      "one": "{count} process",
+      "other": "{count} processes"
+    },
+    "addShort": "Add",
+    "removeShort": "Remove",
+    "othersShow": "Choose from other running apps ({count})",
+    "othersHide": "Hide the other apps",
+    "state": {
+      "closed": "Not running",
+      "waiting": "Running, not lowered yet",
+      "lowered": "Lowered now",
+      "spared": "Left alone: sound or microphone",
+      "front": "Left alone: in use",
+      "low": "Already low by itself"
     }
   },
   "smooth": {

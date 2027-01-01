@@ -425,6 +425,8 @@ struct Desktop {
     adapter_listing: pages::AdapterListing,
     /// What "Check this computer" found (`pages/settings/health.rs`).
     health: pages::HealthCheck,
+    /// Whether game mode's card lists every program that runs.
+    game_others: bool,
     next_request: u64,
     interval: u64,
     paused: bool,
@@ -609,6 +611,7 @@ impl Desktop {
             quit_asked: None,
             adapter_listing: Default::default(),
             health: Default::default(),
+            game_others: false,
             next_request: 0,
             interval,
             paused: false,
