@@ -181,6 +181,15 @@ impl Desktop {
         } else {
             format!("{title}\n{}", label("processes.game.hint"))
         };
+        // Whether it would come on without a click.
+        let tip = format!(
+            "{tip}\n{}",
+            label(if self.game_auto() {
+                "processes.game.autoOn"
+            } else {
+                "processes.game.autoOff"
+            })
+        );
         div()
             .relative()
             .flex_shrink_0()

@@ -765,7 +765,9 @@
     "playing": "Tự bật vì {name} đang chạy.",
     "spared": "Chừa ra vì đang có tiếng hoặc dùng mic: {names}.",
     "isGame": "Đây là game",
-    "noGame": "Đây không phải game"
+    "noGame": "Đây không phải game",
+    "autoOn": "Tự bật khi vào game: đang bật.",
+    "autoOff": "Tự bật khi vào game: đang tắt. Bật trong Cài đặt → Quy tắc."
   },
   "smooth": {
     "skip": "Không cuộn mượt ở app này",

@@ -14,6 +14,7 @@ VieTask hỏi bạn trước khi tải bản mới.
 
 ### Sửa lỗi
 
+- **Chế độ chơi game**: Rê chuột vào nút tay cầm ở trang Tiến trình sẽ thấy tính năng tự bật khi vào game đang bật hay tắt.
 - **Nội dung mới của bản thử nghiệm**: Sau khi cập nhật lên một bản thử nghiệm, phần “Có gì mới” hiện đúng nội dung của bản đó, không còn hiện của bản trước.
 
 ## [0.11.0](https://github.com/aqwezdc/VieTask/releases/tag/v0.11.0) - 2027-01-01

@@ -731,7 +731,9 @@
     "playing": "Turned on by {name}.",
     "spared": "Left alone for their sound: {names}.",
     "isGame": "This is a game",
-    "noGame": "This is not a game"
+    "noGame": "This is not a game",
+    "autoOn": "Turning on by itself in games: on.",
+    "autoOff": "Turning on by itself in games: off. Turn it on in Settings, Rules."
   },
   "smooth": {
     "skip": "Do not smooth its wheel",
