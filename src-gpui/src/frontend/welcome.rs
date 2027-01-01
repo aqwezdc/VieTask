@@ -94,9 +94,15 @@ fn version(text: &str) -> Option<semver::Version> {
     semver::Version::parse(text.trim_start_matches('v')).ok()
 }
 
-/// Releases after `from` up to and including `to`, newest first.
+/// Releases after `from` up to and including `to`, newest first. A beta's
+/// notes are those of the release it leads to, shown as its own.
 fn between(releases: Vec<Release>, from: Option<&str>, to: &str) -> Vec<Release> {
+    let shown = to;
     let to = version(to);
+    let leads_to = to.as_ref().map(|to| semver::Version {
+        pre: semver::Prerelease::EMPTY,
+        ..to.clone()
+    });
     let from = from.and_then(version);
     let mut list = releases
         .into_iter()
@@ -104,9 +110,15 @@ fn between(releases: Vec<Release>, from: Option<&str>, to: &str) -> Vec<Release>
             let Some(v) = version(&r.version) else {
                 return false;
             };
-            to.as_ref().is_none_or(|to| v <= *to) && from.as_ref().is_none_or(|from| v > *from)
+            leads_to.as_ref().is_none_or(|to| v <= *to)
+                && from.as_ref().is_none_or(|from| v > *from)
         })
         .collect::<Vec<_>>();
+    if let Some(first) = list.first_mut()
+        && version(&first.version) == leads_to
+    {
+        first.version = shown.trim_start_matches('v').to_owned();
+    }
     if from.is_none() {
         list.truncate(1);
     }
@@ -470,7 +482,7 @@ impl Desktop {
 
 #[cfg(test)]
 mod tests {
-    use super::notes_in;
+    use super::{Release, between, notes_in};
     use crate::updater::ReleaseEntry;
 
     /// A release whose notes are `source`, with `translations` by locale.
@@ -484,6 +496,37 @@ mod tests {
                 .map(|(locale, notes)| ((*locale).to_owned(), (*notes).to_owned()))
                 .collect(),
         }
+    }
+
+    #[test]
+    fn a_beta_shows_the_notes_of_the_release_it_leads_to() {
+        let releases = || {
+            ["0.11.1", "0.11.0", "0.10.1"].map(|version| Release {
+                version: version.into(),
+                date: String::new(),
+                notes: version.into(),
+            })
+        };
+        let shown = |from, to| {
+            between(releases().into(), from, to)
+                .into_iter()
+                .map(|release| (release.version, release.notes))
+                .collect::<Vec<_>>()
+        };
+        let pair = |version: &str, notes: &str| (version.to_owned(), notes.to_owned());
+        assert_eq!(
+            shown(Some("0.11.0"), "0.11.1-beta.1"),
+            [pair("0.11.1-beta.1", "0.11.1")]
+        );
+        assert_eq!(
+            shown(Some("0.11.1-beta.1"), "0.11.1"),
+            [pair("0.11.1", "0.11.1")]
+        );
+        assert_eq!(shown(None, "0.11.0"), [pair("0.11.0", "0.11.0")]);
+        assert_eq!(
+            shown(Some("0.10.1"), "0.11.1"),
+            [pair("0.11.1", "0.11.1"), pair("0.11.0", "0.11.0")]
+        );
     }
 
     #[test]

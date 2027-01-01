@@ -4,6 +4,14 @@
 
 Những thay đổi của VieTask so với Argus gốc. Phiên bản lấy theo Argus mà VieTask dựa vào.
 
+## [0.11.1](https://github.com/aqwezdc/VieTask/releases/tag/v0.11.1) - 2027-01-01
+
+Bản sửa lỗi nhỏ, cũng là bản đầu tiên cài ngay từ trong ứng dụng.
+
+### Sửa lỗi
+
+- **Nội dung mới của bản thử nghiệm**: Sau khi cập nhật lên một bản thử nghiệm, phần “Có gì mới” hiện đúng nội dung của bản đó, không còn hiện của bản trước.
+
 ## [0.11.0](https://github.com/aqwezdc/VieTask/releases/tag/v0.11.0) - 2027-01-01
 
 Bản đầu tiên có cập nhật ngay trong ứng dụng: từ nay không cần tải bộ cài về cài tay.

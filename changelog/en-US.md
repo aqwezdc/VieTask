@@ -4,6 +4,14 @@
 
 User-visible changes in each Argus release. Versions follow [Semantic Versioning](https://semver.org/). This file is translated from the [Simplified Chinese changelog](zh-CN.md), entry for entry.
 
+## [0.11.1](https://github.com/aqwezdc/VieTask/releases/tag/v0.11.1) - 2027-01-01
+
+A small fix, and the first version installed from within the app.
+
+### Bug fixes
+
+- **What’s new in a beta**: After an update to a beta, “What’s new” shows that version’s changes instead of those of the version before.
+
 ## [0.11.0](https://github.com/aqwezdc/VieTask/releases/tag/v0.11.0) - 2027-01-01
 
 The first VieTask release that updates itself: no more installers to download by hand.
