@@ -46,7 +46,9 @@
     "starting": "正在啟動…",
     "download": "前往下載",
     "later": "稍後",
-    "close": "關閉"
+    "close": "關閉",
+    "skip": "Skip this version",
+    "ask": "Download this version? VieTask asks again before it installs. If you skip it, VieTask does not remind you of it; you can still find it with Check for updates."
   },
   "service": {
     "title": "更新特殊權限服務？",
@@ -56,6 +58,7 @@
   },
   "notification": {
     "ready": "更新已下載並通過簽章驗證。按一下檢視更新內容並安裝。",
-    "available": "免安裝版需從發行頁下載新版本。按一下檢視更新內容。"
+    "available": "免安裝版需從發行頁下載新版本。按一下檢視更新內容。",
+    "offer": "Click to see what is new and choose whether to download it."
   }
 }

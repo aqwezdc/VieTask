@@ -1,11 +1,11 @@
 # Tạo bộ cài VieTask (x64) trên máy chủ Windows của GitHub.
-# Chạy khi đẩy mã lên nhánh main hoặc vietask, hoặc bấm "Run workflow".
+# Chạy khi đẩy mã lên nhánh vietask, hoặc bấm "Run workflow".
 # Các bước lấy từ quy trình đóng gói của Argus gốc.
 name: Tạo bộ cài
 
 on:
   push:
-    branches: [main, vietask]
+    branches: [vietask]
     paths-ignore: ["**.md", "docs/**", "docs-en/**", "website/**"]
   workflow_dispatch:
 
@@ -252,9 +252,6 @@ jobs:
     needs: [build, tests]
     if: needs.build.outputs.release == 'true' && github.ref == 'refs/heads/vietask'
     environment: phat-hanh
-    concurrency:
-      group: phat-hanh
-      cancel-in-progress: false
     runs-on: windows-latest
     timeout-minutes: 30
     permissions:

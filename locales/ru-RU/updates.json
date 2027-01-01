@@ -51,7 +51,9 @@
     "starting": "Запуск…",
     "download": "Скачать",
     "later": "Позже",
-    "close": "Закрыть"
+    "close": "Закрыть",
+    "skip": "Skip this version",
+    "ask": "Download this version? VieTask asks again before it installs. If you skip it, VieTask does not remind you of it; you can still find it with Check for updates."
   },
   "service": {
     "title": "Обновить привилегированную службу?",
@@ -61,6 +63,7 @@
   },
   "notification": {
     "ready": "Обновление загружено, подпись проверена. Нажмите, чтобы посмотреть изменения и установить его.",
-    "available": "Портативная версия обновляется загрузкой новой версии со страницы релиза. Нажмите, чтобы посмотреть изменения."
+    "available": "Портативная версия обновляется загрузкой новой версии со страницы релиза. Нажмите, чтобы посмотреть изменения.",
+    "offer": "Click to see what is new and choose whether to download it."
   }
 }

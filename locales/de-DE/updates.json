@@ -49,7 +49,9 @@
     "starting": "Wird gestartet…",
     "download": "Herunterladen",
     "later": "Später",
-    "close": "Schließen"
+    "close": "Schließen",
+    "skip": "Skip this version",
+    "ask": "Download this version? VieTask asks again before it installs. If you skip it, VieTask does not remind you of it; you can still find it with Check for updates."
   },
   "service": {
     "title": "Den privilegierten Dienst aktualisieren?",
@@ -59,6 +61,7 @@
   },
   "notification": {
     "ready": "Das Update wurde heruntergeladen und seine Signatur geprüft. Klicken Sie, um die Neuerungen zu sehen und es zu installieren.",
-    "available": "Die portable Version wird aktualisiert, indem Sie die neue Version von der Release-Seite herunterladen. Klicken Sie, um die Neuerungen zu sehen."
+    "available": "Die portable Version wird aktualisiert, indem Sie die neue Version von der Release-Seite herunterladen. Klicken Sie, um die Neuerungen zu sehen.",
+    "offer": "Click to see what is new and choose whether to download it."
   }
 }

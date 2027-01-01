@@ -51,7 +51,9 @@
     "starting": "Запуск…",
     "download": "Завантажити",
     "later": "Пізніше",
-    "close": "Закрити"
+    "close": "Закрити",
+    "skip": "Skip this version",
+    "ask": "Download this version? VieTask asks again before it installs. If you skip it, VieTask does not remind you of it; you can still find it with Check for updates."
   },
   "service": {
     "title": "Оновити привілейовану службу?",
@@ -61,6 +63,7 @@
   },
   "notification": {
     "ready": "Оновлення завантажено, а його цифровий підпис перевірено. Натисніть, щоб переглянути зміни та встановити його.",
-    "available": "Портативну версію оновлюють, завантаживши новий випуск зі сторінки релізу. Натисніть, щоб переглянути зміни."
+    "available": "Портативну версію оновлюють, завантаживши новий випуск зі сторінки релізу. Натисніть, щоб переглянути зміни.",
+    "offer": "Click to see what is new and choose whether to download it."
   }
 }

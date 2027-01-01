@@ -46,7 +46,9 @@
     "starting": "正在启动…",
     "download": "前往下载",
     "later": "稍后",
-    "close": "关闭"
+    "close": "关闭",
+    "skip": "Skip this version",
+    "ask": "Download this version? VieTask asks again before it installs. If you skip it, VieTask does not remind you of it; you can still find it with Check for updates."
   },
   "service": {
     "title": "更新特权服务？",
@@ -56,6 +58,7 @@
   },
   "notification": {
     "ready": "更新已下载并通过签名校验。单击查看更新内容并安装。",
-    "available": "免安装版需从发布页下载新版本。单击查看更新内容。"
+    "available": "免安装版需从发布页下载新版本。单击查看更新内容。",
+    "offer": "Click to see what is new and choose whether to download it."
   }
 }

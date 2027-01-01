@@ -72,9 +72,13 @@ pub(super) fn offers(state: UpdatePhase) -> bool {
 }
 
 impl Desktop {
-    /// The About page's Check for updates: the dialog of a release offered
+    /// Check for updates, on the About page and in the settings: the dialog of a release offered
     /// already, otherwise a check, followed until it ends.
-    pub(super) fn check_update_from_about(&mut self, window: &mut Window, cx: &mut Context<Self>) {
+    pub(in crate::frontend) fn check_update_now(
+        &mut self,
+        window: &mut Window,
+        cx: &mut Context<Self>,
+    ) {
         if self
             .held
             .updates

@@ -48,7 +48,9 @@
     "starting": "Đang bắt đầu…",
     "download": "Tải xuống",
     "later": "Để sau",
-    "close": "Đóng"
+    "close": "Đóng",
+    "skip": "Bỏ qua bản này",
+    "ask": "Bạn có muốn tải bản này không? Tải xong, VieTask sẽ hỏi lại trước khi cài. Nếu bỏ qua, VieTask không nhắc về bản này nữa; muốn cài lại thì bấm Kiểm tra cập nhật."
   },
   "service": {
     "title": "Cập nhật dịch vụ đặc quyền?",
@@ -58,6 +60,7 @@
   },
   "notification": {
     "ready": "Đã tải xong bản cập nhật và xác minh chữ ký. Nhấp để xem có gì mới và cài đặt.",
-    "available": "Với bản chạy ngay, hãy cập nhật bằng cách tải bản mới từ trang phát hành. Nhấp để xem có gì mới."
+    "available": "Với bản chạy ngay, hãy cập nhật bằng cách tải bản mới từ trang phát hành. Nhấp để xem có gì mới.",
+    "offer": "Nhấp để xem có gì mới và chọn có tải hay không."
   }
 }

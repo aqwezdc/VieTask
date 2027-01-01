@@ -17,6 +17,14 @@ pub fn check_update(app: &Host) -> UpdateStatus {
     updater::status(app)
 }
 
+/// Downloads the release offered, once the user agreed to it; progress
+/// arrives as `update-status` events.
+pub fn download_update(app: &Host, version: String) -> UpdateStatus {
+    let handle = app.clone();
+    crate::async_runtime::spawn(async move { updater::download(&handle, version).await });
+    updater::status(app)
+}
+
 /// Runs the downloaded installer; Argus exits and the installer relaunches it.
 pub fn install_update(app: &Host) -> Result<(), updater::InstallError> {
     updater::install(app)

@@ -569,7 +569,8 @@
       "downloadedOf": "Se han descargado {received} de {total} desde {source}.",
       "checked": "Última comprobación: {time}.",
       "checkedFrom": "Última comprobación: {time}, de {source}.",
-      "source": "Las actualizaciones proceden de GitHub Releases o del servidor espejo oficial de Argus. Se verifica la firma del instalador antes de instalar."
+      "source": "Las actualizaciones proceden de GitHub Releases o del servidor espejo oficial de Argus. Se verifica la firma del instalador antes de instalar.",
+      "offer": "Not downloaded yet. VieTask downloads it only if you agree."
     },
     "restart": "Reiniciar y actualizar",
     "download": "Descargar",

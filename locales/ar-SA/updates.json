@@ -53,7 +53,9 @@
     "starting": "جارٍ البدء…",
     "download": "تنزيل",
     "later": "لاحقًا",
-    "close": "إغلاق"
+    "close": "إغلاق",
+    "skip": "Skip this version",
+    "ask": "Download this version? VieTask asks again before it installs. If you skip it, VieTask does not remind you of it; you can still find it with Check for updates."
   },
   "service": {
     "title": "هل تريد تحديث الخدمة ذات الامتيازات؟",
@@ -63,6 +65,7 @@
   },
   "notification": {
     "ready": "تم تنزيل التحديث والتحقق من توقيعه. انقر لعرض الجديد وتثبيته.",
-    "available": "يُحدَّث الإصدار المحمول بتنزيل الإصدار الجديد من صفحة الإصدارات. انقر لعرض الجديد."
+    "available": "يُحدَّث الإصدار المحمول بتنزيل الإصدار الجديد من صفحة الإصدارات. انقر لعرض الجديد.",
+    "offer": "Click to see what is new and choose whether to download it."
   }
 }

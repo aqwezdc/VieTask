@@ -560,14 +560,15 @@
       "downloadedOf": "Downloaded {received} of {total} from {source}.",
       "checked": "Last checked: {time}.",
       "checkedFrom": "Last checked: {time}, from {source}.",
-      "source": "Updates come only from VieTask’s releases on GitHub. An installer runs only if it carries VieTask’s own signature."
+      "source": "Updates come only from VieTask’s releases on GitHub. An installer runs only if it carries VieTask’s own signature.",
+      "offer": "Not downloaded yet. VieTask downloads it only if you agree."
     },
     "restart": "Restart and update",
     "download": "Download",
     "check": "Check for updates",
     "auto": {
       "title": "Check for updates automatically",
-      "desc": "Checks once a day. New versions download in the background and are installed only after confirmation."
+      "desc": "Looks once a day. VieTask asks before it downloads a new version and before it installs it."
     },
     "whatsNew": {
       "title": "Show what's new after updating",

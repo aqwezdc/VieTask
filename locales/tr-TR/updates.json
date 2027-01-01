@@ -49,7 +49,9 @@
     "starting": "Başlatılıyor…",
     "download": "İndir",
     "later": "Daha sonra",
-    "close": "Kapat"
+    "close": "Kapat",
+    "skip": "Skip this version",
+    "ask": "Download this version? VieTask asks again before it installs. If you skip it, VieTask does not remind you of it; you can still find it with Check for updates."
   },
   "service": {
     "title": "Ayrıcalıklı hizmet güncellensin mi?",
@@ -59,6 +61,7 @@
   },
   "notification": {
     "ready": "Güncelleme indirildi ve imzası doğrulandı. Yenilikleri görmek ve yüklemek için tıklayın.",
-    "available": "Taşınabilir sürüm, yeni sürüm sürüm sayfasından indirilerek güncellenir. Yenilikleri görmek için tıklayın."
+    "available": "Taşınabilir sürüm, yeni sürüm sürüm sayfasından indirilerek güncellenir. Yenilikleri görmek için tıklayın.",
+    "offer": "Click to see what is new and choose whether to download it."
   }
 }

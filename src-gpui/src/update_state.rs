@@ -109,6 +109,9 @@ pub(crate) struct Inner {
     pub(crate) reroute: tokio::sync::watch::Sender<()>,
     /// Checks ended so far (`UpdateStatus::checks_ended`).
     ended: u64,
+    /// The release the user agreed to download (`updater::download`); any
+    /// other is only offered.
+    pub(crate) agreed: Option<String>,
 }
 
 impl Inner {
@@ -122,6 +125,7 @@ impl Inner {
             generation: 0,
             reroute: tokio::sync::watch::Sender::new(()),
             ended: 0,
+            agreed: None,
         }
     }
 
@@ -148,6 +152,7 @@ impl Inner {
         self.reroute.send_replace(());
         self.again = false;
         self.ready = None;
+        self.agreed = None;
         self.next_check = 0;
         self.status = UpdateStatus {
             state: UpdatePhase::Idle,

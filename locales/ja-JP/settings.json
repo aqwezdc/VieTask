@@ -541,7 +541,8 @@
       "downloadedOf": "{source} から {total} 中 {received} をダウンロードしました。",
       "checked": "最終チェック日：{time}。",
       "checkedFrom": "最終チェック：{time}、{source} から。",
-      "source": "アップデートは GitHub リリースまたは公式 Argus ミラーから提供されます。Argus は、インストール前にインストーラーの署名を検証します。"
+      "source": "アップデートは GitHub リリースまたは公式 Argus ミラーから提供されます。Argus は、インストール前にインストーラーの署名を検証します。",
+      "offer": "Not downloaded yet. VieTask downloads it only if you agree."
     },
     "restart": "再起動とアップデート",
     "download": "ダウンロード",

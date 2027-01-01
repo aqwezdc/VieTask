@@ -57,6 +57,7 @@ impl Desktop {
             state,
             Some(UpdatePhase::Checking | UpdatePhase::Downloading | UpdatePhase::Installing)
         );
+        let portable = status.is_some_and(|status| status.portable);
         let installing = self.overlay.busy.contains("install");
         // The installer's size once it is known.
         let total = status
@@ -92,7 +93,8 @@ impl Desktop {
             match status.state {
                 UpdatePhase::Disabled => status.error.clone().unwrap_or_default(),
                 UpdatePhase::Ready => label("settings.update.detail.ready"),
-                UpdatePhase::Available => label("updates.dialog.portable"),
+                UpdatePhase::Available if status.portable => label("updates.dialog.portable"),
+                UpdatePhase::Available => label("settings.update.detail.offer"),
                 UpdatePhase::Downloading => match total {
                     Some(total) => tr!(
                         "settings.update.detail.downloadedOf",
@@ -172,20 +174,15 @@ impl Desktop {
                 self.btn(
                     "update-download",
                     label("settings.update.download"),
-                    Some("ExternalIcon"),
+                    Some(if portable {
+                        "ExternalIcon"
+                    } else {
+                        "DownloadIcon"
+                    }),
                     Tone::Accent,
                 )
                 .on_click(cx.listener(move |this, _, window, cx| {
-                    this.request(
-                        crate::app_command::AppCommand::OpenReleasePage {
-                            version: version.clone(),
-                            portable_download: true,
-                        },
-                        None,
-                        crate::app_command::RequestMeta::default(),
-                        window,
-                        cx,
-                    );
+                    this.take_update(version.clone(), window, cx)
                 }))
                 .into_any_element(),
             );
@@ -199,15 +196,8 @@ impl Desktop {
                     Tone::Plain,
                 )
                 .inert(status.is_none() || busy)
-                .on_click(cx.listener(|this, _, window, cx| {
-                    this.request(
-                        crate::app_command::AppCommand::CheckUpdate,
-                        None,
-                        crate::app_command::RequestMeta::default(),
-                        window,
-                        cx,
-                    );
-                }))
+                // What it finds asks at once whether to download it.
+                .on_click(cx.listener(|this, _, window, cx| this.check_update_now(window, cx)))
                 .into_any_element(),
             );
         }

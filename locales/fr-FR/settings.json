@@ -569,7 +569,8 @@
       "downloadedOf": "Téléchargé {received} de {total} à partir de {source}.",
       "checked": "Dernière vérification : {time}.",
       "checkedFrom": "Dernière vérification : {time}, de {source}.",
-      "source": "Les mises à jour proviennent de GitHub Releases ou du miroir officiel d’Argus. La signature du programme d’installation est vérifiée avant l’installation."
+      "source": "Les mises à jour proviennent de GitHub Releases ou du miroir officiel d’Argus. La signature du programme d’installation est vérifiée avant l’installation.",
+      "offer": "Not downloaded yet. VieTask downloads it only if you agree."
     },
     "restart": "Redémarrer et mettre à jour",
     "download": "Télécharger",

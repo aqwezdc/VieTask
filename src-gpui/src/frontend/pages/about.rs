@@ -128,9 +128,7 @@ impl Desktop {
             self.btn(id, text, Some("RefreshIcon"), Tone::Plain)
                 // Until the updater's state is known.
                 .inert(state.is_none())
-                .on_click(
-                    cx.listener(|this, _, window, cx| this.check_update_from_about(window, cx)),
-                )
+                .on_click(cx.listener(|this, _, window, cx| this.check_update_now(window, cx)))
         };
         Some(button.into_any_element())
     }

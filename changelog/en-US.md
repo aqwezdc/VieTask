@@ -6,7 +6,11 @@ User-visible changes in each Argus release. Versions follow [Semantic Versioning
 
 ## [0.11.1](https://github.com/aqwezdc/VieTask/releases/tag/v0.11.1) - 2027-01-01
 
-A small fix, and the first version installed from within the app.
+VieTask asks before it downloads a new version.
+
+### Features
+
+- **Asks before downloading**: When there is a new version, VieTask shows what changed and lets you download it, decide later or skip it. After the download it asks once more before installing.
 
 ### Bug fixes
 

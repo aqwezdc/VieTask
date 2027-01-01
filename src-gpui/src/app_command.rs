@@ -767,6 +767,10 @@ pub enum AppCommand {
     Quit,
     UpdateStatus,
     CheckUpdate,
+    /// Downloads the release offered, which the user agreed to.
+    DownloadUpdate {
+        version: String,
+    },
     InstallUpdate,
     SetUpdateSettings {
         check: bool,
@@ -1147,7 +1151,7 @@ impl AppReply {
             "watch_process" => serde_json::from_value(value)
                 .map(Self::WatchProcess)
                 .map_err(|_| decode_err()),
-            "update_status" | "check_update" => serde_json::from_value(value)
+            "update_status" | "check_update" | "download_update" => serde_json::from_value(value)
                 .map(Self::UpdateStatus)
                 .map_err(|_| decode_err()),
             "delete_service" => serde_json::from_value(value)
@@ -1260,6 +1264,7 @@ impl AppCommand {
             Self::Quit => "quit",
             Self::UpdateStatus => "update_status",
             Self::CheckUpdate => "check_update",
+            Self::DownloadUpdate { .. } => "download_update",
             Self::InstallUpdate => "install_update",
             Self::SetUpdateSettings { .. } => "set_update_settings",
             Self::OpenReleasePage { .. } => "open_release_page",
@@ -1712,7 +1717,9 @@ impl AppCommand {
                 route,
                 proxy,
             } => json!({ "check": check, "channel": channel, "route": route, "proxy": proxy }),
-            Self::OpenReleasePage { version, .. } => json!({ "version": version }),
+            Self::DownloadUpdate { version } | Self::OpenReleasePage { version, .. } => {
+                json!({ "version": version })
+            }
             Self::OpenProjectPage { page } => json!({ "page": page }),
             Self::OpenHardwareIssue { title, code } => json!({ "title": title, "code": code }),
             Self::OpenHelp { help } => json!({ "help": help.name() }),

@@ -4,6 +4,16 @@ Trình quản lý tác vụ tiếng Việt cho Windows 10/11 (64-bit), được 
 
 VieTask không do nhóm phát triển Argus phát hành. Nếu gặp lỗi, đừng báo cho dự án Argus. README gốc nằm ở [README.argus.md](README.argus.md).
 
+## Cài đặt
+
+1. Mở [bản phát hành mới nhất](https://github.com/aqwezdc/VieTask/releases/latest) và tải tệp `VieTask_..._x64-setup.exe`.
+2. Chạy tệp đó. Bộ cài chưa có chứng chỉ thương mại nên Windows có thể hiện cảnh báo SmartScreen: bấm **More info → Run anyway** (**Thông tin thêm → Vẫn chạy**).
+3. Những lần sau không cần tải lại: vào **Cài đặt → Cập nhật** ngay trong VieTask.
+
+Chỉ tải VieTask từ trang này. Muốn kiểm tra tệp đã tải, so mã SHA-256 với `SHA256SUMS.txt` trong cùng trang.
+
+Gỡ cài đặt như mọi ứng dụng khác, trong phần Ứng dụng của Windows.
+
 ## Khác gì so với Argus
 
 Những thay đổi dưới đây được thực hiện vào tháng 1/2027:
@@ -14,7 +24,7 @@ Những thay đổi dưới đây được thực hiện vào tháng 1/2027:
 - **Chế độ chơi game**: giảm ưu tiên CPU của các ứng dụng nền bạn chọn, trả lại như cũ khi tắt hoặc thoát. Có thể chọn để nó tự bật khi vào game và tự tắt khi game đóng. Ứng dụng đang phát tiếng hoặc dùng mic (nhạc, cuộc gọi) được chừa ra; không đụng tới tiến trình Windows, bộ gõ và phần mềm chống gian lận.
 - **Làm mượt Windows**: cuộn chuột mượt ở mọi ứng dụng, và trên Windows 10 có thêm thanh tác vụ trong suốt, kính mờ hoặc đổi màu, icon ra giữa; có cả gợn sóng khi bấm chuột. Mặc định tắt. Phần này chạy thành một tiến trình riêng (`argus.exe --smooth`), không chèn gì vào Explorer hay ứng dụng khác, và trả mọi thứ về như cũ khi thoát. Khi có game cần phần mềm chống gian lận đang chạy, nó ngừng theo dõi chuột.
 - **Kiểm tra máy**: tìm những thiết lập hay khiến máy chậm hoặc kém an toàn (màn hình cắm nhầm card, tần số quét thấp, RAM chưa chạy đủ tốc độ, tắt cập nhật, tắt chống virus, ổ đầy, phần mềm điều khiển từ xa...) và chỉ chỗ sửa. Chỉ xem, không tự thay đổi và không gửi gì đi.
-- **Cập nhật chỉ từ kho này.** Ứng dụng không tải bản của Argus gốc và không dùng máy chủ trung gian. Bản mới phải mang đúng chữ ký của VieTask và chỉ được cài khi bạn bấm.
+- **Cập nhật chỉ từ kho này.** Ứng dụng không tải bản của Argus gốc và không dùng máy chủ trung gian. Bản mới phải mang đúng chữ ký của VieTask và VieTask hỏi bạn trước khi tải, trước khi cài.
 - **Tên, logo, thư mục và dịch vụ riêng**, để không ghi đè lên Argus gốc nếu máy có cả hai. Tệp chạy bên trong vẫn tên là `argus.exe`.
 - **Bỏ lời mời của dự án gốc**: thẻ xin tặng sao, liên kết nhóm trò chuyện, mục gửi báo cáo phần cứng.
 

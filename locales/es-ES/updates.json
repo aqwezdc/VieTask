@@ -50,7 +50,9 @@
     "starting": "Iniciando…",
     "download": "Descargar",
     "later": "Más tarde",
-    "close": "Cerrar"
+    "close": "Cerrar",
+    "skip": "Skip this version",
+    "ask": "Download this version? VieTask asks again before it installs. If you skip it, VieTask does not remind you of it; you can still find it with Check for updates."
   },
   "service": {
     "title": "¿Actualizar el servicio privilegiado?",
@@ -60,6 +62,7 @@
   },
   "notification": {
     "ready": "La actualización se ha descargado y su firma se ha verificado. Haga clic para ver las novedades e instalarla.",
-    "available": "La versión portátil se actualiza descargando la nueva versión desde la página de lanzamiento. Haga clic para ver las novedades."
+    "available": "La versión portátil se actualiza descargando la nueva versión desde la página de lanzamiento. Haga clic para ver las novedades.",
+    "offer": "Click to see what is new and choose whether to download it."
   }
 }

@@ -46,7 +46,9 @@
     "starting": "시작 중…",
     "download": "다운로드",
     "later": "나중에",
-    "close": "닫기"
+    "close": "닫기",
+    "skip": "Skip this version",
+    "ask": "Download this version? VieTask asks again before it installs. If you skip it, VieTask does not remind you of it; you can still find it with Check for updates."
   },
   "service": {
     "title": "특권 서비스를 업데이트할까요?",
@@ -56,6 +58,7 @@
   },
   "notification": {
     "ready": "업데이트를 다운로드하고 서명을 확인했습니다. 클릭하면 업데이트 내역을 보고 설치할 수 있습니다.",
-    "available": "포터블 버전은 릴리스 페이지에서 새 버전을 다운로드해야 합니다. 클릭하면 업데이트 내역을 볼 수 있습니다."
+    "available": "포터블 버전은 릴리스 페이지에서 새 버전을 다운로드해야 합니다. 클릭하면 업데이트 내역을 볼 수 있습니다.",
+    "offer": "Click to see what is new and choose whether to download it."
   }
 }

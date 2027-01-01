@@ -560,7 +560,8 @@
       "downloadedOf": "{source} kaynağından {total} içinden {received} indirildi.",
       "checked": "Son denetim: {time}.",
       "checkedFrom": "Son denetim: {time}, {source} kaynağından.",
-      "source": "Güncellemeler GitHub Releases'ten veya resmi Argus yansısından gelir. Argus, yüklemeden önce yükleyici imzasını doğrular."
+      "source": "Güncellemeler GitHub Releases'ten veya resmi Argus yansısından gelir. Argus, yüklemeden önce yükleyici imzasını doğrular.",
+      "offer": "Not downloaded yet. VieTask downloads it only if you agree."
     },
     "restart": "Yeniden başlat ve güncelle",
     "download": "İndir",

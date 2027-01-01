@@ -533,7 +533,8 @@
       "downloadedOf": "다운로드: {received} / {total} · 출처: {source}",
       "checked": "마지막 확인: {time}",
       "checkedFrom": "마지막 확인: {time} · 출처: {source}",
-      "source": "업데이트는 GitHub 릴리스 또는 Argus 공식 미러에서 제공됩니다. 설치하기 전에 설치 프로그램의 서명을 확인합니다."
+      "source": "업데이트는 GitHub 릴리스 또는 Argus 공식 미러에서 제공됩니다. 설치하기 전에 설치 프로그램의 서명을 확인합니다.",
+      "offer": "Not downloaded yet. VieTask downloads it only if you agree."
     },
     "restart": "다시 시작하고 업데이트",
     "download": "다운로드",

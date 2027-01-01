@@ -578,7 +578,8 @@
       "downloadedOf": "Завантажено {received} із {total} із джерела {source}.",
       "checked": "Остання перевірка: {time}.",
       "checkedFrom": "Остання перевірка: {time}, джерело — {source}.",
-      "source": "Оновлення надходять із GitHub Releases або офіційного дзеркала Argus. Перед встановленням Argus перевіряє підпис інсталятора."
+      "source": "Оновлення надходять із GitHub Releases або офіційного дзеркала Argus. Перед встановленням Argus перевіряє підпис інсталятора.",
+      "offer": "Not downloaded yet. VieTask downloads it only if you agree."
     },
     "restart": "Перезапустити й оновити",
     "download": "Завантажити",

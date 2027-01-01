@@ -596,7 +596,8 @@
       "downloadedOf": "تم تنزيل {received} من {total} من {source}.",
       "checked": "آخر تحقق: {time}.",
       "checkedFrom": "آخر تحقق: {time}، من {source}.",
-      "source": "تأتي التحديثات من إصدارات GitHub أو من المرآة الرسمية لـ Argus. يتحقق Argus من توقيع برنامج التثبيت قبل التثبيت."
+      "source": "تأتي التحديثات من إصدارات GitHub أو من المرآة الرسمية لـ Argus. يتحقق Argus من توقيع برنامج التثبيت قبل التثبيت.",
+      "offer": "Not downloaded yet. VieTask downloads it only if you agree."
     },
     "restart": "إعادة التشغيل والتحديث",
     "download": "تنزيل",

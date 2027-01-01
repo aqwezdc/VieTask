@@ -569,7 +569,8 @@
       "downloadedOf": "Scaricati {received} di {total} da {source}.",
       "checked": "Ultimo controllo: {time}.",
       "checkedFrom": "Ultimo controllo: {time}, da {source}.",
-      "source": "Gli aggiornamenti provengono da GitHub Releases o dal mirror ufficiale di Argus. Argus verifica la firma del programma di installazione prima di procedere."
+      "source": "Gli aggiornamenti provengono da GitHub Releases o dal mirror ufficiale di Argus. Argus verifica la firma del programma di installazione prima di procedere.",
+      "offer": "Not downloaded yet. VieTask downloads it only if you agree."
     },
     "restart": "Riavvia e aggiorna",
     "download": "Scarica",

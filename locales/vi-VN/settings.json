@@ -551,14 +551,15 @@
       "downloadedOf": "Đã tải {received} trên {total} từ {source}.",
       "checked": "Lần kiểm tra cuối: {time}.",
       "checkedFrom": "Lần kiểm tra cuối: {time}, từ {source}.",
-      "source": "Bản cập nhật chỉ lấy từ trang phát hành của VieTask trên GitHub. Bộ cài phải có đúng chữ ký của VieTask mới được cài."
+      "source": "Bản cập nhật chỉ lấy từ trang phát hành của VieTask trên GitHub. Bộ cài phải có đúng chữ ký của VieTask mới được cài.",
+      "offer": "Chưa tải. VieTask chỉ tải khi bạn đồng ý."
     },
     "restart": "Khởi động lại và cập nhật",
     "download": "Tải xuống",
     "check": "Kiểm tra cập nhật",
     "auto": {
       "title": "Tự động kiểm tra cập nhật",
-      "desc": "Kiểm tra mỗi ngày một lần. Bản mới được tải ngầm và chỉ cài khi bạn xác nhận."
+      "desc": "Kiểm tra mỗi ngày một lần. Có bản mới thì VieTask hỏi bạn trước khi tải và trước khi cài."
     },
     "whatsNew": {
       "title": "Hiện nội dung mới sau khi cập nhật",

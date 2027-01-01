@@ -48,7 +48,9 @@
     "starting": "起動中…",
     "download": "ダウンロード",
     "later": "後で",
-    "close": "閉じる"
+    "close": "閉じる",
+    "skip": "Skip this version",
+    "ask": "Download this version? VieTask asks again before it installs. If you skip it, VieTask does not remind you of it; you can still find it with Check for updates."
   },
   "service": {
     "title": "特権サービスを更新しますか？",
@@ -58,6 +60,7 @@
   },
   "notification": {
     "ready": "更新はダウンロード済みで、署名を検証しました。クリックして更新内容を確認し、インストールできます。",
-    "available": "ポータブル版はリリース ページから新しいバージョンをダウンロードして更新します。クリックして更新内容を確認できます。"
+    "available": "ポータブル版はリリース ページから新しいバージョンをダウンロードして更新します。クリックして更新内容を確認できます。",
+    "offer": "Click to see what is new and choose whether to download it."
   }
 }

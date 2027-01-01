@@ -352,6 +352,9 @@ pub fn execute(host: &Host, command: AppCommand) -> Result<AppReply, HostActionE
         }
         AppCommand::UpdateStatus => Ok(AppReply::UpdateStatus(commands::update_status(host))),
         AppCommand::CheckUpdate => Ok(AppReply::UpdateStatus(commands::check_update(host))),
+        AppCommand::DownloadUpdate { version } => Ok(AppReply::UpdateStatus(
+            commands::download_update(host, version),
+        )),
         AppCommand::InstallUpdate => {
             commands::install_update(host)?;
             Ok(AppReply::Unit)

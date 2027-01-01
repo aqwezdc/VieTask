@@ -6,7 +6,11 @@ Những thay đổi của VieTask so với Argus gốc. Phiên bản lấy theo 
 
 ## [0.11.1](https://github.com/aqwezdc/VieTask/releases/tag/v0.11.1) - 2027-01-01
 
-Bản sửa lỗi nhỏ, cũng là bản đầu tiên cài ngay từ trong ứng dụng.
+VieTask hỏi bạn trước khi tải bản mới.
+
+### Tính năng mới
+
+- **Hỏi trước khi tải**: Khi có bản mới, VieTask cho xem có gì thay đổi rồi để bạn chọn tải xuống, để sau hoặc bỏ qua bản đó. Tải xong, VieTask hỏi lại lần nữa trước khi cài.
 
 ### Sửa lỗi
 

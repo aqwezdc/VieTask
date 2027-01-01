@@ -569,7 +569,8 @@
       "downloadedOf": "הורדו {received} מתוך {total} מ-{source}.",
       "checked": "בדיקה אחרונה: {time}.",
       "checkedFrom": "בדיקה אחרונה: {time}, מ-{source}.",
-      "source": "העדכונים מגיעים מ-GitHub Releases או מאתר המראה הרשמי של Argus. Argus מאמת את חתימת תוכנית ההתקנה לפני ההתקנה."
+      "source": "העדכונים מגיעים מ-GitHub Releases או מאתר המראה הרשמי של Argus. Argus מאמת את חתימת תוכנית ההתקנה לפני ההתקנה.",
+      "offer": "Not downloaded yet. VieTask downloads it only if you agree."
     },
     "restart": "הפעל מחדש ועדכן",
     "download": "הורד",

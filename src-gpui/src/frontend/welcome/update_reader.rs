@@ -584,8 +584,42 @@ impl Desktop {
             .into_any_element()
     }
 
-    /// The update dialog's main action: install a ready update, or open the
-    /// release page for a portable copy.
+    /// Takes the offered release up: downloads it, or for a portable copy
+    /// opens its release page.
+    pub(in crate::frontend) fn take_update(
+        &mut self,
+        version: String,
+        window: &mut Window,
+        cx: &mut Context<Self>,
+    ) {
+        use crate::app_command::AppCommand;
+        // Agreed to after all: reminders of it come again.
+        if self.prefs.get::<String>("updateDismissed", String::new()) == version {
+            self.prefs.set("updateDismissed", "");
+        }
+        let portable = self
+            .held
+            .updates
+            .get()
+            .is_some_and(|status| status.portable);
+        self.request(
+            if portable {
+                AppCommand::OpenReleasePage {
+                    version,
+                    portable_download: true,
+                }
+            } else {
+                AppCommand::DownloadUpdate { version }
+            },
+            None,
+            crate::app_command::RequestMeta::default(),
+            window,
+            cx,
+        );
+    }
+
+    /// The update dialog's main action: install a ready update, or take up
+    /// the one offered.
     pub(in crate::frontend) fn update_primary(
         &mut self,
         window: &mut Window,
@@ -601,17 +635,12 @@ impl Desktop {
             }
             UpdatePhase::Available => {
                 let version = status.version.clone().unwrap_or_default();
-                self.request(
-                    crate::app_command::AppCommand::OpenReleasePage {
-                        version,
-                        portable_download: true,
-                    },
-                    None,
-                    crate::app_command::RequestMeta::default(),
-                    window,
-                    cx,
-                );
-                self.close_overlay(window, cx);
+                let portable = status.portable;
+                self.take_update(version, window, cx);
+                // A download goes on in the dialog, up to the way to install.
+                if portable {
+                    self.close_overlay(window, cx);
+                }
             }
             UpdatePhase::Disabled
             | UpdatePhase::Idle
@@ -684,6 +713,7 @@ impl Desktop {
         let can_install =
             offer && matches!(state, Some(UpdatePhase::Ready | UpdatePhase::Installing));
         let can_download = offer && state == Some(UpdatePhase::Available);
+        let portable = status.is_some_and(|status| status.portable);
         // The installer's size, once known.
         let total = status
             .and_then(|status| status.total)
@@ -786,12 +816,31 @@ impl Desktop {
                 self.btn(
                     format!("modal-{id}-download"),
                     label("updates.dialog.download"),
-                    Some("ExternalIcon"),
+                    Some(if portable {
+                        "ExternalIcon"
+                    } else {
+                        "DownloadIcon"
+                    }),
                     Tone::Accent,
                 )
                 .min_w(px(96.))
                 .track_focus(&primary)
                 .on_click(cx.listener(|this, _, window, cx| this.update_primary(window, cx))),
+            );
+        }
+        if can_download {
+            let version = target.clone();
+            footer = footer.child(
+                self.btn(
+                    format!("modal-{id}-skip"),
+                    label("updates.dialog.skip"),
+                    None,
+                    Tone::Plain,
+                )
+                .on_click(cx.listener(move |this, _, window, cx| {
+                    this.prefs.set("updateDismissed", &version);
+                    this.close_overlay(window, cx);
+                })),
             );
         }
         footer = if can_install || can_download {
@@ -901,10 +950,13 @@ impl Desktop {
                                     "update-rise-portable",
                                     id,
                                     6,
-                                    div()
-                                        .text_size(theme::font(12.))
-                                        .text_color(p.muted)
-                                        .child(label("updates.dialog.portable")),
+                                    div().text_size(theme::font(12.)).text_color(p.muted).child(
+                                        label(if portable {
+                                            "updates.dialog.portable"
+                                        } else {
+                                            "updates.dialog.ask"
+                                        }),
+                                    ),
                                     cx,
                                 ),
                             )

@@ -1,8 +1,8 @@
 //! In-app updates from GitHub Releases.
 //!
 //! A background thread checks a minute after start and then daily. An update
-//! is downloaded right away but installed only when the user asks, because
-//! installing exits Argus. Each channel has a manifest attached to the latest
+//! is downloaded only once the user agrees to that release (`download`), and
+//! installed only when the user asks, because installing exits Argus. Each channel has a manifest attached to the latest
 //! stable release (`latest.json`, `beta.json`, written by the release
 //! workflow), fetched from GitHub, the official mirror, or a GitHub proxy. The
 //! installer must carry a signature from the key in resources/app.json that also
@@ -511,6 +511,23 @@ pub async fn check(app: &Host) {
     }
 }
 
+/// Downloads `version`, which a check offered and the user agreed to: looks
+/// again, as what was offered may be gone or replaced by now, and downloads
+/// it if it is still this one.
+pub async fn download(app: &Host, version: String) {
+    app.updates().0.lock().unwrap().agreed = Some(version.clone());
+    // A check under way may have taken the offer up before the user agreed.
+    for _ in 0..2 {
+        check(app).await;
+        let status = status(app);
+        if status.state != UpdatePhase::Available
+            || status.version.as_deref() != Some(version.as_str())
+        {
+            break;
+        }
+    }
+}
+
 /// Waits until the installer kept from the last run has been read back
 /// (`start`). What a check finds decides about that installer: a check
 /// before it would not see it, so could not withdraw it, and `restore`,
@@ -532,11 +549,21 @@ async fn check_once(app: &Host, generation: u64) {
         busy = inner.status.state == UpdatePhase::Disabled || !inner.current(generation);
         quiet = inner.ready.is_some();
         if !busy && !quiet {
+            // Agreed to: the offer stays in view while it is looked up again.
+            let offer = std::mem::take(&mut inner.status);
+            let agreed = offer.version.is_some() && offer.version == inner.agreed;
             inner.status = UpdateStatus {
                 state: UpdatePhase::Checking,
-                portable: inner.status.portable,
-                checked_at: inner.status.checked_at,
-                ..Default::default()
+                portable: offer.portable,
+                checked_at: offer.checked_at,
+                ..if agreed {
+                    UpdateStatus {
+                        error: None,
+                        ..offer
+                    }
+                } else {
+                    Default::default()
+                }
             };
         }
     });
@@ -758,8 +785,8 @@ async fn check_once(app: &Host, generation: u64) {
 
 /// What offering a release a check found leaves to do.
 struct TakenUp {
-    /// Download its installer: not the one kept already, and this is an
-    /// installation.
+    /// Download its installer: not the one kept already, this is an
+    /// installation, and the user agreed to this release.
     download: bool,
     /// The offer a failed download falls back to: the installer kept for an
     /// older release.
@@ -788,10 +815,11 @@ fn take_up(inner: &mut Inner, found: UpdateStatus, signature: &str) -> TakenUp {
         .then(|| inner.status.clone());
     let size = if kept { inner.status.total } else { None };
     let portable = inner.status.portable;
+    let agreed = found.version.is_some() && found.version == inner.agreed;
     inner.status = UpdateStatus {
         state: if kept {
             UpdatePhase::Ready
-        } else if portable {
+        } else if portable || !agreed {
             UpdatePhase::Available
         } else {
             UpdatePhase::Downloading
@@ -802,7 +830,7 @@ fn take_up(inner: &mut Inner, found: UpdateStatus, signature: &str) -> TakenUp {
         ..found
     };
     TakenUp {
-        download: !kept && !portable,
+        download: !kept && !portable && agreed,
         previous,
         withdrawn,
     }
@@ -1566,6 +1594,7 @@ mod tests {
             ..Default::default()
         };
         let mut inner = ready("0.9.0");
+        inner.agreed = Some("0.8.0".into());
         let taken = take_up(&mut inner, found("0.8.0"), "");
         assert!(taken.download);
         assert!(taken.withdrawn, "its files go too");
@@ -1578,6 +1607,7 @@ mod tests {
         assert!(inner.start_install().is_none());
 
         let mut inner = ready("0.8.0");
+        inner.agreed = Some("0.9.0".into());
         let taken = take_up(&mut inner, found("0.9.0"), "");
         assert!(taken.download);
         assert!(!taken.withdrawn);
@@ -1590,6 +1620,7 @@ mod tests {
 
         // The kept release found again: nothing to download.
         let mut inner = ready("0.8.0");
+        inner.agreed = Some("0.8.0".into());
         let taken = take_up(&mut inner, found("0.8.0"), "");
         assert!(!taken.download && !taken.withdrawn);
         assert_eq!(inner.status.state, UpdatePhase::Ready);
@@ -1597,6 +1628,7 @@ mod tests {
         // Another build of the kept release, which ranks the same: not a
         // withdrawal, so the kept one stays offered should it fail.
         let mut inner = ready("0.9.0+2");
+        inner.agreed = Some("0.9.0+1".into());
         let taken = take_up(&mut inner, found("0.9.0+1"), "");
         assert!(taken.download);
         assert!(!taken.withdrawn);
@@ -1605,6 +1637,31 @@ mod tests {
             (inner.status.state, inner.status.version.as_deref()),
             (UpdatePhase::Ready, Some("0.9.0+2"))
         );
+    }
+
+    /// Nothing is downloaded before the user agrees, and agreeing to one
+    /// release is not agreeing to the next.
+    #[test]
+    fn a_release_is_downloaded_only_once_agreed_to() {
+        let found = |version: &str| UpdateStatus {
+            version: Some(version.into()),
+            ..Default::default()
+        };
+        let mut inner = Inner::new(UpdateStatus::default());
+        assert!(!take_up(&mut inner, found("0.9.0"), "").download);
+        assert_eq!(inner.status.state, UpdatePhase::Available);
+        inner.agreed = Some("0.9.0".into());
+        assert!(take_up(&mut inner, found("0.9.0"), "").download);
+        assert_eq!(inner.status.state, UpdatePhase::Downloading);
+        assert!(!take_up(&mut inner, found("0.9.1"), "").download);
+        assert_eq!(inner.status.state, UpdatePhase::Available);
+        // Another channel: asked again.
+        inner.reset();
+        assert!(!take_up(&mut inner, found("0.9.0"), "").download);
+        // A portable copy is never downloaded into.
+        inner.status.portable = true;
+        inner.agreed = Some("0.9.0".into());
+        assert!(!take_up(&mut inner, found("0.9.0"), "").download);
     }
 
     /// A check waits until the installer kept from the last run is read

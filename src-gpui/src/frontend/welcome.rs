@@ -384,9 +384,15 @@ impl Desktop {
         let Some(status) = self.held.updates.get() else {
             return;
         };
-        let state = status.state;
+        let (state, portable) = (status.state, status.portable);
         let version = status.version.clone().unwrap_or_default();
-        let announced = self.prefs.get::<Option<String>>("update.announced", None);
+        // Once as an offer, and once more when its download is ready.
+        let announcing = format!("{}:{version}", state.as_str());
+        let announced = self
+            .prefs
+            .get::<Option<String>>("update.announced", None)
+            .filter(|announced| *announced == announcing)
+            .map(|_| version.clone());
         let dismissed = self.prefs.get::<String>("updateDismissed", String::new());
         let offer = Offer {
             state: state.as_str(),
@@ -404,7 +410,7 @@ impl Desktop {
         let Some(notice) = update_notice::notice(offer, shown, notify) else {
             return;
         };
-        self.prefs.set("update.announced", &version);
+        self.prefs.set("update.announced", &announcing);
         // The open dialog says it already.
         if self
             .overlay
@@ -415,7 +421,7 @@ impl Desktop {
             return;
         }
         match notice {
-            Notice::System => self.notify_update(state, &version),
+            Notice::System => self.notify_update(state, portable, &version),
             Notice::Window => {
                 self.show_update_notice(state, &version);
                 cx.notify();
@@ -425,11 +431,13 @@ impl Desktop {
 
     /// The Windows notification that an update waits, from the tray icon; a
     /// click on it opens the update dialog (`shell::notify_update`).
-    fn notify_update(&self, state: UpdatePhase, version: &str) {
-        let (title, body) = if state == UpdatePhase::Available {
-            ("updates.availableToast", "updates.notification.available")
-        } else {
-            ("updates.readyToast", "updates.notification.ready")
+    fn notify_update(&self, state: UpdatePhase, portable: bool, version: &str) {
+        let (title, body) = match state {
+            UpdatePhase::Available if portable => {
+                ("updates.availableToast", "updates.notification.available")
+            }
+            UpdatePhase::Available => ("updates.availableToast", "updates.notification.offer"),
+            _ => ("updates.readyToast", "updates.notification.ready"),
         };
         crate::shell::notify_update(
             &argus_core::i18n::format(title, &[("version", &version)]),
@@ -438,8 +446,8 @@ impl Desktop {
     }
 
     /// The notice in the window that the update `version` waits, with the
-    /// way to its dialog: to be downloaded when `state` is available (a
-    /// portable copy), otherwise ready to install.
+    /// way to its dialog: to be downloaded when `state` is available,
+    /// otherwise ready to install.
     pub(in crate::frontend) fn show_update_notice(&mut self, state: UpdatePhase, version: &str) {
         let open: Handler =
             Rc::new(|this, window, cx| this.open_dialog("update", json!({}), window, cx));
