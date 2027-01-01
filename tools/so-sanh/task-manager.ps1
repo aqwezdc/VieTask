@@ -15,6 +15,23 @@ Add-Type -Namespace SoSanh -Name User32 -MemberDefinition @'
 [DllImport("user32.dll")] public static extern bool ShowWindowAsync(System.IntPtr window, int how);
 [DllImport("user32.dll")] public static extern bool SetForegroundWindow(System.IntPtr window);
 [DllImport("user32.dll")] public static extern System.IntPtr GetForegroundWindow();
+[DllImport("kernel32.dll")] static extern System.IntPtr OpenProcess(uint access, bool inherit, int id);
+[DllImport("kernel32.dll")] static extern bool CloseHandle(System.IntPtr handle);
+[DllImport("kernel32.dll")] static extern bool QueryProcessCycleTime(System.IntPtr process, out ulong cycles);
+public static ulong Cycles(int id) {
+  System.IntPtr process = OpenProcess(0x1000, false, id);
+  ulong cycles = 0;
+  if (process != System.IntPtr.Zero) { QueryProcessCycleTime(process, out cycles); CloseHandle(process); }
+  return cycles;
+}
+// Số chu kỳ một luồng dùng trong một giây khi chạy hết sức.
+public static double CyclesPerSecond() {
+  int me = System.Diagnostics.Process.GetCurrentProcess().Id;
+  var clock = System.Diagnostics.Stopwatch.StartNew();
+  ulong before = Cycles(me);
+  while (clock.ElapsedMilliseconds < 2000) { }
+  return (Cycles(me) - before) / clock.Elapsed.TotalSeconds;
+}
 '@
 
 # Bộ nhớ riêng đang nằm trong RAM (cột "Memory" của Task Manager), cả các tiến
@@ -33,10 +50,13 @@ function Get-PrivateMB([int[]] $ids) {
   Get-CimInstance Win32_PerfRawData_PerfProc_Process | Where-Object { $_.IDProcess -in $ids } | ForEach-Object { $sum += $_.WorkingSetPrivate }
   $sum / 1MB
 }
+# Đếm theo chu kỳ: bộ đếm giờ CPU thường bỏ sót việc ngắn hơn một nhịp đồng hồ,
+# Task Manager khi đó hiện 0.
+$rate = [SoSanh.User32]::CyclesPerSecond()
 function Get-CpuSeconds([int[]] $ids) {
-  $sum = 0
-  foreach ($id in $ids) { $p = Get-Process -Id $id -ErrorAction SilentlyContinue; if ($p) { $sum += $p.TotalProcessorTime.TotalSeconds } }
-  $sum
+  $sum = 0.0
+  foreach ($id in $ids) { $sum += [SoSanh.User32]::Cycles($id) }
+  $sum / $rate
 }
 function Measure-Phase([int[]] $ids) {
   $before = Get-CpuSeconds $ids
@@ -85,19 +105,9 @@ if ($first.MainWindowHandle -ne 0) {
   $more = & $find "More details"
   if ($more) { $more.GetCurrentPattern([Windows.Automation.InvokePattern]::Pattern).Invoke(); Start-Sleep 3 }
   "Task Manager bản đầy đủ: $([bool](& $find 'Fewer details'))"
-  # Nó có đang cập nhật không: đọc các con số hai lần, rồi đo CPU khi ở trước
-  # và khi bị che.
+  # Nó có đang cập nhật không: đọc các con số hai lần.
   $read = { @($window.FindAll("Descendants", [Windows.Automation.Condition]::TrueCondition) | ForEach-Object { $_.Current.Name } | Where-Object { $_ -match "[0-9][.,0-9]* ?(%|MB)" } | Select-Object -First 14) -join " | " }
   & $read; Start-Sleep 4; & $read
-  foreach ($front in $true, $false) {
-    if ($front) { [void][SoSanh.User32]::SetForegroundWindow($first.MainWindowHandle) }
-    $before = (Get-Process -Id $first.Id).TotalProcessorTime.TotalMilliseconds
-    $raw = (Get-CimInstance Win32_PerfRawData_PerfProc_Process -Filter "IDProcess=$($first.Id)").PercentProcessorTime
-    Start-Sleep 10
-    $after = (Get-Process -Id $first.Id).TotalProcessorTime.TotalMilliseconds
-    $raw = (Get-CimInstance Win32_PerfRawData_PerfProc_Process -Filter "IDProcess=$($first.Id)").PercentProcessorTime - $raw
-    "Task Manager trong 10 giây: $($after - $before) ms CPU (bộ đếm: $($raw / 10000) ms); ở trước: $([SoSanh.User32]::GetForegroundWindow() -eq $first.MainWindowHandle)"
-  }
   [void]$first.CloseMainWindow()
   Start-Sleep 3
 }
@@ -109,11 +119,11 @@ $rows = foreach ($round in 1..$Rounds) {
 $culture = [Globalization.CultureInfo]::InvariantCulture
 "Máy: $((Get-CimInstance Win32_OperatingSystem).Caption), $cores luồng CPU, $(@(Get-Process).Count) tiến trình, card: $((Get-CimInstance Win32_VideoController).Name -join ', ')"
 $rows | ForEach-Object {
-  [string]::Format($culture, "{0,-13} mở {1,5} ms | cửa sổ mở: RAM {2,6:0.0} MB, CPU {3:0.00} % | thu nhỏ: RAM {4,6:0.0} MB, CPU {5:0.00} %", $_.App, $_.Open, $_.Ram, $_.Cpu, $_.RamMin, $_.CpuMin)
+  [string]::Format($culture, "{0,-13} mở {1,5} ms | cửa sổ mở: RAM {2,6:0.0} MB, CPU {3:0.000} % | thu nhỏ: RAM {4,6:0.0} MB, CPU {5:0.000} %", $_.App, $_.Open, $_.Ram, $_.Cpu, $_.RamMin, $_.CpuMin)
 }
 "Trung vị:"
 foreach ($group in $rows | Group-Object App) {
   $median = { param($key) $sorted = @($group.Group.$key | Sort-Object); $sorted[[int][math]::Floor($sorted.Count / 2)] }
-  [string]::Format($culture, "{0,-13} mở {1,5} ms | RAM {2:0.0} MB, CPU {3:0.00} % | thu nhỏ RAM {4:0.0} MB, CPU {5:0.00} %", $group.Name, (& $median Open), (& $median Ram), (& $median Cpu), (& $median RamMin), (& $median CpuMin))
+  [string]::Format($culture, "{0,-13} mở {1,5} ms | RAM {2:0.0} MB, CPU {3:0.000} % | thu nhỏ RAM {4:0.0} MB, CPU {5:0.000} %", $group.Name, (& $median Open), (& $median Ram), (& $median Cpu), (& $median RamMin), (& $median CpuMin))
 }
 [string]::Format($culture, "Dung lượng: Taskmgr.exe {0:0.0} MB, VieTask {1:0.0} MB", (Get-Item $taskmgr).Length / 1MB, (Get-Item $VieTask).Length / 1MB)

@@ -291,7 +291,7 @@
       "handles": "Handle",
       "npu": "NPU trung bình"
     },
-    "trend": "Xu hướng · {name}",
+    "trend": "Đồ thị {name}",
     "trendTitle": "Thay đổi trong khoảng đã chọn, theo số liệu của làn trên cùng"
   },
   "trend": {
