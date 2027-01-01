@@ -192,6 +192,13 @@ mod tests {
         );
         let history = History::load(Some(&path));
         let now = now_ms();
+        if !argus_app::edition::MIRRORS {
+            // One source, whatever answered last.
+            let mut order = sources(UpdateRoute::Auto, "https://example.org/");
+            history.prefer(&mut order, false, now);
+            assert_eq!(order, [ReleaseSource::GitHub]);
+            return;
+        }
         let original = sources(UpdateRoute::Auto, "https://example.org/");
         let mut order = original.clone();
         history.prefer(&mut order, false, now);

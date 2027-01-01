@@ -342,7 +342,9 @@ mod tests {
             .into_iter()
             .filter(|locale| *locale != Locale::ViVn)
         {
-            let translated = entries(source(locale));
+            let mut translated = entries(source(locale));
+            // VieTask's own releases have no entry in the original's language.
+            translated.retain(|(heading, _)| !heading.contains(argus_app::edition::REPOSITORY));
             let headings =
                 |list: &[(&str, &str)]| list.iter().map(|(h, _)| h.to_string()).collect::<Vec<_>>();
             assert_eq!(headings(&translated), headings(&original), "{locale:?}");

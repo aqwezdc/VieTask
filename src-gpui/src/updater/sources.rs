@@ -445,7 +445,7 @@ mod tests {
         let version = "1.2.3-beta.1";
         for arch in ["x64", "arm64"] {
             let upstream = Url::parse(&format!(
-                "{REPO}/releases/download/v{version}/Argus_{version}_{arch}-setup.exe"
+                "{REPO}/releases/download/v{version}/VieTask_{version}_{arch}-setup.exe"
             ))
             .unwrap();
             let mirror = ReleaseSource::Official
@@ -537,7 +537,7 @@ mod tests {
     #[test]
     fn a_direct_download_goes_to_github_only() {
         let (version, arch) = ("1.2.3", "x64");
-        let file = format!("Argus_{version}_{arch}-setup.exe");
+        let file = format!("VieTask_{version}_{arch}-setup.exe");
         let upstream = Url::parse(&format!("{REPO}/releases/download/v{version}/{file}")).unwrap();
         let mirror = Url::parse(&format!("{OFFICIAL_DOWNLOADS}/v{version}/{file}")).unwrap();
         for original in [&upstream, &mirror] {
@@ -592,11 +592,11 @@ mod tests {
     fn kept_installers_have_plain_names() {
         assert_eq!(
             file_name_for("0.2.0-beta.1", "x64").as_deref(),
-            Some("Argus_0.2.0-beta.1_x64-setup.exe")
+            Some("VieTask_0.2.0-beta.1_x64-setup.exe")
         );
         assert_eq!(
             file_name_for("0.2.0-beta.1", "arm64").as_deref(),
-            Some("Argus_0.2.0-beta.1_arm64-setup.exe")
+            Some("VieTask_0.2.0-beta.1_arm64-setup.exe")
         );
         assert_eq!(file_name("../x"), None);
         assert_eq!(file_name("1.0\\x"), None);
