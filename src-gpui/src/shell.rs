@@ -277,13 +277,13 @@ fn test_animations() -> Option<bool> {
 }
 
 /// Whether this is an explicitly isolated test instance (`--test` with a
-/// `vn.viettask.taskmanager.test.*` identifier): the only one test overrides
+/// `vn.vietask.taskmanager.test.*` identifier): the only one test overrides
 /// reach.
 fn isolated_test() -> bool {
     let args: Vec<_> = std::env::args().collect();
     args.iter().any(|arg| arg == "--test")
         && args.windows(2).any(|pair| {
-            pair[0] == "--identifier" && pair[1].starts_with("vn.viettask.taskmanager.test.")
+            pair[0] == "--identifier" && pair[1].starts_with("vn.vietask.taskmanager.test.")
         })
 }
 
@@ -317,7 +317,7 @@ fn detect_mica() -> bool {
 
 /// The Windows build number, as the system reports it whatever the
 /// compatibility settings.
-fn os_build() -> Option<u32> {
+pub(crate) fn os_build() -> Option<u32> {
     use windows::Win32::System::SystemInformation::OSVERSIONINFOW;
     #[link(name = "ntdll")]
     unsafe extern "system" {

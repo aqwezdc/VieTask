@@ -552,7 +552,7 @@ mod tests {
         let long = path(Path::new(&"a".repeat(3000)));
         assert!(
             path(Path::new(
-                r"C:\Users\Someone\AppData\Local\vn.viettask.taskmanager\updates"
+                r"C:\Users\Someone\AppData\Local\vn.vietask.taskmanager\updates"
             ))
             .contains(r"Users\\<user>\\AppData")
         );

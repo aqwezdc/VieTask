@@ -89,7 +89,7 @@ export function startInteractionSession({ label, allowPhysicalMachine = false, r
     writeFileSync(nativeSettings, JSON.stringify(settings));
   }
 
-  const identifier = `vn.viettask.taskmanager.test.${label}`;
+  const identifier = `vn.vietask.taskmanager.test.${label}`;
   const [config] = testDirectories(identifier);
   mkdirSync(config, { recursive: true });
   const app = JSON.parse(readFileSync(resolve(workRoot, "resources/app.json"), "utf8"));

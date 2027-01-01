@@ -49,21 +49,21 @@ pub use sensors::{MAX_SENSOR_POLL, SensorClient};
 pub use util::{Damage, ServiceIssue, UnsafeReason, issue_for_path};
 
 pub const SERVICE_NAME: &str = if cfg!(debug_assertions) {
-    "VietTaskPrivilegedDev"
+    "VieTaskPrivilegedDev"
 } else {
-    "VietTaskPrivileged"
+    "VieTaskPrivileged"
 };
 
 /// Whether `name` is the privileged service of either build, which only
 /// its own install and uninstall change.
 pub fn is_own_service(name: &str) -> bool {
-    name.eq_ignore_ascii_case("VietTaskPrivileged")
-        || name.eq_ignore_ascii_case("VietTaskPrivilegedDev")
+    name.eq_ignore_ascii_case("VieTaskPrivileged")
+        || name.eq_ignore_ascii_case("VieTaskPrivilegedDev")
 }
 const PIPE_NAME: &str = if cfg!(debug_assertions) {
-    r"\\.\pipe\VietTask.Privileged.Dev.v1"
+    r"\\.\pipe\VieTask.Privileged.Dev.v1"
 } else {
-    r"\\.\pipe\VietTask.Privileged.v1"
+    r"\\.\pipe\VieTask.Privileged.v1"
 };
 const SERVICE_ARG: &str = "--argus-service";
 const INSTALL_ARG: &str = "--argus-service-manage";

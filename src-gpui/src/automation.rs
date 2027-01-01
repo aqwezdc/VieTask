@@ -414,7 +414,7 @@ mod tests {
     fn a_copy_names_the_program_it_was_made_from() {
         let installed = PathBuf::from(r"C:\Program Files\Argus\argus.exe");
         let portable = PathBuf::from(r"D:\Contoso\Argus\argus.exe");
-        let interface = PathBuf::from(r"C:\Program Files\VietTask Privileged\argus-taskmgr-ui.exe");
+        let interface = PathBuf::from(r"C:\Program Files\VieTask Privileged\argus-taskmgr-ui.exe");
         let admin = PathBuf::from(r"D:\Contoso\Copies\argus-admin.exe");
         let found = |path: &PathBuf| {
             let path = path.clone();

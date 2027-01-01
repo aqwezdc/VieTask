@@ -45,7 +45,7 @@ mod tests {
 
     #[test]
     fn the_same_installation_uses_one_guid_across_path_spellings() {
-        let identifier = "vn.viettask.taskmanager";
+        let identifier = "vn.vietask.taskmanager";
         let expected = guid(identifier, Path::new(r"C:\Program Files\Argus\argus.exe"));
         // Freeze the identity format so a later release cannot silently reset it.
         assert_eq!(
@@ -71,26 +71,26 @@ mod tests {
     #[test]
     fn profiles_and_binary_locations_have_separate_tray_identities() {
         let path = Path::new(r"C:\Program Files\Argus\argus.exe");
-        let release = guid("vn.viettask.taskmanager", path);
+        let release = guid("vn.vietask.taskmanager", path);
         assert_ne!(
             release,
-            guid("vn.viettask.taskmanager.devbuild.worktree", path)
+            guid("vn.vietask.taskmanager.devbuild.worktree", path)
         );
-        assert_ne!(release, guid("vn.viettask.taskmanager.test.tray", path));
+        assert_ne!(release, guid("vn.vietask.taskmanager.test.tray", path));
         assert_ne!(
             release,
             guid(
-                "vn.viettask.taskmanager",
+                "vn.vietask.taskmanager",
                 Path::new(r"D:\Portable\Argus\argus.exe")
             )
         );
         assert_ne!(
             guid(
-                "vn.viettask.taskmanager.devbuild.worktree",
+                "vn.vietask.taskmanager.devbuild.worktree",
                 Path::new(r"C:\Argus\runs\run-1\argus.exe")
             ),
             guid(
-                "vn.viettask.taskmanager.devbuild.worktree",
+                "vn.vietask.taskmanager.devbuild.worktree",
                 Path::new(r"C:\Argus\runs\run-2\argus.exe")
             )
         );

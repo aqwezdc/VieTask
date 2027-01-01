@@ -1,4 +1,4 @@
-//! Signs that a program may not be what it seems (VietTask): hints for the
+//! Signs that a program may not be what it seems (VieTask): hints for the
 //! user to look closer, never a verdict, and nothing is done about them.
 //! They come from the program's name, its place and its signature as already
 //! read; no file is opened here and nothing is looked up online.

@@ -154,5 +154,6 @@
     "unconfirmed": "Nicht bestätigbar",
     "unconfirmedHint": "Die Datei hat eine digitale Signatur, aber auf diesem Computer fehlen die ausstellenden Zertifikate, die zur Bestätigung nötig sind. Argus ruft sie nicht online ab.",
     "checking": "Wird geprüft…"
-  }
+  },
+  "endTree": "Prozessstruktur beenden"
 }

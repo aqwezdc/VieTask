@@ -37,22 +37,22 @@
     },
     "show": {
       "title": "Hiện biểu tượng khay",
-      "desc": "Khi tắt, VietTask vẫn chạy nền; việc lấy số liệu, ghi lịch sử và quy tắc vẫn hoạt động.",
-      "exits": "Ẩn biểu tượng không ảnh hưởng đến việc lấy số liệu, lịch sử hay quy tắc. Đóng cửa sổ sẽ thoát VietTask thay vì để chạy nền.",
-      "onlyRelaunch": "Phím tắt toàn hệ thống, khung trên thanh tác vụ và khung nổi trên màn hình đều đang tắt: sau khi đóng cửa sổ, chỉ có thể mở lại bằng cách chạy VietTask lần nữa."
+      "desc": "Khi tắt, VieTask vẫn chạy nền; việc lấy số liệu, ghi lịch sử và quy tắc vẫn hoạt động.",
+      "exits": "Ẩn biểu tượng không ảnh hưởng đến việc lấy số liệu, lịch sử hay quy tắc. Đóng cửa sổ sẽ thoát VieTask thay vì để chạy nền.",
+      "onlyRelaunch": "Phím tắt toàn hệ thống, khung trên thanh tác vụ và khung nổi trên màn hình đều đang tắt: sau khi đóng cửa sổ, chỉ có thể mở lại bằng cách chạy VieTask lần nữa."
     },
     "hide": {
       "title": "Ẩn biểu tượng khay?",
       "confirm": "Ẩn biểu tượng",
-      "body": "Sau khi ẩn, hãy chạy lại VietTask để mở cửa sổ. Việc lấy số liệu nền và quy tắc vẫn chạy như thường.",
+      "body": "Sau khi ẩn, hãy chạy lại VieTask để mở cửa sổ. Việc lấy số liệu nền và quy tắc vẫn chạy như thường.",
       "toast": "Đã ẩn biểu tượng khay. Bạn có thể hiện lại bất cứ lúc nào ở trang Khung theo dõi."
     },
     "closeQuit": {
-      "title": "Thoát VietTask?",
+      "title": "Thoát VieTask?",
       "body": {
-        "both": "Khung trên thanh tác vụ và khung nổi trên màn hình sẽ đóng cùng VietTask. Chọn Tiếp tục chạy để bật “Tiếp tục chạy nền khi đóng”.",
-        "taskbar": "Khung trên thanh tác vụ sẽ đóng cùng VietTask. Chọn Tiếp tục chạy để bật “Tiếp tục chạy nền khi đóng”.",
-        "desktop": "Khung nổi trên màn hình sẽ đóng cùng VietTask. Chọn Tiếp tục chạy để bật “Tiếp tục chạy nền khi đóng”."
+        "both": "Khung trên thanh tác vụ và khung nổi trên màn hình sẽ đóng cùng VieTask. Chọn Tiếp tục chạy để bật “Tiếp tục chạy nền khi đóng”.",
+        "taskbar": "Khung trên thanh tác vụ sẽ đóng cùng VieTask. Chọn Tiếp tục chạy để bật “Tiếp tục chạy nền khi đóng”.",
+        "desktop": "Khung nổi trên màn hình sẽ đóng cùng VieTask. Chọn Tiếp tục chạy để bật “Tiếp tục chạy nền khi đóng”."
       },
       "keep": "Tiếp tục chạy",
       "quit": "Vẫn thoát",
@@ -230,7 +230,7 @@
   },
   "desktop": {
     "title": "Khung nổi trên màn hình",
-    "desc": "Hiện các số liệu đã chọn trong một khung nhỏ trên màn hình. Nhấp đúp để mở VietTask, nhấp chuột phải để mở menu (có mục tắt khung).",
+    "desc": "Hiện các số liệu đã chọn trong một khung nhỏ trên màn hình. Nhấp đúp để mở VieTask, nhấp chuột phải để mở menu (có mục tắt khung).",
     "color": {
       "title": "Màu số liệu",
       "desc": "Màu khi ở mức bình thường; đổi màu khi vượt ngưỡng.",
@@ -269,13 +269,13 @@
     },
     "clickThrough": {
       "title": "Nhấp xuyên qua",
-      "desc": "Thao tác nhấp và kéo sẽ đi tới cửa sổ bên dưới. Khi đã bật, hãy tắt từ cửa sổ VietTask."
+      "desc": "Thao tác nhấp và kéo sẽ đi tới cửa sổ bên dưới. Khi đã bật, hãy tắt từ cửa sổ VieTask."
     },
     "opacity": {
       "title": "Độ mờ đục"
     },
     "menu": {
-      "open": "Mở VietTask",
+      "open": "Mở VieTask",
       "topmost": "Luôn nằm trên cùng",
       "locked": "Khóa vị trí",
       "settings": "Chỉnh sửa khung nổi…",
@@ -290,7 +290,7 @@
     },
     "background": {
       "title": "Độ mờ đục của nền",
-      "fixed": "VietTask đang chạy với cửa sổ không trong suốt nên mục này không có tác dụng."
+      "fixed": "VieTask đang chạy với cửa sổ không trong suốt nên mục này không có tác dụng."
     },
     "zoom": {
       "title": "Thu phóng"
@@ -538,14 +538,14 @@
     }
   },
   "panel": {
-    "label": "Bảng nhanh VietTask",
-    "open": "Mở VietTask",
+    "label": "Bảng nhanh VieTask",
+    "open": "Mở VieTask",
     "busiest": "Bận nhất",
     "update": "Phiên bản {version} đã sẵn sàng",
     "updateHint": "Xem có gì thay đổi và cài đặt",
     "install": "Cập nhật",
     "settings": "Cài đặt khay hệ thống",
-    "quit": "Thoát VietTask"
+    "quit": "Thoát VieTask"
   },
   "card": {
     "click": "Nhấp: hiện hoặc ẩn cửa sổ",

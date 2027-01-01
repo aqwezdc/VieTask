@@ -5,6 +5,7 @@
     "hotkey": "Scorciatoie da tastiera",
     "privilege": "Autorizzazioni",
     "motion": "Animazioni",
+    "smooth": "Smoother Windows",
     "data": "Dati e cronologia",
     "ai": "Accesso IA",
     "rules": "Regole",
@@ -219,7 +220,7 @@
     "install": {
       "title": "Abilitare il servizio privilegiato?",
       "body": "Il servizio si avvia con Windows e consente ad Argus, senza altre conferme, di:\n· di terminare, sospendere o riprendere i processi di qualsiasi utente (eccetto i processi critici di sistema) e di modificarne priorità, core CPU e modalità efficienza;\n· di avviare, arrestare ed eliminare qualsiasi servizio di Windows e di modificarne il tipo di avvio, inclusi i servizi di software di sicurezza e Windows Update;\n· di chiudere qualsiasi connessione TCP IPv4 e di visualizzare il nome utente, i file bloccati, il traffico di rete e le letture e scritture su disco di ogni processo;\n· di leggere i dati SMART dei dischi e i sensori del kernel, in sola lettura.\n\nSolo le copie verificate di Argus in questo account possono usare il servizio. Installarlo solo su un account personale. L'installazione richiede diritti di amministratore. Il servizio può essere rimosso in Impostazioni.",
-      "portableWarning": "È in esecuzione la versione portatile, che non ha una voce di disinstallazione in Windows. L'installazione registra un servizio ad avvio automatico in Program Files\\VietTask Privileged; prima di eliminare questo file, disinstallare il servizio o usare «Pulisci componenti di sistema» in Impostazioni. Per l'uso quotidiano si consiglia la versione installata.",
+      "portableWarning": "È in esecuzione la versione portatile, che non ha una voce di disinstallazione in Windows. L'installazione registra un servizio ad avvio automatico in Program Files\\VieTask Privileged; prima di eliminare questo file, disinstallare il servizio o usare «Pulisci componenti di sistema» in Impostazioni. Per l'uso quotidiano si consiglia la versione installata.",
       "action": "Installa e abilita"
     },
     "uninstall": {
@@ -258,7 +259,7 @@
     "confirm": {
       "title": "Sostituire Gestione attività?",
       "body": "Ctrl+Shift+Esc e gli altri modi per aprire Gestione attività apriranno Argus. La modifica si applica all'intero PC; gli altri account continueranno ad aprire Gestione attività di Windows. L'attivazione richiede autorizzazioni di amministratore. Se Argus non si avvia, tenterà di aprire Gestione attività integrata. Conservare lo strumento di ripristino autonomo per annullare la modifica nel caso in cui l'interfaccia o il servizio non possano essere eseguiti.",
-      "portableWarning": "È in esecuzione la versione portatile, che non ha una voce di disinstallazione in Windows. Non eliminare questo eseguibile o la cartella VietTask Privileged mentre la sostituzione è attiva, altrimenti le scorciatoie di Gestione attività non si apriranno; prima ripristinare Gestione attività di Windows o usare «Pulisci componenti di sistema»."
+      "portableWarning": "È in esecuzione la versione portatile, che non ha una voce di disinstallazione in Windows. Non eliminare questo eseguibile o la cartella VieTask Privileged mentre la sostituzione è attiva, altrimenti le scorciatoie di Gestione attività non si apriranno; prima ripristinare Gestione attività di Windows o usare «Pulisci componenti di sistema»."
     },
     "enable": "Attiva sostituzione",
     "restore": "Ripristina Gestione attività di Windows",
@@ -737,7 +738,7 @@
     "afterOnboarding": "Continuare la configurazione dopo l'autorizzazione. Argus si riavvia con le autorizzazioni selezionate al termine della configurazione.",
     "portableConfirm": {
       "title": "Attivare l'esecuzione come amministratore nella versione portatile?",
-      "body": "Viene registrata un'attività permanente nell'Utilità di pianificazione e viene conservata una copia protetta in Program Files\\VietTask Privileged. La versione portatile non ha una voce di disinstallazione in Windows; prima di spostare o eliminare questo file, disattivare questa opzione o usare «Pulisci componenti di sistema». Per l'uso quotidiano si consiglia la versione installata.",
+      "body": "Viene registrata un'attività permanente nell'Utilità di pianificazione e viene conservata una copia protetta in Program Files\\VieTask Privileged. La versione portatile non ha una voce di disinstallazione in Windows; prima di spostare o eliminare questo file, disattivare questa opzione o usare «Pulisci componenti di sistema». Per l'uso quotidiano si consiglia la versione installata.",
       "confirm": "Attiva comunque"
     }
   },
@@ -1015,11 +1016,40 @@
   },
   "game": {
     "title": "Game mode",
-    "desc": "While on, the apps below get less CPU priority so the game comes first. Turned off, or when VietTask exits, they go back to normal. It is always off when VietTask starts.",
+    "desc": "While on, the apps below get less CPU priority so the game comes first. Turned off, or when VieTask exits, they go back to normal. It is always off when VieTask starts.",
     "none": "No apps chosen yet. Choose one below, or right-click a process and pick “Lower in game mode”.",
     "list": "Lowered in game mode (click to remove):",
     "offers": "Running now, usually not needed while playing (click to add):",
     "add": "Add {name}",
     "remove": "Remove {name}"
+  },
+  "smooth": {
+    "scroll": {
+      "title": "Smooth mouse wheel",
+      "desc": "The wheel glides in every app instead of jumping. Off by itself in games and full-screen apps."
+    },
+    "level": {
+      "title": "Glide",
+      "short": "Short",
+      "medium": "Medium",
+      "long": "Long"
+    },
+    "skip": {
+      "none": "If an app scrolls badly, right-click it on the Processes page and pick “Do not smooth its wheel”.",
+      "list": "Not smoothed in (click to remove):"
+    },
+    "taskbar": {
+      "title": "Taskbar background",
+      "desc": "Lets the wallpaper show through the taskbar. It goes back to normal when VieTask exits.",
+      "own": "Windows’ own",
+      "clear": "Clear",
+      "glass": "Frosted"
+    },
+    "centre": {
+      "title": "App icons in the middle of the taskbar",
+      "desc": "The Start button stays on the left. The icons go back when VieTask exits."
+    },
+    "only10": "Only for Windows 10.",
+    "failed": "The smoothing part stopped unexpectedly and the taskbar was put back. Turn a setting off and on to try again."
   }
 }

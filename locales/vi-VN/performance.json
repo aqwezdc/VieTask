@@ -131,8 +131,8 @@
     "coreName": "Nhân {index}",
     "fan": "Quạt bo mạch chủ {index}",
     "boardSensor": "Cảm biến bo mạch chủ",
-    "boardSkipped": "Đã bỏ qua cảm biến bo mạch chủ: dịch vụ đặc quyền dừng bất thường trong hoặc ngay sau lần kiểm tra trước. VietTask sẽ thử lại sau khi cập nhật.",
-    "chipsetSkipped": "Đã bỏ qua cảm biến nhiệt độ chipset: dịch vụ đặc quyền dừng bất thường trong hoặc ngay sau lần kiểm tra trước. VietTask sẽ thử lại sau khi cập nhật.",
+    "boardSkipped": "Đã bỏ qua cảm biến bo mạch chủ: dịch vụ đặc quyền dừng bất thường trong hoặc ngay sau lần kiểm tra trước. VieTask sẽ thử lại sau khi cập nhật.",
+    "chipsetSkipped": "Đã bỏ qua cảm biến nhiệt độ chipset: dịch vụ đặc quyền dừng bất thường trong hoặc ngay sau lần kiểm tra trước. VieTask sẽ thử lại sau khi cập nhật.",
     "fanCount": {
       "other": "{count} quạt"
     },
@@ -240,7 +240,7 @@
     "limitHistory": "Đã ghi nhận",
     "limitLogged": "Đã từng",
     "limitNever": "Chưa từng",
-    "limitHistoryHint": "Có thể gồm cả các lần xảy ra trước khi VietTask chạy.",
+    "limitHistoryHint": "Có thể gồm cả các lần xảy ra trước khi VieTask chạy.",
     "columnCoreType": "Loại",
     "pCore": "Nhân P",
     "eCore": "Nhân E",
@@ -340,7 +340,7 @@
     "updateService": "Cập nhật dịch vụ đặc quyền để đọc cảm biến bộ nhớ.",
     "noTiming": "Không có thông số thời gian bộ nhớ hợp lệ.",
     "noTemperature": "Không tìm thấy cảm biến nhiệt độ bộ nhớ nào đọc được.",
-    "temperatureSkipped": "Đã bỏ qua cảm biến nhiệt độ bộ nhớ: dịch vụ đặc quyền dừng bất thường trong hoặc ngay sau lần kiểm tra trước. VietTask sẽ thử lại sau khi cập nhật."
+    "temperatureSkipped": "Đã bỏ qua cảm biến nhiệt độ bộ nhớ: dịch vụ đặc quyền dừng bất thường trong hoặc ngay sau lần kiểm tra trước. VieTask sẽ thử lại sau khi cập nhật."
   },
   "disk": {
     "title": "Ổ đĩa {index}",
@@ -371,7 +371,7 @@
     "unavailable": "Không có thông tin chi tiết của ổ đĩa.",
     "held": {
       "title": "Đã tạm dừng đọc tự động",
-      "reason": "VietTask đã đóng bất thường trong hoặc ngay sau lần đọc trước. Nếu khi đó Windows bị sập thì thử lại có thể làm sập lần nữa. Việc đọc tự động sẽ được nối lại khi VietTask chạy bình thường 2 phút sau một lần đọc.",
+      "reason": "VieTask đã đóng bất thường trong hoặc ngay sau lần đọc trước. Nếu khi đó Windows bị sập thì thử lại có thể làm sập lần nữa. Việc đọc tự động sẽ được nối lại khi VieTask chạy bình thường 2 phút sau một lần đọc.",
       "read": "Vẫn đọc"
     },
     "performanceUnavailable": "Tạm thời không có bộ đếm hiệu năng của ổ đĩa.",
@@ -423,7 +423,7 @@
       "serviceOutdated": "Hãy cập nhật dịch vụ đặc quyền trong Cài đặt → Quyền để có thêm dữ liệu SMART.",
       "smartDisabled": "SMART đang tắt trên thiết bị này."
     },
-    "vendorDriver": "Ổ đĩa này dùng driver lưu trữ của hãng ({driver}). Việc hỏi thông tin sức khỏe có thể khiến driver của một số hãng làm Windows mất ổn định, nên VietTask chỉ đọc sức khỏe và nhiệt độ qua driver NVMe có sẵn trong Windows.",
+    "vendorDriver": "Ổ đĩa này dùng driver lưu trữ của hãng ({driver}). Việc hỏi thông tin sức khỏe có thể khiến driver của một số hãng làm Windows mất ổn định, nên VieTask chỉ đọc sức khỏe và nhiệt độ qua driver NVMe có sẵn trong Windows.",
     "device": "Thông tin thiết bị",
     "model": "Kiểu máy",
     "firmware": "Firmware",
@@ -703,7 +703,7 @@
     "sensors": "Cảm biến GPU",
     "average": "Công suất trung bình 1 giây",
     "slowdownTime": "Thời gian bị giảm xung",
-    "sinceStart": "Từ khi VietTask chạy",
+    "sinceStart": "Từ khi VieTask chạy",
     "powerCapTime": "Chạm giới hạn công suất",
     "driverThermalTime": "Giới hạn nhiệt (driver)",
     "hardwareThermalTime": "Giới hạn nhiệt (phần cứng)"

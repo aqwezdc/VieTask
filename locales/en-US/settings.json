@@ -5,6 +5,7 @@
     "hotkey": "Keyboard shortcuts",
     "privilege": "Permissions",
     "motion": "Animations",
+    "smooth": "Smoother Windows",
     "data": "Data and history",
     "ai": "AI access",
     "rules": "Rules",
@@ -41,14 +42,14 @@
   },
   "language": {
     "title": "Display language",
-    "notSaved": "The language was changed but couldn't be saved; VietTask may return to the previous language the next time it starts. {error}"
+    "notSaved": "The language was changed but couldn't be saved; VieTask may return to the previous language the next time it starts. {error}"
   },
   "theme": {
     "title": "Theme",
     "system": "Same as Windows",
     "light": "Light",
     "dark": "Dark",
-    "notSaved": "The theme was changed but couldn't be saved; VietTask may return to the previous theme the next time it starts. {error}"
+    "notSaved": "The theme was changed but couldn't be saved; VieTask may return to the previous theme the next time it starts. {error}"
   },
   "navigation": {
     "title": "Navigation position",
@@ -74,8 +75,8 @@
     },
     "closeToTray": {
       "title": "Keep running in the background when closed",
-      "desc": "Closing the window leaves VietTask in the background; the taskbar monitor, desktop monitor, history and rules keep working.",
-      "off": "Closing the window exits VietTask; the taskbar monitor, desktop monitor, history and rules stop with it.",
+      "desc": "Closing the window leaves VieTask in the background; the taskbar monitor, desktop monitor, history and rules keep working.",
+      "off": "Closing the window exits VieTask; the taskbar monitor, desktop monitor, history and rules stop with it.",
       "error": "Couldn't save the setting: {error}"
     }
   },
@@ -95,7 +96,7 @@
     "runTask": "Start a program or open a file or folder from any page. Not while typing.",
     "pause": "Hold to pause updates on Processes or Performance; release to return to the previous state.",
     "end": "End the selected process or app group, with confirmation.",
-    "taskManager": "Open VietTask when Task Manager replacement is enabled.",
+    "taskManager": "Open VieTask when Task Manager replacement is enabled.",
     "close": "Close reference",
     "table": "When a list has focus",
     "select": "Select the previous / next item",
@@ -152,7 +153,7 @@
     }
   },
   "hotkey": {
-    "title": "Show or hide VietTask",
+    "title": "Show or hide VieTask",
     "help": "Press and release a key combination to save it. Esc cancels; Backspace turns the shortcut off.",
     "recording": "Press a new key combination…",
     "change": "Change",
@@ -173,14 +174,14 @@
     },
     "warning": {
       "common": "{shortcut} has its own use in many apps. As a global shortcut, it will stop working there.",
-      "inApp": "{shortcut} switches pages or searches in VietTask. As a global shortcut, it will no longer do that.",
+      "inApp": "{shortcut} switches pages or searches in VieTask. As a global shortcut, it will no longer do that.",
       "imeSwitch": "Ctrl+Space usually switches the input method. As a global shortcut, it will no longer do that.",
       "numpad": "Keypad digits and the decimal point trigger the shortcut only while Num Lock is on.",
       "printScreen": "{shortcut} may conflict with the Windows screenshot or a screenshot app."
     },
     "error": {
       "invalid": "{shortcut} can't be used as a shortcut: {reason}",
-      "taken": "{shortcut} is in use by Windows or another app (possibly another running VietTask). Choose a different combination.",
+      "taken": "{shortcut} is in use by Windows or another app (possibly another running VieTask). Choose a different combination.",
       "failed": "Couldn't register {shortcut} (error {code}).",
       "saveFailed": "Couldn't save the setting. The shortcut is unchanged."
     },
@@ -191,13 +192,13 @@
       "lockKey": "Caps Lock, Num Lock and Scroll Lock can't be part of a combination.",
       "needsModifier": "A combination needs Ctrl, Alt or Win (except F13–F24 and Shift+F1–F11). Other Shift-only combinations would interfere with typing in every app.",
       "reserved": "{shortcut} is used by Windows or by most apps.",
-      "taskManager": "Ctrl+Shift+Esc opens Task Manager. To have it open VietTask, turn on “Replace Task Manager” in Settings → Permissions.",
+      "taskManager": "Ctrl+Shift+Esc opens Task Manager. To have it open VieTask, turn on “Replace Task Manager” in Settings → Permissions.",
       "editing": "{shortcut} is used for copy, paste and other editing."
     }
   },
   "privilege": {
-    "desc": "Lets VietTask running as a standard user manage system processes and services, and collect data that requires administrator permission.",
-    "statusDesc": "VietTask connects to the service automatically while it runs.",
+    "desc": "Lets VieTask running as a standard user manage system processes and services, and collect data that requires administrator permission.",
+    "statusDesc": "VieTask connects to the service automatically while it runs.",
     "state": {
       "busy": "Waiting for administrator permission or working on the service…",
       "checking": "Checking service status…",
@@ -213,24 +214,24 @@
       "broken": "Damaged",
       "deletePending": "Being removed"
     },
-    "outdated": "Service version {service} doesn't match VietTask {app}. Click Update service.",
-    "incompatible": "Click Update service to install the version that matches VietTask; VietTask then connects to it.",
+    "outdated": "Service version {service} doesn't match VieTask {app}. Click Update service.",
+    "incompatible": "Click Update service to install the version that matches VieTask; VieTask then connects to it.",
     "devClientMismatch": "The development service couldn’t verify this build. If each rebuild prompts for an update, restart start.bat, then update the service once in the new window.",
     "install": {
       "title": "Enable the privileged service?",
-      "body": "The service starts with Windows and lets VietTask perform these actions without further approval:\n· end, suspend or resume processes of any user (except critical system processes) and change their priority, CPU cores and efficiency mode;\n· start, stop and delete any Windows service and change its startup type, including services of security software and Windows Update;\n· close any IPv4 TCP connection, and see every process's user name, file locks, network traffic, and disk reads and writes;\n· query disk SMART and kernel sensor data, read-only.\n\nOnly verified copies of VietTask running under this account can use the service. Install it only on a personal account. Installation requires administrator approval. You can uninstall it in Settings.",
-      "portableWarning": "You are running the portable build, which has no Windows uninstall entry. Installing registers an auto-start service under Program Files\\VietTask Privileged; uninstall the service or use “Clean up system components” in Settings before deleting this file. The installer is recommended for daily use.",
+      "body": "The service starts with Windows and lets VieTask perform these actions without further approval:\n· end, suspend or resume processes of any user (except critical system processes) and change their priority, CPU cores and efficiency mode;\n· start, stop and delete any Windows service and change its startup type, including services of security software and Windows Update;\n· close any IPv4 TCP connection, and see every process's user name, file locks, network traffic, and disk reads and writes;\n· query disk SMART and kernel sensor data, read-only.\n\nOnly verified copies of VieTask running under this account can use the service. Install it only on a personal account. Installation requires administrator approval. You can uninstall it in Settings.",
+      "portableWarning": "You are running the portable build, which has no Windows uninstall entry. Installing registers an auto-start service under Program Files\\VieTask Privileged; uninstall the service or use “Clean up system components” in Settings before deleting this file. The installer is recommended for daily use.",
       "action": "Install and enable"
     },
     "uninstall": {
       "title": "Uninstall the privileged service?",
-      "body": "{lead} Actions on system processes and services are then limited by VietTask's current permissions. Uninstalling requires administrator permission.",
+      "body": "{lead} Actions on system processes and services are then limited by VieTask's current permissions. Uninstalling requires administrator permission.",
       "confirm": "Uninstall service",
       "action": "Uninstall",
       "leadRestore": "Windows Task Manager is restored first, then the background service is stopped and removed.",
       "leadNative": "The background service is stopped and removed.",
       "leadOther": "The background service is stopped and removed; another program's Task Manager configuration stays unchanged.",
-      "leadUnknown": "If VietTask has replaced Task Manager, Windows Task Manager is restored first, then the background service is stopped and removed."
+      "leadUnknown": "If VieTask has replaced Task Manager, Windows Task Manager is restored first, then the background service is stopped and removed."
     },
     "start": "Start service",
     "update": "Update service",
@@ -247,18 +248,18 @@
     "deletePending": "The service has been uninstalled. Windows finishes removing it once programs that show the service, such as the Services console, are closed; refresh the status to check. Restarting Windows also completes the removal.",
     "repair": {
       "title": "Repair the privileged service?",
-      "body": "The authorization record is missing, so the previously authorized account cannot be verified. Repair reinstalls the service files and authorizes the current Windows account (verified copies of VietTask only). Any active Task Manager replacement is restored first. Requires administrator permission.",
+      "body": "The authorization record is missing, so the previously authorized account cannot be verified. Repair reinstalls the service files and authorizes the current Windows account (verified copies of VieTask only). Any active Task Manager replacement is restored first. Requires administrator permission.",
       "confirm": "Repair and enable",
       "action": "Repair service"
     }
   },
   "taskManager": {
     "title": "Replace Task Manager",
-    "desc": "Makes Ctrl+Shift+Esc and other Task Manager shortcuts open VietTask.",
+    "desc": "Makes Ctrl+Shift+Esc and other Task Manager shortcuts open VieTask.",
     "confirm": {
       "title": "Replace Task Manager?",
-      "body": "Ctrl+Shift+Esc and other ways of opening Task Manager will open VietTask. The change applies to the whole PC; other accounts still open Windows Task Manager. Turning it on requires administrator permission. If VietTask fails to start, it attempts to open the built-in Task Manager. Keep the standalone recovery tool so the change can be undone if the interface or the service can't run.",
-      "portableWarning": "You are running the portable build, which has no Windows uninstall entry. Do not delete this executable or the VietTask Privileged folder while replacement is active, or Task Manager shortcuts will fail to open; restore Windows Task Manager or use “Clean up system components” first."
+      "body": "Ctrl+Shift+Esc and other ways of opening Task Manager will open VieTask. The change applies to the whole PC; other accounts still open Windows Task Manager. Turning it on requires administrator permission. If VieTask fails to start, it attempts to open the built-in Task Manager. Keep the standalone recovery tool so the change can be undone if the interface or the service can't run.",
+      "portableWarning": "You are running the portable build, which has no Windows uninstall entry. Do not delete this executable or the VieTask Privileged folder while replacement is active, or Task Manager shortcuts will fail to open; restore Windows Task Manager or use “Clean up system components” first."
     },
     "enable": "Enable replacement",
     "restore": "Restore Windows Task Manager",
@@ -274,7 +275,7 @@
     "state": {
       "disabled": "Using Windows Task Manager",
       "revoked": "Replacement removed",
-      "enabled": "Replaced by VietTask",
+      "enabled": "Replaced by VieTask",
       "recoveryNeeded": "Needs restoring",
       "conflict": "Configured by something else"
     },
@@ -302,7 +303,7 @@
       "title": "Hardware acceleration",
       "desc": "When off, the CPU draws the interface instead of the GPU, and CPU usage rises.",
       "error": "Couldn't change hardware acceleration: {error}",
-      "recovery": "The previous startup stopped while drawing the interface. VietTask is using the CPU for this session. If this recurs, turn off hardware acceleration."
+      "recovery": "The previous startup stopped while drawing the interface. VieTask is using the CPU for this session. If this recurs, turn off hardware acceleration."
     },
     "gpu": {
       "title": "Rendering GPU",
@@ -314,18 +315,18 @@
     },
     "taskManager": {
       "title": "Fade in from Task Manager shortcuts",
-      "desc": "Fade the window in when Ctrl+Shift+Esc, the taskbar menu or another Task Manager shortcut opens VietTask. When off, the window appears at once, even while the system is slow."
+      "desc": "Fade the window in when Ctrl+Shift+Esc, the taskbar menu or another Task Manager shortcut opens VieTask. When off, the window appears at once, even while the system is slow."
     }
   },
   "data": {
-    "intervalDesc": "Shorter intervals give finer charts but make VietTask itself use more resources.",
+    "intervalDesc": "Shorter intervals give finer charts but make VieTask itself use more resources.",
     "minimized": {
       "title": "Refresh rate while minimized",
       "desc": "Applies while the window is minimized to the taskbar. Longer intervals reduce background overhead, while rules for new processes and history sampling slow down accordingly."
     },
     "tray": {
       "title": "Refresh rate in the tray",
-      "desc": "Applies while VietTask runs in the background with the window closed or hidden in the tray, not while the window is minimized. Longer intervals reduce background overhead, while rules for new processes and history sampling slow down accordingly."
+      "desc": "Applies while VieTask runs in the background with the window closed or hidden in the tray, not while the window is minimized. Longer intervals reduce background overhead, while rules for new processes and history sampling slow down accordingly."
     },
     "background": {
       "error": "Couldn't save the refresh rate: {error}",
@@ -333,7 +334,7 @@
     },
     "releaseHidden": {
       "title": "Free memory when hidden",
-      "desc": "After the window has been minimized or in the tray for this long, VietTask frees the memory its charts use. Reopening the window can then take a moment.",
+      "desc": "After the window has been minimized or in the tray for this long, VieTask frees the memory its charts use. Reopening the window can then take a moment.",
       "option": "After {minutes} min",
       "never": "Never"
     },
@@ -543,22 +544,22 @@
       "disabled": "Not checking for updates",
       "idle": "Haven't checked for updates yet",
       "checking": "Checking for updates…",
-      "upToDate": "VietTask is up to date",
+      "upToDate": "VieTask is up to date",
       "available": "New version available: {version}",
       "downloading": "Downloading {version}",
       "downloadingPercent": "Downloading {version} · {percent}%",
-      "ready": "VietTask {version} is ready",
+      "ready": "VieTask {version} is ready",
       "installing": "Starting the installer for {version}…",
       "error": "Update failed"
     },
     "current": "Current version {version} · {build}",
     "detail": {
-      "ready": "Installing requires administrator permission. VietTask exits during the installation and restarts when it's done.",
+      "ready": "Installing requires administrator permission. VieTask exits during the installation and restarts when it's done.",
       "downloaded": "Downloaded {received} from {source}.",
       "downloadedOf": "Downloaded {received} of {total} from {source}.",
       "checked": "Last checked: {time}.",
       "checkedFrom": "Last checked: {time}, from {source}.",
-      "source": "Updates come from GitHub Releases or the official VietTask mirror. VietTask verifies the installer signature before installation."
+      "source": "Updates come from GitHub Releases or the official VieTask mirror. VieTask verifies the installer signature before installation."
     },
     "restart": "Restart and update",
     "download": "Download",
@@ -569,19 +570,19 @@
     },
     "whatsNew": {
       "title": "Show what's new after updating",
-      "desc": "When off, only a notice in the bottom-right corner says that VietTask was updated.",
+      "desc": "When off, only a notice in the bottom-right corner says that VieTask was updated.",
       "view": "See this version's changes"
     },
     "channel": {
       "label": "Update channel",
-      "desc": "Beta gets new features earlier but may be less stable than Stable. After switching from Beta to Stable, VietTask updates only once a stable version is newer than the current one.",
+      "desc": "Beta gets new features earlier but may be less stable than Stable. After switching from Beta to Stable, VieTask updates only once a stable version is newer than the current one.",
       "stable": "Stable",
       "beta": "Beta"
     },
     "route": {
       "label": "Download source",
       "desc": "GitHub proxies are run by third parties and can see this PC's IP address and the files it downloads. Installers must pass signature and version checks.",
-      "mirrorOnly": "Get updates only from the official VietTask mirror. If it is unavailable, try again later or switch sources.",
+      "mirrorOnly": "Get updates only from the official VieTask mirror. If it is unavailable, try again later or switch sources.",
       "auto": "Automatic (GitHub, official mirror, then proxies)",
       "direct": "GitHub only",
       "official": "Official mirror only",
@@ -589,7 +590,7 @@
     },
     "proxy": {
       "label": "GitHub proxy",
-      "fallback": "If GitHub and the official mirror are unavailable, VietTask tries this proxy, then the other built-in proxies.",
+      "fallback": "If GitHub and the official mirror are unavailable, VieTask tries this proxy, then the other built-in proxies.",
       "only": "All update requests go through this proxy.",
       "custom": "Custom…"
     },
@@ -612,7 +613,7 @@
     "service": "Running as a standard user. The privileged service is connected and carries out actions that need administrator rights.",
     "standard": "Running as a standard user. Information and actions for some system processes are limited.",
     "whatsNew": "What's new",
-    "quit": "Exit VietTask",
+    "quit": "Exit VieTask",
     "support": "Project and support",
     "links": {
       "website": {
@@ -650,7 +651,7 @@
     },
     "license": {
       "title": "License",
-      "desc": "VietTask is free software, modified from Argus and released under the same GNU Affero General Public License, version 3 or any later version (AGPL-3.0-or-later). It can be redistributed and modified under the terms of that license, with its source code. VietTask comes with no warranty.",
+      "desc": "VieTask is free software, modified from Argus and released under the same GNU Affero General Public License, version 3 or any later version (AGPL-3.0-or-later). It can be redistributed and modified under the terms of that license, with its source code. VieTask comes with no warranty.",
       "view": "View license"
     },
     "notices": {
@@ -668,7 +669,7 @@
       "desc": "Copy the current version, runtime state, hardware and display settings to paste into an issue report.",
       "copy": "Copy diagnostic information",
       "unknown": "Unknown",
-      "version": "Full VietTask version",
+      "version": "Full VieTask version",
       "windows": "Windows version",
       "build": "Build type",
       "installation": "Installation",
@@ -717,18 +718,18 @@
   "administrator": {
     "title": "Run as administrator",
     "allow": "Allow running as administrator",
-    "desc": "Authorize once to run VietTask as administrator from sign-in, shortcuts, and Task Manager entry points.",
+    "desc": "Authorize once to run VieTask as administrator from sign-in, shortcuts, and Task Manager entry points.",
     "authorized": "Authorized",
     "off": "Off",
     "busy": "Working",
     "repair": "Repair authorization",
     "currentAdmin": "Current process: administrator",
     "currentStandard": "Current process: standard permissions",
-    "restart": "VietTask restarts after switching, keeping settings and history.",
-    "afterOnboarding": "Continue setup after authorizing. VietTask restarts with the selected permissions when setup finishes.",
+    "restart": "VieTask restarts after switching, keeping settings and history.",
+    "afterOnboarding": "Continue setup after authorizing. VieTask restarts with the selected permissions when setup finishes.",
     "portableConfirm": {
       "title": "Enable running as administrator in portable build?",
-      "body": "This registers a persistent Task Scheduler entry and keeps a protected copy under Program Files\\VietTask Privileged. The portable build has no Windows uninstall entry; turn this off or use “Clean up system components” before moving or deleting this file. The installer is recommended for daily use.",
+      "body": "This registers a persistent Task Scheduler entry and keeps a protected copy under Program Files\\VieTask Privileged. The portable build has no Windows uninstall entry; turn this off or use “Clean up system components” before moving or deleting this file. The installer is recommended for daily use.",
       "confirm": "Enable anyway"
     }
   },
@@ -777,7 +778,7 @@
     },
     "client": {
       "title": "Client setup",
-      "desc": "Add this command to the AI client's MCP settings (stdio). VietTask must be running while the client reads data.",
+      "desc": "Add this command to the AI client's MCP settings (stdio). VieTask must be running while the client reads data.",
       "copyConfig": "Copy configuration",
       "copyCommand": "Copy command",
       "config": "MCP configuration",
@@ -785,10 +786,10 @@
     },
     "prompt": {
       "title": "Let the AI client set it up",
-      "desc": "Copy this instruction and send it to an AI client that can run commands or edit files; the client adds VietTask to its own MCP configuration.",
+      "desc": "Copy this instruction and send it to an AI client that can run commands or edit files; the client adds VieTask to its own MCP configuration.",
       "copy": "Copy instruction",
       "what": "instruction",
-      "text": "Add VietTask as a local MCP server (name argus, transport stdio, command `{program}`, arguments `{args}`) to this AI client's MCP configuration, and explain how to reload it so the change takes effect."
+      "text": "Add VieTask as a local MCP server (name argus, transport stdio, command `{program}`, arguments `{args}`) to this AI client's MCP configuration, and explain how to reload it so the change takes effect."
     }
   },
   "fonts": {
@@ -805,7 +806,7 @@
   },
   "unread": {
     "title": "Couldn't read the settings file",
-    "notice": "This session uses the default settings and won't save changes; history and the keyboard shortcut are paused. Close the program that is using the file and restart VietTask to restore your settings."
+    "notice": "This session uses the default settings and won't save changes; history and the keyboard shortcut are paused. Close the program that is using the file and restart VieTask to restore your settings."
   },
   "search": {
     "placeholder": "Search settings",
@@ -813,27 +814,27 @@
   },
   "transfer": {
     "title": "Configuration file",
-    "desc": "Export settings and interface preferences to a file to import on another computer or after reinstalling. VietTask restarts after importing.",
+    "desc": "Export settings and interface preferences to a file to import on another computer or after reinstalling. VieTask restarts after importing.",
     "excluded": "Excludes history and machine-specific items (startup at sign-in, permissions, AI access, GPU, folders and window positions).",
     "export": "Export…",
     "import": "Import…",
-    "filter": "VietTask configuration",
-    "fileStem": "VietTask-config",
+    "filter": "VieTask configuration",
+    "fileStem": "VieTask-config",
     "exported": "Exported configuration file.",
     "confirm": {
       "title": "Import configuration",
-      "body": "This replaces the current settings and interface preferences, and restarts VietTask.\n\nExported from VietTask {version}, {time}",
+      "body": "This replaces the current settings and interface preferences, and restarts VieTask.\n\nExported from VieTask {version}, {time}",
       "action": "Import and restart"
     },
     "error": {
       "export": "Could not export configuration file: {error}",
       "read": "Could not read configuration file: {error}",
       "tooLarge": "The configuration file exceeds 4 MiB and cannot be imported.",
-      "notConfig": "The selected file is not an VietTask configuration file.",
-      "newerVersion": "This configuration file was exported by a newer version of VietTask. Update VietTask first.",
+      "notConfig": "The selected file is not an VieTask configuration file.",
+      "newerVersion": "This configuration file was exported by a newer version of VieTask. Update VieTask first.",
       "corrupt": "The configuration file is damaged and cannot be imported.",
       "apply": "Could not import configuration: {error}",
-      "restart": "Configuration imported, but VietTask could not restart: {error}"
+      "restart": "Configuration imported, but VieTask could not restart: {error}"
     }
   },
   "confirmEnd": {
@@ -850,7 +851,7 @@
     "open": "Clean up system components",
     "dialogTitle": "Clean up portable system components",
     "dialogLead": "Active system items will be restored and removed in safe order (a single administrator prompt appears if needed):",
-    "sharedScope": "The Task Manager replacement and the privileged service apply to the whole PC, so they are removed even if another account or an installed VietTask turned them on. Running as administrator and starting at sign-in are cleaned up for this account only.",
+    "sharedScope": "The Task Manager replacement and the privileged service apply to the whole PC, so they are removed even if another account or an installed VieTask turned them on. Running as administrator and starting at sign-in are cleaned up for this account only.",
     "statusWillRestore": "Will restore Windows Task Manager",
     "statusWillUninstall": "Will stop and remove service and protected files",
     "statusWillRemove": "Will remove",
@@ -865,14 +866,14 @@
     "run": "Clean up",
     "running": "Cleaning up system components; approve the administrator prompt if shown…",
     "doneTitle": "System components cleaned up",
-    "doneBody": "You can now quit VietTask and delete the portable executable.",
+    "doneBody": "You can now quit VieTask and delete the portable executable.",
     "doneDeletePending": "The privileged service is marked for removal and will finish clearing once programs inspecting it close or Windows restarts. You can now quit and delete the portable executable.",
     "doneCopyLocked": "The service, scheduled task, and Task Manager replacement have been removed; the protected copy currently running is scheduled for deletion on the next Windows restart. You can now quit and delete the portable executable.",
-    "doneDataLeft": "Some files in these data folders are still in use and can be deleted after quitting VietTask: {paths}",
+    "doneDataLeft": "Some files in these data folders are still in use and can be deleted after quitting VieTask: {paths}",
     "nothingToClean": "No system components need cleanup. You can quit and delete the executable directly.",
     "uncertain": "Some system components couldn't be checked. Run the cleanup before deleting the file; it checks them again and removes any that are still active.",
     "revealAndQuit": "Show file & quit",
-    "quitOnly": "Quit VietTask",
+    "quitOnly": "Quit VieTask",
     "failed": "Cleanup failed: {error}"
   },
   "nameMarks": {
@@ -907,15 +908,15 @@
     "memory": "The memory controller of this platform is not supported yet ({kind}). Memory timings are missing; other readings are not affected.",
     "disk": "This SSD model is not supported yet ({model}). Figures such as remaining life and total data read and written are missing; the SMART attributes are still shown.",
     "usbBridge": "The bridge chip of this USB disk is not supported yet ({id}). The health information of the drive cannot be read.",
-    "intro": "This is the whole report. It has no serial numbers, account names or paths. VietTask uploads nothing: copy the report and paste it into the GitHub form.",
+    "intro": "This is the whole report. It has no serial numbers, account names or paths. VieTask uploads nothing: copy the report and paste it into the GitHub form.",
     "load": "Sample again under high load: the report keeps both sets, and values at idle and under load are easier to check.",
     "sampling": "Sampling…",
     "resample": "Sample again",
     "copy": "Copy report",
     "open": "Open the GitHub form",
     "report": "Hardware support report",
-    "updateService": "The privileged service is not the same version as VietTask. Update the service in Settings → Permissions first.",
-    "updateArgus": "A newer version is available and may already support this hardware. Update VietTask first.",
+    "updateService": "The privileged service is not the same version as VieTask. Update the service in Settings → Permissions first.",
+    "updateArgus": "A newer version is available and may already support this hardware. Update VieTask first.",
     "sampleMissing": "The report has no raw sensor data. It can still be submitted.",
     "sampleBusy": "Wait 10 seconds between samples, then try again.",
     "clear": "Clear samples",
@@ -942,7 +943,7 @@
   },
   "plugins": {
     "title": "Language plugins",
-    "desc": "Interface translations by third parties, not reviewed by VietTask. A plugin only replaces interface text and cannot run anything. Important prompts, such as those that grant access or delete, always show VietTask’s own text.",
+    "desc": "Interface translations by third parties, not reviewed by VieTask. A plugin only replaces interface text and cannot run anything. Important prompts, such as those that grant access or delete, always show VieTask’s own text.",
     "browse": "Browse community plugins",
     "browseHint": "Find and share language plugins in the Language Plugins category on GitHub.",
     "guide": "Plugin guide",
@@ -963,16 +964,16 @@
     "interrupted": "The last start with the language plugin did not finish, so it was skipped this time. You can use it again or delete it.",
     "unusable": "The chosen language plugin could not be used, so a built-in language is shown. {error}",
     "followTitle": "Previewing a plugin file",
-    "following": "Saving the file updates the interface. The file is no longer used once you exit VietTask.",
+    "following": "Saving the file updates the interface. The file is no longer used once you exit VieTask.",
     "unfollow": "Stop preview",
     "filter": "Argus language plugin",
     "askTitle": "Use “{name}”?",
-    "askBody": "This plugin was written by a third party and has not been reviewed by VietTask, so translations may be wrong. A plugin only replaces interface text and cannot run anything.",
+    "askBody": "This plugin was written by a third party and has not been reviewed by VieTask, so translations may be wrong. A plugin only replaces interface text and cannot run anything.",
     "keepTitle": "Keep this language?",
     "keepBody": "If you do not keep it, the previous language returns in {seconds} s.",
     "keep": "Keep",
     "removeTitle": "Delete “{name}”?",
-    "removeBody": "The plugin is deleted from VietTask. Your original file is not affected.",
+    "removeBody": "The plugin is deleted from VieTask. Your original file is not affected.",
     "templateName": "Name the file after its language tag, for example nl-NL.argusplugin.",
     "exported": "Plugin file exported.",
     "reportCopied": "Check results copied.",
@@ -980,7 +981,7 @@
       "tooLarge": "The file is larger than 1 MB.",
       "encoding": "The file is not encoded in UTF-8 without a BOM.",
       "malformed": "The file is not valid JSON. The error is at line {line}, column {column}.",
-      "newer": "This plugin needs a newer version of VietTask.",
+      "newer": "This plugin needs a newer version of VieTask.",
       "kind": "This file is not a language plugin.",
       "field": "“{field}” is missing or invalid in the plugin information.",
       "tooMany": "There are too many translations.",
@@ -1005,11 +1006,40 @@
   },
   "game": {
     "title": "Game mode",
-    "desc": "While on, the apps below get less CPU priority so the game comes first. Turned off, or when VietTask exits, they go back to normal. It is always off when VietTask starts.",
+    "desc": "While on, the apps below get less CPU priority so the game comes first. Turned off, or when VieTask exits, they go back to normal. It is always off when VieTask starts.",
     "none": "No apps chosen yet. Choose one below, or right-click a process and pick “Lower in game mode”.",
     "list": "Lowered in game mode (click to remove):",
     "offers": "Running now, usually not needed while playing (click to add):",
     "add": "Add {name}",
     "remove": "Remove {name}"
+  },
+  "smooth": {
+    "scroll": {
+      "title": "Smooth mouse wheel",
+      "desc": "The wheel glides in every app instead of jumping. Off by itself in games and full-screen apps."
+    },
+    "level": {
+      "title": "Glide",
+      "short": "Short",
+      "medium": "Medium",
+      "long": "Long"
+    },
+    "skip": {
+      "none": "If an app scrolls badly, right-click it on the Processes page and pick “Do not smooth its wheel”.",
+      "list": "Not smoothed in (click to remove):"
+    },
+    "taskbar": {
+      "title": "Taskbar background",
+      "desc": "Lets the wallpaper show through the taskbar. It goes back to normal when VieTask exits.",
+      "own": "Windows’ own",
+      "clear": "Clear",
+      "glass": "Frosted"
+    },
+    "centre": {
+      "title": "App icons in the middle of the taskbar",
+      "desc": "The Start button stays on the left. The icons go back when VieTask exits."
+    },
+    "only10": "Only for Windows 10.",
+    "failed": "The smoothing part stopped unexpectedly and the taskbar was put back. Turn a setting off and on to try again."
   }
 }

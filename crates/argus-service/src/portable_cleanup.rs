@@ -12,10 +12,10 @@ use crate::util::{Result, ServiceIssue, issue};
 /// Outcome of the elevated portable cleanup routine.
 #[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
 pub struct ElevatedOutcome {
-    /// The `VietTaskPrivileged` service was marked for deletion and will clear
+    /// The `VieTaskPrivileged` service was marked for deletion and will clear
     /// once programs holding a handle to it close or Windows restarts.
     pub delete_pending: bool,
-    /// A running administrator/taskmgr copy inside `VietTask Privileged` was
+    /// A running administrator/taskmgr copy inside `VieTask Privileged` was
     /// locked and scheduled for deletion on the next Windows restart.
     pub copy_locked: bool,
 }
@@ -113,7 +113,7 @@ pub fn run_elevated_code(id: &str, account: &str) -> Result<ElevatedOutcome> {
     crate::security::validate_sid(account)?;
     // 1. Restore Windows Task Manager if IFEO currently points to Argus.
     crate::taskmgr::restore_for_cleanup()?;
-    // 2. Stop and uninstall VietTaskPrivileged (and leftover service files).
+    // 2. Stop and uninstall VieTaskPrivileged (and leftover service files).
     crate::install::run_helper("uninstall", "")?;
     let delete_pending =
         crate::install::status().is_ok_and(|status| status.state == ServiceState::DeletePending);

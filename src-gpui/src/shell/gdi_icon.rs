@@ -863,7 +863,7 @@ mod tray_tests {
         let mut icon = NativeTray::new(
             1,
             tray_identity::guid(
-                "vn.viettask.taskmanager.test.tray",
+                "vn.vietask.taskmanager.test.tray",
                 Path::new(r"C:\Argus\argus.exe"),
             ),
         );
@@ -901,7 +901,7 @@ mod tray_tests {
     #[test]
     fn tray_requests_keep_identity_through_changes_recreation_retry_and_deletion() {
         let guid = tray_identity::guid(
-            "vn.viettask.taskmanager.test.tray",
+            "vn.vietask.taskmanager.test.tray",
             Path::new(r"C:\Argus\argus.exe"),
         );
         let mut icon = NativeTray::new(1, guid);
@@ -970,7 +970,7 @@ mod tray_tests {
     #[test]
     fn hiding_deletes_the_icon_and_its_handles_and_showing_adds_it_anew_without_old_notices() {
         let guid = tray_identity::guid(
-            "vn.viettask.taskmanager.test.hidden",
+            "vn.vietask.taskmanager.test.hidden",
             Path::new(r"C:\Argus\argus.exe"),
         );
         let mut tray = NativeTray::new(1, guid);
@@ -1013,7 +1013,7 @@ mod tray_tests {
     #[test]
     fn the_runner_reuses_each_frame_handle_and_replaces_them_when_tier_or_look_changes() {
         let guid = tray_identity::guid(
-            "vn.viettask.taskmanager.test.runner",
+            "vn.vietask.taskmanager.test.runner",
             Path::new(r"C:\Argus\argus.exe"),
         );
         let mut tray = NativeTray::new(1, guid);
@@ -1057,7 +1057,7 @@ mod tray_tests {
     #[test]
     fn number_look_reuses_text_gdi_scratch_and_releases_it_on_style_change() {
         let guid = tray_identity::guid(
-            "vn.viettask.taskmanager.test.number",
+            "vn.vietask.taskmanager.test.number",
             Path::new(r"C:\Argus\argus.exe"),
         );
         let mut tray = NativeTray::new(1, guid);

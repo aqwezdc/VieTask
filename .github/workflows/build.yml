@@ -1,11 +1,11 @@
-# Tạo bộ cài VietTask (x64) trên máy chủ Windows của GitHub.
-# Chạy khi đẩy mã lên nhánh main hoặc viettask, hoặc bấm "Run workflow".
+# Tạo bộ cài VieTask (x64) trên máy chủ Windows của GitHub.
+# Chạy khi đẩy mã lên nhánh main hoặc vietask, hoặc bấm "Run workflow".
 # Các bước lấy từ quy trình đóng gói của Argus gốc.
 name: Tạo bộ cài
 
 on:
   push:
-    branches: [main, viettask]
+    branches: [main, vietask]
     paths-ignore: ["**.md", "docs/**", "docs-en/**", "website/**"]
   workflow_dispatch:
 
@@ -43,17 +43,17 @@ jobs:
           rustup default $toolchain
       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
         with:
-          shared-key: viettask-x64
+          shared-key: vietask-x64
       - name: Dựng ứng dụng và bộ cài
         run: node scripts/build.mjs --installer --arch x64
       - name: Gom tệp và tính mã SHA-256
         run: |
           $ErrorActionPreference = "Stop"
           New-Item -ItemType Directory -Path staged -Force | Out-Null
-          $setup = Get-ChildItem "target/release/bundle/nsis/VietTask_*_x64-setup.exe" | Select-Object -First 1
+          $setup = Get-ChildItem "target/release/bundle/nsis/VieTask_*_x64-setup.exe" | Select-Object -First 1
           if (-not $setup) { throw "Không thấy bộ cài" }
-          Copy-Item -LiteralPath $setup.FullName -Destination "staged/VietTask-setup.exe"
-          Copy-Item -LiteralPath "target/release/argus.exe" -Destination "staged/VietTask-portable.exe"
+          Copy-Item -LiteralPath $setup.FullName -Destination "staged/VieTask-setup.exe"
+          Copy-Item -LiteralPath "target/release/argus.exe" -Destination "staged/VieTask-portable.exe"
           Copy-Item LICENSE staged/LICENSE.txt
           $sums = Get-ChildItem staged/*.exe | Sort-Object Name | ForEach-Object {
             "$((Get-FileHash -Algorithm SHA256 -LiteralPath $_.FullName).Hash.ToLowerInvariant())  $($_.Name)"
@@ -62,7 +62,7 @@ jobs:
       # Lưu trước khi thử cài, để bước thử có lỗi thì vẫn còn tệp.
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: VietTask-x64
+          name: VieTask-x64
           path: staged/*
           if-no-files-found: error
           retention-days: 30
@@ -70,14 +70,14 @@ jobs:
         timeout-minutes: 10
         run: |
           $ErrorActionPreference = "Stop"
-          $dir = Join-Path $env:RUNNER_TEMP "viettask-smoke"
-          $p = Start-Process "staged/VietTask-setup.exe" -ArgumentList "/S", "/D=$dir" -WindowStyle Hidden -Wait -PassThru
+          $dir = Join-Path $env:RUNNER_TEMP "vietask-smoke"
+          $p = Start-Process "staged/VieTask-setup.exe" -ArgumentList "/S", "/D=$dir" -WindowStyle Hidden -Wait -PassThru
           if ($p.ExitCode -ne 0) { throw "Bộ cài trả về mã $($p.ExitCode)" }
           foreach ($file in "argus.exe", "uninstall.exe") {
             if (-not (Test-Path (Join-Path $dir $file))) { throw "Cài xong mà thiếu $file" }
           }
-          $entry = Get-ItemProperty "HKLM:\Software\Microsoft\Windows\CurrentVersion\Uninstall\VietTask"
-          if ($entry.Publisher -ne "VietTask") { throw "Sai nhà phát hành: $($entry.Publisher)" }
+          $entry = Get-ItemProperty "HKLM:\Software\Microsoft\Windows\CurrentVersion\Uninstall\VieTask"
+          if ($entry.Publisher -ne "VieTask") { throw "Sai nhà phát hành: $($entry.Publisher)" }
 
   # Chạy thử với dữ liệu giả lập và dữ liệu thật, lưu ảnh chụp để xem lại.
   # Bộ cài không chờ bước này.
@@ -104,18 +104,18 @@ jobs:
           rustup default $toolchain
       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
         with:
-          shared-key: viettask-probe
+          shared-key: vietask-probe
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
-          name: VietTask-x64
+          name: VieTask-x64
           path: staged
       - name: Dựng công cụ chụp
         run: node scripts/build.mjs --probe
       - name: Chụp với dữ liệu giả lập
-        run: node scripts/ui-shots.mjs viettask tools/window-probe/steps/viettask.json --executable staged/VietTask-portable.exe --language vi-VN --audit-report-only
+        run: node scripts/ui-shots.mjs vietask tools/window-probe/steps/vietask.json --executable staged/VieTask-portable.exe --language vi-VN --audit-report-only
       - name: Chụp với dữ liệu thật
         if: success() || failure()
-        run: node scripts/ui-shots.mjs viettask-live tools/window-probe/steps/viettask-live.json --executable staged/VietTask-portable.exe --language vi-VN --audit-report-only
+        run: node scripts/ui-shots.mjs vietask-live tools/window-probe/steps/vietask-live.json --executable staged/VieTask-portable.exe --language vi-VN --audit-report-only
       - name: Chi tiết các chỗ cần xem lại
         if: success() || failure()
         run: Get-ChildItem target/native-validation/*/findings.json | ForEach-Object { $_.FullName; Get-Content $_.FullName -Encoding utf8 }
@@ -132,7 +132,8 @@ jobs:
   # tiến trình thật.
   tests:
     name: Kiểm tra trên Windows
-    runs-on: windows-latest
+    # Server 2022 có thanh tác vụ giống Windows 10.
+    runs-on: windows-2022
     timeout-minutes: 90
     defaults:
       run:
@@ -149,8 +150,14 @@ jobs:
           rustup default $toolchain
       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
         with:
-          shared-key: viettask-tests
+          shared-key: vietask-tests
       - name: Phần lõi
         run: cargo test --locked --lib -p argus-view-logic
       - name: Chế độ chơi game
         run: cargo test --locked --lib -p argus -- game_mode
+      - name: Cuộn chuột mượt với chuột giả lập
+        if: success() || failure()
+        run: cargo test --locked --lib -p argus -- --ignored --nocapture smooth::wheel
+      - name: Thanh tác vụ kiểu Windows 10
+        if: success() || failure()
+        run: cargo test --locked --lib -p argus -- --ignored --nocapture smooth::taskbar

@@ -33,6 +33,7 @@ mod restart;
 mod sampler;
 mod settings;
 mod shell;
+mod smooth;
 mod startup_timeline;
 mod subclass;
 #[cfg(target_os = "windows")]
@@ -177,6 +178,7 @@ pub fn run() -> anyhow::Result<()> {
         tasks::run_mode,
         portable_cleanup::run_mode,
         argus_app::reveal::run_mode,
+        smooth::run_mode,
     ] {
         if let Some(code) = mode() {
             std::process::exit(code);
@@ -433,6 +435,7 @@ pub fn run() -> anyhow::Result<()> {
     }
     if !options.test {
         game_mode::install(&host, &local_data);
+        smooth::install(&local_data);
     }
     state.sampler.send(saved.background_intervals());
     state.sampler.send(Control::Subscribe(Channel::new({
@@ -450,6 +453,7 @@ pub fn run() -> anyhow::Result<()> {
             }
             let snapshot = Arc::new(snapshot);
             *host.latest().0.write().unwrap() = Some(snapshot.clone());
+            smooth::sample(&snapshot);
             game_mode::sample(snapshot);
             let begun = argus_core::history::write_failures_begun();
             let changed = argus_core::history::write_failures_changed();
@@ -554,6 +558,7 @@ pub fn shutdown_all(host: &native_runtime::HostServices) {
     // Before the sampler stops and the process ends: no program stays
     // lowered once the app is gone.
     game_mode::shutdown();
+    smooth::shutdown();
     flush_settings(host);
     host.app().sampler.shutdown();
     shell::shutdown(host);
@@ -568,14 +573,14 @@ mod tests {
     /// start stops the ETW session it finds under its own name.
     #[test]
     fn each_logon_session_has_a_network_session_name_of_its_own() {
-        let name = |session| network_session_name("Argus", "vn.viettask.taskmanager", session);
+        let name = |session| network_session_name("Argus", "vn.vietask.taskmanager", session);
         assert_ne!(name(Some(1)), name(Some(2)));
         assert_ne!(name(Some(1)), name(Some(11)));
         assert_ne!(name(Some(1)), name(None));
         assert_eq!(name(Some(2)), name(Some(2)), "a restart finds its leftover");
         assert_ne!(
             name(Some(1)),
-            network_session_name("Argus", "vn.viettask.taskmanager.test.x", Some(1))
+            network_session_name("Argus", "vn.vietask.taskmanager.test.x", Some(1))
         );
     }
 }

@@ -45,7 +45,7 @@ pub fn name(identifier: &str) -> Result<String> {
     let sid = security::current_sid()?;
     let session = session(std::process::id())?;
     Ok(format!(
-        r"\\.\pipe\VietTask.Automation.{identifier}.{session}.{sid}"
+        r"\\.\pipe\VieTask.Automation.{identifier}.{session}.{sid}"
     ))
 }
 
@@ -293,7 +293,7 @@ mod tests {
 
     fn test_name(tag: &str) -> String {
         format!(
-            r"\\.\pipe\VietTask.Automation.Test.{tag}.{}",
+            r"\\.\pipe\VieTask.Automation.Test.{tag}.{}",
             std::process::id()
         )
     }
@@ -369,8 +369,8 @@ mod tests {
 
     #[test]
     fn the_name_tells_session_and_user_apart() {
-        let name = name("vn.viettask.taskmanager.test").unwrap();
-        assert!(name.starts_with(r"\\.\pipe\VietTask.Automation.vn.viettask.taskmanager.test."));
+        let name = name("vn.vietask.taskmanager.test").unwrap();
+        assert!(name.starts_with(r"\\.\pipe\VieTask.Automation.vn.vietask.taskmanager.test."));
         assert!(name.ends_with(&security::current_sid().unwrap()));
     }
 }

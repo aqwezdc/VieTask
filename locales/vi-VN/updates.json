@@ -1,14 +1,14 @@
 {
-  "updated": "VietTask đã được cập nhật lên {version}.",
+  "updated": "VieTask đã được cập nhật lên {version}.",
   "whatsNew": "Có gì mới",
-  "readyToast": "VietTask {version} đã sẵn sàng để cài",
-  "availableToast": "Đã có VietTask {version}",
+  "readyToast": "VieTask {version} đã sẵn sàng để cài",
+  "availableToast": "Đã có VieTask {version}",
   "view": "Xem",
   "openDialog": "Xem có gì mới",
   "button": {
-    "title": "VietTask {version} đã sẵn sàng. Nhấp để xem có gì mới và cài đặt",
-    "availableTitle": "Đã có VietTask {version}. Nhấp để xem có gì mới",
-    "downloadingTitle": "Đang tải VietTask {version}. Tải xong là có thể cài. Nhấp để xem có gì mới"
+    "title": "VieTask {version} đã sẵn sàng. Nhấp để xem có gì mới và cài đặt",
+    "availableTitle": "Đã có VieTask {version}. Nhấp để xem có gì mới",
+    "downloadingTitle": "Đang tải VieTask {version}. Tải xong là có thể cài. Nhấp để xem có gì mới"
   },
   "badge": {
     "ready": "Cài {version}",
@@ -19,11 +19,11 @@
     "dismiss": "Không nhắc về phiên bản này nữa"
   },
   "dialog": {
-    "ready": "VietTask {version} đã sẵn sàng",
-    "available": "Đã có VietTask {version}",
-    "downloading": "Đang tải VietTask {version}",
+    "ready": "VieTask {version} đã sẵn sàng",
+    "available": "Đã có VieTask {version}",
+    "downloading": "Đang tải VieTask {version}",
     "installing": "Đang mở trình cài đặt",
-    "installed": "Có gì mới trong VietTask {version}",
+    "installed": "Có gì mới trong VieTask {version}",
     "current": "Phiên bản hiện tại",
     "previous": "Trước khi cập nhật",
     "next": "Phiên bản mới",
@@ -40,7 +40,7 @@
     "collapseAll": "Thu gọn tất cả",
     "earlier": "Ghi chú của các phiên bản cũ hơn nằm trên GitHub.",
     "empty": "Không có ghi chú phát hành để hiện ở đây; hãy xem các bản phát hành trên GitHub.",
-    "hint": "Cài đặt cần quyền quản trị. VietTask sẽ đóng trong chốc lát rồi mở lại đúng trang này khi cài xong.",
+    "hint": "Cài đặt cần quyền quản trị. VieTask sẽ đóng trong chốc lát rồi mở lại đúng trang này khi cài xong.",
     "portable": "Bản chạy ngay không tự cập nhật. Hãy tải bản mới từ trang phát hành.",
     "github": "Xem trên GitHub",
     "website": "Xem toàn bộ nhật ký thay đổi trên trang web",
@@ -52,8 +52,8 @@
   },
   "service": {
     "title": "Cập nhật dịch vụ đặc quyền?",
-    "body": "Dịch vụ đặc quyền đang ở phiên bản {serviceVersion}, không khớp với VietTask {version}. Một số tính năng có thể không hoạt động. Cập nhật cần quyền quản trị.",
-    "bodyOlder": "Dịch vụ đặc quyền đã cũ và không tương thích với VietTask {version}. Các thao tác và dữ liệu dựa vào dịch vụ sẽ không dùng được cho đến khi cập nhật. Cập nhật cần quyền quản trị.",
+    "body": "Dịch vụ đặc quyền đang ở phiên bản {serviceVersion}, không khớp với VieTask {version}. Một số tính năng có thể không hoạt động. Cập nhật cần quyền quản trị.",
+    "bodyOlder": "Dịch vụ đặc quyền đã cũ và không tương thích với VieTask {version}. Các thao tác và dữ liệu dựa vào dịch vụ sẽ không dùng được cho đến khi cập nhật. Cập nhật cần quyền quản trị.",
     "confirm": "Cập nhật dịch vụ"
   },
   "notification": {

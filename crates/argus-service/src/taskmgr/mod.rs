@@ -150,7 +150,7 @@ mod tests {
 
     #[test]
     fn a_conflict_is_described_for_the_window_and_classified_for_the_log() {
-        let ours = replacement(Path::new(r"C:\Program Files\VietTask Privileged"));
+        let ours = replacement(Path::new(r"C:\Program Files\VieTask Privileged"));
         let other = r"C:\Users\Someone Private\tools\procexp64.exe";
         let found = registry::Found {
             debugger: Some(Value::string(other)),

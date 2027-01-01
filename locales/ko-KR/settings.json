@@ -5,6 +5,7 @@
     "hotkey": "바로 가기 키",
     "privilege": "권한",
     "motion": "애니메이션",
+    "smooth": "Smoother Windows",
     "data": "데이터 및 기록",
     "ai": "AI 액세스",
     "rules": "규칙",
@@ -219,7 +220,7 @@
     "install": {
       "title": "특권 서비스를 켤까요?",
       "body": "서비스는 Windows와 함께 시작되며 Argus는 추가 승인 없이 다음 작업을 할 수 있습니다.\n· 중요 시스템 프로세스를 제외한 모든 사용자의 프로세스를 끝내거나 일시 중단 또는 재개하고, 우선 순위, CPU 코어, 효율성 모드를 변경합니다.\n· 보안 소프트웨어와 Windows 업데이트 관련 서비스를 포함한 모든 Windows 서비스를 시작, 중지 또는 삭제하고 시작 유형을 변경합니다.\n· 모든 IPv4 TCP 연결을 끊고, 모든 프로세스의 사용자 이름, 사용 중인 파일, 네트워크 트래픽, 디스크 읽기 및 쓰기 정보를 확인합니다.\n· 디스크 SMART와 커널 센서 데이터를 읽기 전용으로 조회합니다.\n\n현재 계정에서 실행되는 검증된 Argus만 서비스를 사용할 수 있습니다. 개인 계정에만 설치하세요. 설치하려면 관리자 승인이 필요하며 설정에서 언제든지 제거할 수 있습니다.",
-      "portableWarning": "현재 포터블 버전에는 Windows 제거 항목이 없습니다. 설치하면 Program Files 아래 VietTask Privileged에 자동 시작 서비스가 등록됩니다. 파일을 삭제하기 전에 설정에서 서비스를 제거하거나 ‘시스템 구성 요소 정리’를 실행하세요. 일상 사용에는 설치 버전을 권장합니다.",
+      "portableWarning": "현재 포터블 버전에는 Windows 제거 항목이 없습니다. 설치하면 Program Files 아래 VieTask Privileged에 자동 시작 서비스가 등록됩니다. 파일을 삭제하기 전에 설정에서 서비스를 제거하거나 ‘시스템 구성 요소 정리’를 실행하세요. 일상 사용에는 설치 버전을 권장합니다.",
       "action": "설치하고 켜기"
     },
     "uninstall": {
@@ -258,7 +259,7 @@
     "confirm": {
       "title": "작업 관리자를 Argus로 대체할까요?",
       "body": "Ctrl+Shift+Esc를 누르거나 다른 방법으로 작업 관리자를 열면 Argus가 열립니다. 이 변경 사항은 PC 전체에 적용되지만 다른 계정에서는 계속 Windows 작업 관리자가 열립니다. 켜려면 관리자 권한이 필요합니다. Argus를 시작하지 못하면 기본 작업 관리자를 열려고 시도합니다. UI나 서비스를 실행할 수 없을 때도 원래대로 되돌릴 수 있도록 별도 복구 도구를 보관하세요.",
-      "portableWarning": "현재 포터블 버전에는 Windows 제거 항목이 없습니다. 대체가 켜진 상태에서 실행 파일이나 VietTask Privileged 폴더를 직접 삭제하면 작업 관리자 바로 가기가 열리지 않습니다. 제거하기 전에 반드시 Windows 작업 관리자를 복원하거나 ‘시스템 구성 요소 정리’를 실행하세요."
+      "portableWarning": "현재 포터블 버전에는 Windows 제거 항목이 없습니다. 대체가 켜진 상태에서 실행 파일이나 VieTask Privileged 폴더를 직접 삭제하면 작업 관리자 바로 가기가 열리지 않습니다. 제거하기 전에 반드시 Windows 작업 관리자를 복원하거나 ‘시스템 구성 요소 정리’를 실행하세요."
     },
     "enable": "대체 켜기",
     "restore": "Windows 작업 관리자 복원",
@@ -701,7 +702,7 @@
     "afterOnboarding": "승인한 후 설정을 계속 진행하세요. 설정을 마치면 선택한 권한으로 Argus가 다시 시작됩니다.",
     "portableConfirm": {
       "title": "포터블 버전에서 관리자 실행을 켤까요?",
-      "body": "켜면 작업 스케줄러에 영구 작업이 등록되고 Program Files 아래 VietTask Privileged에 보호된 복사본이 유지됩니다. 포터블 버전에는 제거 항목이 없으므로 파일을 이동하거나 삭제하기 전에 이 스위치를 끄거나 ‘시스템 구성 요소 정리’를 실행하세요. 일상 사용에는 설치 버전을 권장합니다.",
+      "body": "켜면 작업 스케줄러에 영구 작업이 등록되고 Program Files 아래 VieTask Privileged에 보호된 복사본이 유지됩니다. 포터블 버전에는 제거 항목이 없으므로 파일을 이동하거나 삭제하기 전에 이 스위치를 끄거나 ‘시스템 구성 요소 정리’를 실행하세요. 일상 사용에는 설치 버전을 권장합니다.",
       "confirm": "그래도 켜기"
     }
   },
@@ -975,11 +976,40 @@
   },
   "game": {
     "title": "Game mode",
-    "desc": "While on, the apps below get less CPU priority so the game comes first. Turned off, or when VietTask exits, they go back to normal. It is always off when VietTask starts.",
+    "desc": "While on, the apps below get less CPU priority so the game comes first. Turned off, or when VieTask exits, they go back to normal. It is always off when VieTask starts.",
     "none": "No apps chosen yet. Choose one below, or right-click a process and pick “Lower in game mode”.",
     "list": "Lowered in game mode (click to remove):",
     "offers": "Running now, usually not needed while playing (click to add):",
     "add": "Add {name}",
     "remove": "Remove {name}"
+  },
+  "smooth": {
+    "scroll": {
+      "title": "Smooth mouse wheel",
+      "desc": "The wheel glides in every app instead of jumping. Off by itself in games and full-screen apps."
+    },
+    "level": {
+      "title": "Glide",
+      "short": "Short",
+      "medium": "Medium",
+      "long": "Long"
+    },
+    "skip": {
+      "none": "If an app scrolls badly, right-click it on the Processes page and pick “Do not smooth its wheel”.",
+      "list": "Not smoothed in (click to remove):"
+    },
+    "taskbar": {
+      "title": "Taskbar background",
+      "desc": "Lets the wallpaper show through the taskbar. It goes back to normal when VieTask exits.",
+      "own": "Windows’ own",
+      "clear": "Clear",
+      "glass": "Frosted"
+    },
+    "centre": {
+      "title": "App icons in the middle of the taskbar",
+      "desc": "The Start button stays on the left. The icons go back when VieTask exits."
+    },
+    "only10": "Only for Windows 10.",
+    "failed": "The smoothing part stopped unexpectedly and the taskbar was put back. Turn a setting off and on to try again."
   }
 }

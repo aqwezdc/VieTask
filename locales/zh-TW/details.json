@@ -145,5 +145,6 @@
     "unconfirmed": "無法確認",
     "unconfirmedHint": "檔案帶有數位簽章，但此電腦缺少確認其憑證所需的上層憑證，Argus 不會連網取得。",
     "checking": "正在驗證…"
-  }
+  },
+  "endTree": "結束處理程序樹"
 }

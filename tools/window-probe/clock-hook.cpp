@@ -107,7 +107,7 @@ static DWORD WINAPI report(void*) {
 
 extern "C" __declspec(dllexport) DWORD WINAPI ArgusInstallClock(void*) {
     const auto command = GetCommandLineW();
-    if (!wcsstr(command, L"--test") || !wcsstr(command, L"vn.viettask.taskmanager.test.")) return 0;
+    if (!wcsstr(command, L"--test") || !wcsstr(command, L"vn.vietask.taskmanager.test.")) return 0;
     wchar_t value[32], path[32768];
     if (!GetEnvironmentVariableW(L"ARGUS_TEST_CLOCK_RATE", value, 32)) return 0;
     rate = wcstoul(value, nullptr, 10);

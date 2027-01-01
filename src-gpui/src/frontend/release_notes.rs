@@ -337,7 +337,7 @@ mod tests {
             )
         };
         let original = entries(source(Locale::SOURCE));
-        // The Vietnamese one is VietTask's own, not a translation.
+        // The Vietnamese one is VieTask's own, not a translation.
         for locale in Locale::ALL
             .into_iter()
             .filter(|locale| *locale != Locale::ViVn)

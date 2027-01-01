@@ -51,6 +51,7 @@ pub mod selection;
 pub mod sensor_gap;
 pub mod side_nav;
 pub mod signatures;
+pub mod smoothing;
 pub mod status;
 pub mod suspicion;
 pub mod task_identity;

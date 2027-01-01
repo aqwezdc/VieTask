@@ -48,10 +48,10 @@ fn registry_string(
 }
 pub(super) fn original(id: &str, current: &Path) -> PathBuf {
     use windows::Win32::System::Registry::HKEY_LOCAL_MACHINE;
-    if id != "vn.viettask.taskmanager" || !crate::taskmgr::is_interface_copy(current) {
+    if id != "vn.vietask.taskmanager" || !crate::taskmgr::is_interface_copy(current) {
         return current.into();
     }
-    let key = r"Software\Microsoft\Windows\CurrentVersion\Uninstall\VietTask";
+    let key = r"Software\Microsoft\Windows\CurrentVersion\Uninstall\VieTask";
     let found = (|| {
         let folder = registry_string(HKEY_LOCAL_MACHINE, key, "InstallLocation")?;
         let binary = registry_string(HKEY_LOCAL_MACHINE, key, "MainBinaryName")?;
@@ -110,7 +110,7 @@ fn properties(store: &IPropertyStore, id: &str, launcher: &Path, icon: &Path) ->
         (&APP_ID, id.to_owned()),
         (&RELAUNCH, command(id, launcher)),
         (&RELAUNCH_ICON, format!("{},0", icon.display())),
-        (&RELAUNCH_NAME, "VietTask".into()),
+        (&RELAUNCH_NAME, "VieTask".into()),
     ] {
         unsafe { store.SetValue(key, &PROPVARIANT::from(value.as_str())) }.map_err(win)?;
     }
@@ -216,7 +216,7 @@ fn wanted(targets: &Targets, target: &Path, args: &str) -> bool {
     args.is_empty()
         && (same_path(target, targets.source)
             || is_copy(target, targets.id)
-            || (targets.id == "vn.viettask.taskmanager"
+            || (targets.id == "vn.vietask.taskmanager"
                 && crate::taskmgr::is_interface_copy(target)))
 }
 /// The path and arguments of a loaded shortcut.
@@ -304,11 +304,11 @@ mod tests {
     fn only_plain_shortcuts_to_the_granted_program_are_changed() {
         let source = Path::new(r"C:\Program Files\Argus\argus.exe");
         let folder = Path::new(
-            r"C:\Program Files\VietTask Privileged\runtime\vn.viettask.taskmanager.test.ui",
+            r"C:\Program Files\VieTask Privileged\runtime\vn.vietask.taskmanager.test.ui",
         );
         let launcher = folder.join(r"S-1-5-21-1-2-3-1001\argus-launcher.exe");
         let targets = Targets {
-            id: "vn.viettask.taskmanager.test.ui",
+            id: "vn.vietask.taskmanager.test.ui",
             source,
             launcher: &launcher,
         };

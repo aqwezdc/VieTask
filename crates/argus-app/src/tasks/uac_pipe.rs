@@ -2,7 +2,7 @@
 //! `SYSTEM`, `TrustedInstaller`), `Enable all privileges`, and the one-shot UAC
 //! helper used when Argus itself runs with standard user rights.
 //!
-//! Security boundary: the background `VietTaskPrivileged` service is intentionally
+//! Security boundary: the background `VieTaskPrivileged` service is intentionally
 //! never used to launch arbitrary programs (`docs/architecture/privileged-service.md`).
 //! Elevated identities run directly when Argus is already elevated, or through
 //! a one-shot `ShellExecuteExW("runas")` helper that receives its request over
@@ -53,7 +53,7 @@ use super::tokens::{
 use super::{ErrorKind, TaskError, activate, run_worker, standard};
 
 pub(super) const ELEVATED_HELPER_ARG: &str = "--argus-run-task-elevated";
-const PIPE_PREFIX: &str = r"\\.\pipe\VietTask.RunTask.";
+const PIPE_PREFIX: &str = r"\\.\pipe\VieTask.RunTask.";
 const MAX_PAYLOAD_BYTES: usize = 64 * 1024;
 
 #[derive(Serialize, Deserialize)]

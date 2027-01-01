@@ -5,6 +5,7 @@
     "hotkey": "קיצורי מקשים",
     "privilege": "הרשאות",
     "motion": "הנפשות",
+    "smooth": "Smoother Windows",
     "data": "נתונים והיסטוריה",
     "ai": "גישת AI",
     "rules": "כללים",
@@ -219,7 +220,7 @@
     "install": {
       "title": "להפעיל את השירות בעל ההרשאות?",
       "body": "השירות מופעל עם Windows ומאפשר ל-Argus לבצע את הפעולות הבאות ללא אישור נוסף:\n· לסיים, להשהות או לחדש תהליכים של כל משתמש (למעט תהליכי מערכת קריטיים) ולשנות את העדיפות, ליבות ה-CPU ומצב היעילות שלהם;\n· להפעיל, לעצור ולמחוק כל שירות Windows ולשנות את סוג האתחול שלו, כולל שירותים של תוכנות אבטחה ושל Windows Update;\n· לסגור כל חיבור TCP ב-IPv4, ולראות את שם המשתמש, נעילות הקבצים, תעבורת הרשת וקריאות וכתיבות הדיסק של כל תהליך;\n· לשאול, לקריאה בלבד, על נתוני SMART של הדיסקים ועל חיישני הליבה.\n\nרק עותקים מאומתים של Argus הפועלים בחשבון זה יכולים להשתמש בשירות. יש להתקין אותו בחשבון אישי בלבד. ההתקנה דורשת אישור מנהל מערכת. אפשר להסיר את השירות בהגדרות.",
-      "portableWarning": "זוהי הגרסה הניידת ואין לה רשומת הסרה ב-Windows. ההתקנה רושמת שירות בהפעלה אוטומטית תחת Program Files\\VietTask Privileged; לפני מחיקת הקובץ הסירו את השירות או השתמשו ב\"ניקוי רכיבי מערכת\" בהגדרות. לשימוש יומיומי מומלץ לעבור לגרסה המותקנת.",
+      "portableWarning": "זוהי הגרסה הניידת ואין לה רשומת הסרה ב-Windows. ההתקנה רושמת שירות בהפעלה אוטומטית תחת Program Files\\VieTask Privileged; לפני מחיקת הקובץ הסירו את השירות או השתמשו ב\"ניקוי רכיבי מערכת\" בהגדרות. לשימוש יומיומי מומלץ לעבור לגרסה המותקנת.",
       "action": "התקן והפעל"
     },
     "uninstall": {
@@ -258,7 +259,7 @@
     "confirm": {
       "title": "להחליף את מנהל המשימות?",
       "body": "Ctrl+Shift+Esc ודרכים אחרות לפתיחת מנהל המשימות יפתחו את Argus. השינוי חל על המחשב כולו; בחשבונות אחרים ייפתח עדיין מנהל המשימות של Windows. ההפעלה דורשת הרשאת מנהל מערכת. אם Argus לא מצליח לפעול, הוא מנסה לפתוח את מנהל המשימות המובנה. יש לשמור את כלי השחזור העצמאי כדי שניתן יהיה לבטל את השינוי אם הממשק או השירות אינם יכולים לפעול.",
-      "portableWarning": "זוהי הגרסה הניידת ואין לה רשומת הסרה ב-Windows. אל תמחקו את הקובץ או את התיקייה VietTask Privileged בזמן שההחלפה פעילה, אחרת קיצורי הדרך למנהל המשימות ייכשלו; שחזרו תחילה את מנהל המשימות של Windows או השתמשו ב\"ניקוי רכיבי מערכת\"."
+      "portableWarning": "זוהי הגרסה הניידת ואין לה רשומת הסרה ב-Windows. אל תמחקו את הקובץ או את התיקייה VieTask Privileged בזמן שההחלפה פעילה, אחרת קיצורי הדרך למנהל המשימות ייכשלו; שחזרו תחילה את מנהל המשימות של Windows או השתמשו ב\"ניקוי רכיבי מערכת\"."
     },
     "enable": "הפעל החלפה",
     "restore": "שחזר את מנהל המשימות של Windows",
@@ -737,7 +738,7 @@
     "afterOnboarding": "לאחר מתן ההרשאה ניתן להמשיך בהגדרה. בסיום ההגדרה, Argus יופעל מחדש עם ההרשאות שנבחרו.",
     "portableConfirm": {
       "title": "להפעיל הרצה כמנהל בגרסה הניידת?",
-      "body": "פעולה זו רושמת משימה מתמידה במתזמן המשימות ושומרת עותק מוגן תחת Program Files\\VietTask Privileged. לגרסה הניידת אין רשומת הסרה; כבו אפשרות זו או השתמשו ב\"ניקוי רכיבי מערכת\" לפני העברה או מחיקה של הקובץ. לשימוש יומיומי מומלץ לעבור לגרסה המותקנת.",
+      "body": "פעולה זו רושמת משימה מתמידה במתזמן המשימות ושומרת עותק מוגן תחת Program Files\\VieTask Privileged. לגרסה הניידת אין רשומת הסרה; כבו אפשרות זו או השתמשו ב\"ניקוי רכיבי מערכת\" לפני העברה או מחיקה של הקובץ. לשימוש יומיומי מומלץ לעבור לגרסה המותקנת.",
       "confirm": "הפעל בכל זאת"
     }
   },
@@ -1015,11 +1016,40 @@
   },
   "game": {
     "title": "Game mode",
-    "desc": "While on, the apps below get less CPU priority so the game comes first. Turned off, or when VietTask exits, they go back to normal. It is always off when VietTask starts.",
+    "desc": "While on, the apps below get less CPU priority so the game comes first. Turned off, or when VieTask exits, they go back to normal. It is always off when VieTask starts.",
     "none": "No apps chosen yet. Choose one below, or right-click a process and pick “Lower in game mode”.",
     "list": "Lowered in game mode (click to remove):",
     "offers": "Running now, usually not needed while playing (click to add):",
     "add": "Add {name}",
     "remove": "Remove {name}"
+  },
+  "smooth": {
+    "scroll": {
+      "title": "Smooth mouse wheel",
+      "desc": "The wheel glides in every app instead of jumping. Off by itself in games and full-screen apps."
+    },
+    "level": {
+      "title": "Glide",
+      "short": "Short",
+      "medium": "Medium",
+      "long": "Long"
+    },
+    "skip": {
+      "none": "If an app scrolls badly, right-click it on the Processes page and pick “Do not smooth its wheel”.",
+      "list": "Not smoothed in (click to remove):"
+    },
+    "taskbar": {
+      "title": "Taskbar background",
+      "desc": "Lets the wallpaper show through the taskbar. It goes back to normal when VieTask exits.",
+      "own": "Windows’ own",
+      "clear": "Clear",
+      "glass": "Frosted"
+    },
+    "centre": {
+      "title": "App icons in the middle of the taskbar",
+      "desc": "The Start button stays on the left. The icons go back when VieTask exits."
+    },
+    "only10": "Only for Windows 10.",
+    "failed": "The smoothing part stopped unexpectedly and the taskbar was put back. Turn a setting off and on to try again."
   }
 }

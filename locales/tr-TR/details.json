@@ -154,5 +154,6 @@
     "unconfirmed": "Doğrulanamıyor",
     "unconfirmedHint": "Dosyada dijital imza var, ancak bu bilgisayarda onu doğrulamak için gereken veren sertifikaları yok. Argus bunları çevrimiçi almaz.",
     "checking": "Denetleniyor…"
-  }
+  },
+  "endTree": "İşlem ağacını sonlandır"
 }

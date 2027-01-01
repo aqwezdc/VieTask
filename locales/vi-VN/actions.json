@@ -7,7 +7,7 @@
     "failed": "Không kết thúc được {name}. {error}",
     "error": {
       "critical": "Đây là tiến trình hệ thống quan trọng. Kết thúc nó sẽ làm Windows bị sập nên thao tác đã bị chặn.",
-      "criticalityUnknown": "VietTask không xác định được đây có phải tiến trình hệ thống quan trọng hay không nên thao tác đã bị chặn."
+      "criticalityUnknown": "VieTask không xác định được đây có phải tiến trình hệ thống quan trọng hay không nên thao tác đã bị chặn."
     }
   },
   "endGroup": {
@@ -83,7 +83,7 @@
     },
     "confirm": "Tạm ngưng",
     "error": {
-      "refused": "Đây là tiến trình hệ thống, tiến trình đang bị Windows đóng băng, hoặc tiến trình mà nếu tạm ngưng thì màn hình hay VietTask sẽ ngừng phản hồi.",
+      "refused": "Đây là tiến trình hệ thống, tiến trình đang bị Windows đóng băng, hoặc tiến trình mà nếu tạm ngưng thì màn hình hay VieTask sẽ ngừng phản hồi.",
       "critical": "{name} là tiến trình hệ thống quan trọng. Tạm ngưng nó sẽ làm Windows ngừng phản hồi nên thao tác đã bị chặn.",
       "stillSuspended": "{name} có thể vẫn đang bị tạm ngưng: một số luồng chưa chạy tiếp được hoặc không đọc được trạng thái. Hãy thử lại."
     },
@@ -123,7 +123,7 @@
     "done": "Đã tạo tệp kết xuất bộ nhớ của {name}",
     "failed": "Không tạo được tệp kết xuất bộ nhớ của {name}. {error}",
     "error": {
-      "accessDenied": "Bị từ chối truy cập {name}. Hãy chạy VietTask bằng quyền quản trị để tạo tệp kết xuất bộ nhớ.",
+      "accessDenied": "Bị từ chối truy cập {name}. Hãy chạy VieTask bằng quyền quản trị để tạo tệp kết xuất bộ nhớ.",
       "accessDeniedPrivileged": "{name} được Windows bảo vệ nên không tạo được tệp kết xuất bộ nhớ.",
       "refused": "Không thể tạo tệp kết xuất bộ nhớ cho {name}."
     }
@@ -134,9 +134,9 @@
     "started": "Đã mở {debugger} cho {name}.",
     "failed": "Không gỡ lỗi được {name}. {error}",
     "error": {
-      "accessDenied": "Bị từ chối truy cập {name}. Hãy chạy VietTask bằng quyền quản trị để gỡ lỗi.",
+      "accessDenied": "Bị từ chối truy cập {name}. Hãy chạy VieTask bằng quyền quản trị để gỡ lỗi.",
       "accessDeniedPrivileged": "{name} được Windows bảo vệ nên không gỡ lỗi được.",
-      "refused": "Không thể gỡ lỗi {name}: khi nó tạm dừng, màn hình hoặc VietTask sẽ ngừng phản hồi.",
+      "refused": "Không thể gỡ lỗi {name}: khi nó tạm dừng, màn hình hoặc VieTask sẽ ngừng phản hồi.",
       "critical": "{name} là tiến trình hệ thống quan trọng. Nếu nó thoát khi gỡ lỗi kết thúc, Windows sẽ bị sập nên thao tác đã bị chặn.",
       "criticalityUnknown": "Không kiểm tra được {name} có phải tiến trình hệ thống quan trọng hay không. Đã chặn gỡ lỗi."
     }
@@ -216,18 +216,18 @@
   "window": {
     "failed": "Không điều khiển được cửa sổ của {name}. {error}",
     "error": {
-      "accessDenied": "Bị từ chối truy cập. Hãy chạy VietTask bằng quyền quản trị rồi thử lại.",
+      "accessDenied": "Bị từ chối truy cập. Hãy chạy VieTask bằng quyền quản trị rồi thử lại.",
       "accessDeniedPrivileged": "Cửa sổ từ chối thao tác, kể cả khi có quyền quản trị.",
       "windowRejected": "Cửa sổ từ chối thao tác.",
       "notFound": "Cửa sổ đã đóng hoặc tiến trình đã thoát.",
-      "refused": "VietTask không cho phép điều khiển cửa sổ này."
+      "refused": "VieTask không cho phép điều khiển cửa sổ này."
     }
   },
   "error": {
-    "accessDenied": "Bị từ chối truy cập. Hãy bật dịch vụ đặc quyền trong Cài đặt, hoặc chạy VietTask bằng quyền quản trị.",
+    "accessDenied": "Bị từ chối truy cập. Hãy bật dịch vụ đặc quyền trong Cài đặt, hoặc chạy VieTask bằng quyền quản trị.",
     "accessDeniedPrivileged": "Windows từ chối thao tác, kể cả khi có quyền quản trị. Có thể Windows hoặc phần mềm bảo mật đang bảo vệ tiến trình này.",
     "serviceOutdated": "Bị từ chối truy cập. Phiên bản dịch vụ đặc quyền không tương thích; hãy cập nhật dịch vụ rồi thử lại.",
-    "refused": "VietTask không cho phép thao tác này trên tiến trình này.",
+    "refused": "VieTask không cho phép thao tác này trên tiến trình này.",
     "notFound": "Tiến trình đã thoát.",
     "notFoundNamed": "{name} đã thoát."
   },

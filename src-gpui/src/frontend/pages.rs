@@ -584,6 +584,15 @@ impl Desktop {
                 cx.notify();
                 return;
             }
+            argus_view_logic::smoothing::SCROLL
+            | argus_view_logic::smoothing::LEVEL
+            | argus_view_logic::smoothing::TASKBAR
+            | argus_view_logic::smoothing::CENTRE => {
+                self.prefs.set(key, value);
+                self.apply_smoothing();
+                cx.notify();
+                return;
+            }
             argus_view_logic::featured::ONLY | argus_view_logic::featured::PREFERENCE => {
                 self.prefs.set(key, value);
                 self.rebuild_rows(false, cx);

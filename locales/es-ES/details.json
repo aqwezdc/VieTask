@@ -157,5 +157,6 @@
     "unconfirmed": "No se puede confirmar",
     "unconfirmedHint": "El archivo tiene firma digital, pero a este equipo le faltan los certificados emisores necesarios para confirmarla. Argus no los obtiene en línea.",
     "checking": "Comprobando…"
-  }
+  },
+  "endTree": "Finalizar árbol de procesos"
 }

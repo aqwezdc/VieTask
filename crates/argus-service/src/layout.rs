@@ -1,5 +1,5 @@
 //! Where Argus keeps what runs with elevated rights: one folder in Program
-//! Files, `VietTask Privileged` (`VietTask Privileged Dev` for a development build),
+//! Files, `VieTask Privileged` (`VieTask Privileged Dev` for a development build),
 //! whose programs have fixed names. The service and the task manager
 //! replacement live at its top, administrator startup in `runtime`, and the
 //! sensor driver's setup in `setup`.
@@ -35,7 +35,7 @@ pub(crate) const SENSOR_PROBE_FILES: [&str; 2] = ["sensor-probes.json", "sensor-
 /// How many replaced programs of one name may still be running.
 const ASIDE_LIMIT: u32 = 9;
 
-/// The folder itself: `VietTask Privileged` in Program Files, or `Argus
+/// The folder itself: `VieTask Privileged` in Program Files, or `Argus
 /// Privileged Dev` for a development build.
 pub(crate) fn root() -> Result<PathBuf> {
     let raw = unsafe { SHGetKnownFolderPath(&FOLDERID_ProgramFiles, KF_FLAG_DEFAULT, None) }
@@ -45,9 +45,9 @@ pub(crate) fn root() -> Result<PathBuf> {
         CoTaskMemFree(Some(raw.0.cast()));
     }
     Ok(PathBuf::from(base?).join(if cfg!(debug_assertions) {
-        "VietTask Privileged Dev"
+        "VieTask Privileged Dev"
     } else {
-        "VietTask Privileged"
+        "VieTask Privileged"
     }))
 }
 

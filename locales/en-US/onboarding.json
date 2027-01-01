@@ -5,23 +5,23 @@
   "finish": "Get started",
   "saveFailed": "Couldn't save the setting: {error}",
   "welcome": {
-    "title": "Welcome to VietTask",
-    "intro": "<b>VietTask is a Vietnamese edition modified from the open-source Argus.</b> It can end processes, control services and obtain administrator rights, so only use a copy from someone you trust. The two links below lead to the original Argus.",
-    "only": "VietTask is not published by the Argus developers. The Argus website is {site}."
+    "title": "Welcome to VieTask",
+    "intro": "<b>VieTask is a Vietnamese edition modified from the open-source Argus.</b> It can end processes, control services and obtain administrator rights, so only use a copy from someone you trust. The two links below lead to the original Argus.",
+    "only": "VieTask is not published by the Argus developers. The Argus website is {site}."
   },
   "display": {
     "title": "Display and refresh",
     "navHint": "The side pane shows only icons by default and expands to show page names.",
     "motionHint": "Transitions when switching pages and opening menus and dialogs.",
-    "intervalHint": "Shorter intervals keep data more current but make VietTask itself use more resources."
+    "intervalHint": "Shorter intervals keep data more current but make VieTask itself use more resources."
   },
   "background": {
     "title": "Stay in the background",
-    "body": "VietTask can stay in the tray, recording history and applying rules, ready when needed.",
+    "body": "VieTask can stay in the tray, recording history and applying rules, ready when needed.",
     "autostartHint": "Starts silently in the system tray, without a window.",
-    "hotkey": "Press {hotkey} anytime to show or hide VietTask; it can be changed in Settings.",
-    "hotkeyOff": "The shortcut for showing or hiding VietTask is turned off. It can be turned back on in Settings.",
-    "hotkeyTaken": "{shortcut} is in use by Windows or another app (possibly another running VietTask). Choose a different combination in Settings.",
+    "hotkey": "Press {hotkey} anytime to show or hide VieTask; it can be changed in Settings.",
+    "hotkeyOff": "The shortcut for showing or hiding VieTask is turned off. It can be turned back on in Settings.",
+    "hotkeyTaken": "{shortcut} is in use by Windows or another app (possibly another running VieTask). Choose a different combination in Settings.",
     "hotkeyProblem": "{problem} The shortcut can be changed in Settings."
   },
   "components": {
@@ -34,17 +34,17 @@
   },
   "update": {
     "title": "Stay up to date",
-    "body": "VietTask checks the selected source for updates. It verifies the installer signatures and asks for confirmation before installing.",
+    "body": "VieTask checks the selected source for updates. It verifies the installer signatures and asks for confirmation before installing.",
     "checkHint": "About a minute after start, then once a day.",
-    "notifyHint": "Uses Windows notifications while VietTask is hidden or inactive.",
+    "notifyHint": "Uses Windows notifications while VieTask is hidden or inactive.",
     "betaHint": "Beta also receives pre-releases: new features sooner, but possibly less stable.",
     "routeAuto": "Automatic",
     "unavailable": "This version can't update itself."
   },
   "privilege": {
     "title": "Privileged service (optional)",
-    "body": "By default, VietTask runs as a standard user, so it can't read information about some system processes or end or adjust them. The optional privileged service runs in the background as SYSTEM. With it, VietTask can:",
-    "bodyElevated": "VietTask is running as administrator, so process management does not need the privileged service; kernel sensors and Task Manager replacement still do. The optional privileged service runs in the background as SYSTEM. With it, VietTask can:",
+    "body": "By default, VieTask runs as a standard user, so it can't read information about some system processes or end or adjust them. The optional privileged service runs in the background as SYSTEM. With it, VieTask can:",
+    "bodyElevated": "VieTask is running as administrator, so process management does not need the privileged service; kernel sensors and Task Manager replacement still do. The optional privileged service runs in the background as SYSTEM. With it, VieTask can:",
     "features": {
       "end": "End, suspend or resume other users' processes (except critical system processes)",
       "tune": "Set priority and efficiency mode (also through rules), and I/O and memory priority",
@@ -52,7 +52,7 @@
       "control": "Control and delete Windows services, and close network connections",
       "sensors": "Provide access to kernel sensors (the driver is enabled separately)"
     },
-    "risk": "Only verified copies of VietTask running under this Windows account can use the service. These actions need no further approval and can disrupt security software or backups. Use VietTask from a trusted source.",
+    "risk": "Only verified copies of VieTask running under this Windows account can use the service. These actions need no further approval and can disrupt security software or backups. Use VieTask from a trusted source.",
     "replace": "The following steps offer kernel sensors and Task Manager replacement.",
     "manage": "See the details, update or reinstall it in Settings → Permissions."
   },
@@ -70,8 +70,8 @@
   },
   "taskManager": {
     "title": "Replace Task Manager (optional)",
-    "body": "When on, Ctrl+Shift+Esc, Task Manager in the taskbar's context menu and the other ways to open Task Manager open VietTask.",
-    "scope": "This applies to the whole PC; other accounts still open Windows Task Manager. If VietTask can't start, Windows Task Manager opens instead.",
+    "body": "When on, Ctrl+Shift+Esc, Task Manager in the taskbar's context menu and the other ways to open Task Manager open VieTask.",
+    "scope": "This applies to the whole PC; other accounts still open Windows Task Manager. If VieTask can't start, Windows Task Manager opens instead.",
     "undo": "It can be turned off anytime in Settings → Permissions, and a standalone recovery tool works even when the interface or the service can't run.",
     "needsService": "The replacement relies on the privileged service; install and start it in the Privileged service step first."
   },

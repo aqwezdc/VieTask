@@ -1,4 +1,4 @@
-//! Game mode (VietTask): the switch, the programs it lowers, and running ones
+//! Game mode (VieTask): the switch, the programs it lowers, and running ones
 //! it could. Nothing is chosen for the user.
 use super::super::section_rail::SectionCard;
 use super::*;

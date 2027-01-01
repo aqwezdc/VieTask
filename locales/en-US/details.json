@@ -97,10 +97,10 @@
   "gpuDedicated": "Dedicated GPU memory",
   "gpuShared": "Shared GPU memory",
   "powerTrend": "{level} · trend: {trend}",
-  "netNeedsAdmin": "Run VietTask as administrator to view",
+  "netNeedsAdmin": "Run VieTask as administrator to view",
   "threads": "Threads",
   "handles": "Handles",
-  "noAccess": "Command line and user information are unavailable with current permissions. Try running VietTask as administrator.",
+  "noAccess": "Command line and user information are unavailable with current permissions. Try running VieTask as administrator.",
   "product": "Product",
   "version": "Version",
   "copy": {
@@ -152,7 +152,8 @@
     "expired": "the certificate has expired",
     "damaged": "the signature data or certificate is not acceptable",
     "unconfirmed": "Can’t be confirmed",
-    "unconfirmedHint": "The file has a digital signature, but this computer lacks the issuing certificates needed to confirm it. VietTask does not fetch them online.",
+    "unconfirmedHint": "The file has a digital signature, but this computer lacks the issuing certificates needed to confirm it. VieTask does not fetch them online.",
     "checking": "Checking…"
-  }
+  },
+  "endTree": "End process tree"
 }

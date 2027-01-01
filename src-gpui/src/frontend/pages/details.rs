@@ -1271,7 +1271,7 @@ impl Desktop {
             );
         if let Some(tree) = tree {
             row = row.child(
-                action_button("details-end-tree", label("common.endProcessTree"), tree)
+                action_button("details-end-tree", label("details.endTree"), tree)
                     .border_color(p.stroke)
                     .bg(p.control)
                     .text_color(p.ink)

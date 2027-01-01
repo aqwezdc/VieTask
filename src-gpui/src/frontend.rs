@@ -53,6 +53,7 @@ mod search_suggest;
 mod sensor_hint;
 use mirror::{PlacedAt, left_to_right, physical};
 mod shift;
+mod smooth;
 mod splitter;
 mod star;
 mod state;
@@ -215,6 +216,9 @@ pub(in crate::frontend) enum FrontendAction {
     /// Adds these executable names to game mode's programs, or with false
     /// removes them.
     GameProgram(Vec<String>, bool),
+    /// Leaves the wheel alone in these programs, or with false smooths it
+    /// there again (`smooth`).
+    SmoothSkip(Vec<String>, bool),
     /// Reveals a target process payload (`pid`, optional `createTime`/`historyFrame`).
     RevealProcess(Value),
     /// Toggles a saved process rule by id.
@@ -1126,6 +1130,7 @@ pub(crate) fn run(
                 cx.keep_in_window(view.entity_id(), window.window_handle().window_id());
                 // The rows carry the counters of the saved columns from the start.
                 view.read(cx).sync_extra_counters();
+                view.read(cx).apply_smoothing();
                 // Apply platform integration after the component root is constructed.
                 window.defer(cx, move |window, cx| {
                     crate::platform::attach_window(&host, &options, window, cx);

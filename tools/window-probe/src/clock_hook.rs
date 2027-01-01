@@ -75,7 +75,7 @@ pub fn install(process: HANDLE, pid: u32, args: &[String]) -> Result<u32> {
     ensure!(
         args.iter().any(|v| v == "--test")
             && args.windows(2).any(
-                |v| v[0] == "--identifier" && v[1].starts_with("vn.viettask.taskmanager.test.")
+                |v| v[0] == "--identifier" && v[1].starts_with("vn.vietask.taskmanager.test.")
             ),
         "clock hook requires an isolated test child"
     );

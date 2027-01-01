@@ -209,10 +209,10 @@ fn registration_facts(
     )
 }
 fn name(id: &str, sid: &str) -> String {
-    format!("VietTask.{id}.{sid}")
+    format!("VieTask.{id}.{sid}")
 }
 fn task_owner<'a>(name: &'a str, id: &str) -> Option<&'a str> {
-    let sid = name.strip_prefix(&format!("VietTask.{id}."))?;
+    let sid = name.strip_prefix(&format!("VieTask.{id}."))?;
     security::validate_sid(sid).ok()?;
     Some(sid)
 }
@@ -405,7 +405,7 @@ mod tests {
         // A failed registration names the protected program, whose folder is
         // the account SID: `runtime\<id>\<SID>\argus-admin.exe`.
         let runtime =
-            Path::new(r"C:\Program Files\VietTask Privileged\runtime\vn.viettask.taskmanager")
+            Path::new(r"C:\Program Files\VieTask Privileged\runtime\vn.vietask.taskmanager")
                 .join(sid)
                 .join(IMAGE);
         diagnostics::warn(
@@ -426,7 +426,7 @@ mod tests {
             .find(|entry| entry.message.contains("registration context"))
             .expect("registration context");
         assert!(registration.message.contains(
-            r"VietTask Privileged\\runtime\\vn.viettask.taskmanager\\<SID>\\argus-admin.exe"
+            r"VieTask Privileged\\runtime\\vn.vietask.taskmanager\\<SID>\\argus-admin.exe"
         ));
 
         for field in [
@@ -530,11 +530,11 @@ mod tests {
 
     #[test]
     fn removal_names_are_scoped_to_the_exact_application_and_a_user_sid() {
-        let id = "vn.viettask.taskmanager";
+        let id = "vn.vietask.taskmanager";
         let sid = "S-1-5-21-1-2-3-1001";
         assert_eq!(task_owner(&name(id, sid), id), Some(sid));
         for other in [
-            name("vn.viettask.taskmanager.test", sid),
+            name("vn.vietask.taskmanager.test", sid),
             name(id, "S-1-5-18"),
             name(id, "S-1-5-32-544"),
             format!("{}-extra", name(id, sid)),
@@ -550,7 +550,7 @@ mod tests {
         assert!(!argus_core::privilege::is_elevated());
         let scheduler = Scheduler::new().unwrap();
         let sid = security::current_sid().unwrap();
-        let id = format!("vn.viettask.taskmanager.test.revoke-{}", guid().unwrap());
+        let id = format!("vn.vietask.taskmanager.test.revoke-{}", guid().unwrap());
         let other = format!("{id}-other");
         struct Tasks<'a>(&'a Scheduler, String, String, String);
         impl Drop for Tasks<'_> {
@@ -630,7 +630,7 @@ mod tests {
                 _apartment: Apartment(true),
             }
         };
-        let id = format!("vn.viettask.taskmanager.test.com-{}", std::process::id());
+        let id = format!("vn.vietask.taskmanager.test.com-{}", std::process::id());
         let image = std::env::current_exe().unwrap();
         let registered = scheduler.register(&id, &sid, &image);
         println!("registration mode={mode}; result={registered:?}");
@@ -720,7 +720,7 @@ mod tests {
         let computer = std::env::var("COMPUTERNAME").unwrap();
         assert!(account.eq_ignore_ascii_case(&computer));
         let sid = security::account_sid(&format!("{computer}\\{account}")).unwrap();
-        let id = "vn.viettask.taskmanager.test.account";
+        let id = "vn.vietask.taskmanager.test.account";
         let image = std::env::current_exe().unwrap();
         let scheduler = Scheduler::new().unwrap();
         scheduler.register(id, &sid, &image).unwrap();

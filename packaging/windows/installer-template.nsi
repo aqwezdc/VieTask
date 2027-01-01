@@ -219,7 +219,7 @@ UninstPage custom un.ArgusPageDone
 !include "${ARGUS_DIR}\installer-ui.nsh"
 
 Function .onInit
-  ; VietTask: Vietnamese whatever language Windows is shown in.
+  ; VieTask: Vietnamese whatever language Windows is shown in.
   StrCpy $LANGUAGE ${LANG_VIETNAMESE}
   !if "${ARCH}" == "arm64"
     ${IfNot} ${IsNativeARM64}

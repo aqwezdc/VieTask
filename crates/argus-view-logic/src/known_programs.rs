@@ -1,5 +1,5 @@
 //! What well-known programs are, in Vietnamese, for the details pane
-//! (VietTask). The texts are in `resources/known-programs.json`, one line for
+//! (VieTask). The texts are in `resources/known-programs.json`, one line for
 //! each program. A program is known by its file name only, so one that is
 //! part of Windows counts only where Windows keeps its programs: elsewhere
 //! another program goes under its name (`suspicion`).

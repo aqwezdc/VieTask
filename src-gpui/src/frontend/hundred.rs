@@ -1,5 +1,5 @@
 //! The hundred dots (百): a 10 × 10 lattice whose bigger dots draw the V of
-//! VietTask. They appear in a wave until the V stands and lights up, then
+//! VieTask. They appear in a wave until the V stands and lights up, then
 //! turn into a dot-matrix chart of the last ten CPU samples: a column per
 //! sample, lit up to its load, every dot of one size.
 //!
@@ -31,7 +31,7 @@ const EVEN: f32 = 0.34;
 const FAINT: f32 = 0.12;
 
 /// Whether the dot in `row`, `column` of the lattice belongs to the V of
-/// VietTask: two legs that step in every other row and meet at the foot.
+/// VieTask: two legs that step in every other row and meet at the foot.
 fn in_v(column: usize, row: usize) -> bool {
     let left = row / 2;
     column == left || column == 9 - left

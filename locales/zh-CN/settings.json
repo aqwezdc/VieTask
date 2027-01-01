@@ -5,6 +5,7 @@
     "hotkey": "快捷键",
     "privilege": "权限",
     "motion": "动画",
+    "smooth": "Smoother Windows",
     "data": "数据与历史",
     "ai": "AI 访问",
     "rules": "规则",
@@ -219,7 +220,7 @@
     "install": {
       "title": "启用特权服务？",
       "body": "服务随 Windows 启动，Argus 无需再次授权即可：\n· 结束、暂停或恢复任意用户的进程（系统关键进程除外），并调整其优先级、CPU 核心与效率模式；\n· 启动、停止、删除任意 Windows 服务并修改启动类型，包括安全软件与 Windows 更新的服务；\n· 断开任意 IPv4 TCP 连接，查询所有进程的用户名、文件占用、网络流量与磁盘读写；\n· 只读查询磁盘 SMART 与内核传感器数据。\n\n服务仅接受当前账户下通过验证的 Argus 发出的请求。请仅在个人账户上安装。安装需管理员授权，可随时在设置中卸载。",
-      "portableWarning": "当前为免安装版，没有系统卸载入口。安装会在 Program Files 下的 VietTask Privileged 注册开机自启服务；删除程序文件前，务必先在设置中卸载服务或使用“清理系统组件”。日常使用建议改用安装版。",
+      "portableWarning": "当前为免安装版，没有系统卸载入口。安装会在 Program Files 下的 VieTask Privileged 注册开机自启服务；删除程序文件前，务必先在设置中卸载服务或使用“清理系统组件”。日常使用建议改用安装版。",
       "action": "安装并启用"
     },
     "uninstall": {
@@ -258,7 +259,7 @@
     "confirm": {
       "title": "替换系统任务管理器？",
       "body": "Ctrl+Shift+Esc 等任务管理器入口将打开 Argus。此更改作用于整台电脑，其他账户仍打开 Windows 任务管理器。开启需要管理员授权；程序启动失败时尝试打开原生任务管理器。请保留独立恢复程序，以便界面或服务无法运行时恢复。",
-      "portableWarning": "当前为免安装版，没有系统卸载入口。请勿在替换开启期间直接删除程序文件或 VietTask Privileged 目录，否则任务管理器快捷方式将无法打开；移除前务必先恢复 Windows 任务管理器或使用“清理系统组件”。"
+      "portableWarning": "当前为免安装版，没有系统卸载入口。请勿在替换开启期间直接删除程序文件或 VieTask Privileged 目录，否则任务管理器快捷方式将无法打开；移除前务必先恢复 Windows 任务管理器或使用“清理系统组件”。"
     },
     "enable": "启用替换",
     "restore": "恢复 Windows 任务管理器",
@@ -701,7 +702,7 @@
     "afterOnboarding": "授权后可继续完成引导，结束引导时重新启动并应用权限。",
     "portableConfirm": {
       "title": "在免安装版中开启管理员运行？",
-      "body": "开启后会在任务计划程序注册持久化任务，并在 Program Files 下的 VietTask Privileged 保留受保护副本。免安装版没有系统卸载入口，移动或删除程序文件前务必先关闭此开关或使用“清理系统组件”。日常使用建议改用安装版。",
+      "body": "开启后会在任务计划程序注册持久化任务，并在 Program Files 下的 VieTask Privileged 保留受保护副本。免安装版没有系统卸载入口，移动或删除程序文件前务必先关闭此开关或使用“清理系统组件”。日常使用建议改用安装版。",
       "confirm": "仍然开启"
     }
   },
@@ -975,11 +976,40 @@
   },
   "game": {
     "title": "Game mode",
-    "desc": "While on, the apps below get less CPU priority so the game comes first. Turned off, or when VietTask exits, they go back to normal. It is always off when VietTask starts.",
+    "desc": "While on, the apps below get less CPU priority so the game comes first. Turned off, or when VieTask exits, they go back to normal. It is always off when VieTask starts.",
     "none": "No apps chosen yet. Choose one below, or right-click a process and pick “Lower in game mode”.",
     "list": "Lowered in game mode (click to remove):",
     "offers": "Running now, usually not needed while playing (click to add):",
     "add": "Add {name}",
     "remove": "Remove {name}"
+  },
+  "smooth": {
+    "scroll": {
+      "title": "Smooth mouse wheel",
+      "desc": "The wheel glides in every app instead of jumping. Off by itself in games and full-screen apps."
+    },
+    "level": {
+      "title": "Glide",
+      "short": "Short",
+      "medium": "Medium",
+      "long": "Long"
+    },
+    "skip": {
+      "none": "If an app scrolls badly, right-click it on the Processes page and pick “Do not smooth its wheel”.",
+      "list": "Not smoothed in (click to remove):"
+    },
+    "taskbar": {
+      "title": "Taskbar background",
+      "desc": "Lets the wallpaper show through the taskbar. It goes back to normal when VieTask exits.",
+      "own": "Windows’ own",
+      "clear": "Clear",
+      "glass": "Frosted"
+    },
+    "centre": {
+      "title": "App icons in the middle of the taskbar",
+      "desc": "The Start button stays on the left. The icons go back when VieTask exits."
+    },
+    "only10": "Only for Windows 10.",
+    "failed": "The smoothing part stopped unexpectedly and the taskbar was put back. Turn a setting off and on to try again."
   }
 }

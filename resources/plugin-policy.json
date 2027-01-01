@@ -113,6 +113,7 @@
       "common.restart",
       "common.start",
       "common.stop",
+      "details.endTree",
       "settings.language.",
       "settings.toggle."
     ]
@@ -320,6 +321,7 @@
     "processes.efficiencyCount",
     "processes.featured.",
     "processes.game.",
+    "processes.smooth.",
     "processes.known.",
     "processes.suspicion.",
     "processes.filtered",
@@ -442,6 +444,7 @@
     "settings.leaks.",
     "settings.motion.",
     "settings.game.",
+    "settings.smooth.",
     "settings.nameMarks.",
     "settings.navigation.",
     "settings.refreshStatus",

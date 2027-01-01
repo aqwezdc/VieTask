@@ -1,5 +1,5 @@
 {
-  "about": "VietTask: các phần thêm vào so với Argus, với dữ liệu giả lập. Khung chi tiết của chrome.exe có thẻ giải thích; một tiến trình tên svch0st.exe và một svchost.exe ngoài thư mục Windows có nhãn đáng ngờ và thẻ nêu lý do; nút chế độ chơi game khi chưa chọn ứng dụng dẫn tới thẻ của nó trong Cài đặt → Quy tắc, chọn rồi thì bật tắt được.",
+  "about": "VieTask: các phần thêm vào so với Argus, với dữ liệu giả lập. Khung chi tiết của chrome.exe có thẻ giải thích; một tiến trình tên svch0st.exe và một svchost.exe ngoài thư mục Windows có nhãn đáng ngờ và thẻ nêu lý do; nút chế độ chơi game khi chưa chọn ứng dụng dẫn tới thẻ của nó trong Cài đặt → Quy tắc, chọn rồi thì bật tắt được.",
   "window": [1480, 920],
   "steps": [
     {"control":{"page":"processes","view":"list","details":"open","sample":{"set":{"/processes/89/name":"svch0st.exe","/processes/89/path":"C:\\Users\\me\\AppData\\Local\\Temp\\svch0st.exe","/processes/89/description":"svch0st","/processes/89/signature":{"state":"unsigned"},"/processes/90/name":"svchost.exe","/processes/90/path":"C:\\Users\\me\\AppData\\Roaming\\svchost.exe"}}},"wait":800},
@@ -32,6 +32,8 @@
     {"control":{"page":"settings","settingsSection":"transfer"},"wait":500,"capture":"cai-dat-transfer"},
     {"control":{"page":"settings","settingsSection":"motion"},"wait":500,"capture":"cai-dat-motion"},
     {"control":{"page":"settings","settingsSection":"rules"},"wait":500,"capture":"cai-dat-rules"},
+    {"control":{"page":"settings","settingsSection":"smooth"},"wait":500,"capture":"cai-dat-smooth-tat"},
+    {"control":{"preference":{"smooth.scroll":true,"smooth.skip":["excel.exe"],"smooth.taskbar":"clear"}},"wait":500,"capture":"cai-dat-smooth-bat"},
     {"control":{"page":"performance","device":"cpu","details":"closed"},"wait":900,"capture":"hieu-nang-cpu"},
     {"control":{"page":"performance","device":"memory","details":"closed"},"wait":900,"capture":"hieu-nang-memory"},
     {"control":{"page":"performance","device":"disk:0","details":"closed"},"wait":900,"capture":"hieu-nang-disk-0"},

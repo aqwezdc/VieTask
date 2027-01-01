@@ -1,6 +1,6 @@
 //! What sets this edition apart from the Argus it is built on
 //! (<https://github.com/Ray-lea/Argus>, AGPL-3.0-or-later). Changed by the
-//! VietTask project, 2027-01: kept in one place, so that it is easy to check
+//! VieTask project, 2027-01: kept in one place, so that it is easy to check
 //! and to carry over to a newer Argus.
 
 use argus_core::i18n::Locale;

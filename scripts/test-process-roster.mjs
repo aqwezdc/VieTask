@@ -16,7 +16,7 @@ const logs = [];
 mkdirSync(output, { recursive: true });
 const executable = join(output, "argus.exe");
 copyFileSync(resolve(input), executable);
-const identifier = `vn.viettask.taskmanager.test.${label}`;
+const identifier = `vn.vietask.taskmanager.test.${label}`;
 const [config] = testDirectories(identifier);
 mkdirSync(config, { recursive: true });
 writeFileSync(join(config, "settings.json"), JSON.stringify({

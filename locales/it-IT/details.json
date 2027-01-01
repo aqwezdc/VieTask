@@ -157,5 +157,6 @@
     "unconfirmed": "Impossibile confermarla",
     "unconfirmedHint": "Il file ha una firma digitale, ma in questo computer mancano i certificati dell'autorità emittente necessari per confermarla. Argus non li scarica da Internet.",
     "checking": "Verifica in corso…"
-  }
+  },
+  "endTree": "Termina albero processi"
 }

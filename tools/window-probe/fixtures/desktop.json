@@ -11557,7 +11557,7 @@
     "state": "disabled",
     "canEnable": true,
     "canRestore": false,
-    "recoveryPath": "C:\\Program Files\\VietTask Privileged\\argus-taskmgr-recover.exe",
+    "recoveryPath": "C:\\Program Files\\VieTask Privileged\\argus-taskmgr-recover.exe",
     "detail": "当前使用 Windows 任务管理器。"
   },
   "administrator": {

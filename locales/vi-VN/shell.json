@@ -28,8 +28,8 @@
   },
   "background": {
     "notice": {
-      "minimized": "Khi cửa sổ được thu nhỏ, VietTask làm mới mỗi {to} giây thay vì {from} giây để tiết kiệm tài nguyên.",
-      "tray": "Khi VietTask nằm trong khay hệ thống, ứng dụng làm mới mỗi {to} giây thay vì {from} giây để tiết kiệm tài nguyên.",
+      "minimized": "Khi cửa sổ được thu nhỏ, VieTask làm mới mỗi {to} giây thay vì {from} giây để tiết kiệm tài nguyên.",
+      "tray": "Khi VieTask nằm trong khay hệ thống, ứng dụng làm mới mỗi {to} giây thay vì {from} giây để tiết kiệm tài nguyên.",
       "adjust": "Điều chỉnh",
       "quiet": "Không nhắc lại"
     }
@@ -111,11 +111,11 @@
     "holdHint": "Giữ Ctrl ở trang Tiến trình hoặc Hiệu năng để tạm dừng nhanh",
     "interval": "Cập nhật mỗi {seconds} giây",
     "version": "v{version}",
-    "versionHint": "VietTask {version} · {build}\nNhấp để xem có gì mới trong phiên bản này; nhấp chuột phải để sao chép số phiên bản"
+    "versionHint": "VieTask {version} · {build}\nNhấp để xem có gì mới trong phiên bản này; nhấp chuột phải để sao chép số phiên bản"
   },
   "star": {
-    "title": "Tặng sao cho VietTask trên GitHub",
-    "body": "VietTask miễn phí và có mã nguồn mở. Một ngôi sao trên GitHub giúp nhiều người biết đến dự án hơn và tiếp sức cho việc phát triển.",
+    "title": "Tặng sao cho VieTask trên GitHub",
+    "body": "VieTask miễn phí và có mã nguồn mở. Một ngôi sao trên GitHub giúp nhiều người biết đến dự án hơn và tiếp sức cho việc phát triển.",
     "open": "Tặng sao trên GitHub",
     "quiet": "Không nhắc lại",
     "settings": "Mở Cài đặt"

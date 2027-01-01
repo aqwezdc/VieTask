@@ -94,10 +94,10 @@
   "gpuDedicated": "Bộ nhớ GPU riêng",
   "gpuShared": "Bộ nhớ GPU chung",
   "powerTrend": "{level} · xu hướng: {trend}",
-  "netNeedsAdmin": "Chạy VietTask bằng quyền quản trị để xem",
+  "netNeedsAdmin": "Chạy VieTask bằng quyền quản trị để xem",
   "threads": "Luồng",
   "handles": "Handle",
-  "noAccess": "Quyền hiện tại không xem được dòng lệnh và thông tin người dùng. Hãy thử chạy VietTask bằng quyền quản trị.",
+  "noAccess": "Quyền hiện tại không xem được dòng lệnh và thông tin người dùng. Hãy thử chạy VieTask bằng quyền quản trị.",
   "product": "Sản phẩm",
   "version": "Phiên bản",
   "copy": {
@@ -149,7 +149,8 @@
     "expired": "chứng chỉ đã hết hạn",
     "damaged": "dữ liệu chữ ký hoặc chứng chỉ không đạt yêu cầu",
     "unconfirmed": "Không xác nhận được",
-    "unconfirmedHint": "Tệp có chữ ký số, nhưng máy này thiếu các chứng chỉ cấp phát cần để xác nhận. VietTask không tải chúng từ mạng.",
+    "unconfirmedHint": "Tệp có chữ ký số, nhưng máy này thiếu các chứng chỉ cấp phát cần để xác nhận. VieTask không tải chúng từ mạng.",
     "checking": "Đang kiểm tra…"
-  }
+  },
+  "endTree": "Kết thúc cả cây"
 }

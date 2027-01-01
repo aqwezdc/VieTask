@@ -5,6 +5,7 @@
     "hotkey": "Klavye kısayolları",
     "privilege": "İzinler",
     "motion": "Animasyonlar",
+    "smooth": "Smoother Windows",
     "data": "Veriler ve geçmiş",
     "ai": "Yapay zekâ erişimi",
     "rules": "Kurallar",
@@ -219,7 +220,7 @@
     "install": {
       "title": "Ayrıcalıklı hizmet etkinleştirilsin mi?",
       "body": "Hizmet Windows ile başlar ve Argus’un yeniden onay almadan şunları yapmasını sağlar:\n· herhangi bir kullanıcının işlemlerini (kritik sistem işlemleri hariç) sonlandırma, askıya alma veya sürdürme ve önceliklerini, CPU çekirdeklerini ve verimlilik modlarını değiştirme;\n· güvenlik yazılımlarına ve Windows Update'e ait olanlar dahil herhangi bir Windows hizmetini başlatma, durdurma ve silme ve başlangıç türünü değiştirme;\n· herhangi bir IPv4 TCP bağlantısını kapatma ve her işlemin kullanıcı adını, dosya kilitlerini, ağ trafiğini, disk okuma ve yazmalarını görme;\n· disk SMART ve çekirdek sensörü verilerini salt okunur olarak sorgulama.\n\nHizmeti yalnızca bu hesaptaki doğrulanmış Argus kopyaları kullanabilir. Yalnızca kişisel hesabınıza yükleyin. Kurulum yönetici onayı gerektirir. Hizmeti Ayarlar’dan kaldırabilirsiniz.",
-      "portableWarning": "Windows kaldırma girdisi olmayan taşınabilir sürümü kullanıyorsunuz. Kurulum, Program Files\\VietTask Privileged altında otomatik başlayan bir hizmet kaydeder; bu dosyayı silmeden önce hizmeti kaldırın veya Ayarlar'da “Sistem bileşenlerini temizle” seçeneğini kullanın. Günlük kullanım için yükleyici önerilir.",
+      "portableWarning": "Windows kaldırma girdisi olmayan taşınabilir sürümü kullanıyorsunuz. Kurulum, Program Files\\VieTask Privileged altında otomatik başlayan bir hizmet kaydeder; bu dosyayı silmeden önce hizmeti kaldırın veya Ayarlar'da “Sistem bileşenlerini temizle” seçeneğini kullanın. Günlük kullanım için yükleyici önerilir.",
       "action": "Yükle ve etkinleştir"
     },
     "uninstall": {
@@ -258,7 +259,7 @@
     "confirm": {
       "title": "Görev Yöneticisi değiştirilsin mi?",
       "body": "Ctrl+Shift+Esc ve Görev Yöneticisi'ni açmanın diğer yolları Argus'u açacak. Değişiklik tüm bilgisayara uygulanır; diğer hesaplar yine Windows Görev Yöneticisi'ni açar. Açmak için yönetici izni gerekir. Argus başlatılamazsa yerleşik Görev Yöneticisi açılmaya çalışılır. Arayüz veya hizmet çalışamazsa değişikliğin geri alınabilmesi için bağımsız kurtarma aracını saklayın.",
-      "portableWarning": "Windows kaldırma girdisi olmayan taşınabilir sürümü kullanıyorsunuz. Değiştirme etkinken bu dosyayı veya VietTask Privileged klasörünü doğrudan silmeyin; aksi halde Görev Yöneticisi kısayolları açılmaz. Kaldırmadan önce Windows Görev Yöneticisi'ni geri yükleyin veya “Sistem bileşenlerini temizle” seçeneğini kullanın."
+      "portableWarning": "Windows kaldırma girdisi olmayan taşınabilir sürümü kullanıyorsunuz. Değiştirme etkinken bu dosyayı veya VieTask Privileged klasörünü doğrudan silmeyin; aksi halde Görev Yöneticisi kısayolları açılmaz. Kaldırmadan önce Windows Görev Yöneticisi'ni geri yükleyin veya “Sistem bileşenlerini temizle” seçeneğini kullanın."
     },
     "enable": "Değiştirmeyi etkinleştir",
     "restore": "Windows Görev Yöneticisi'ni geri yükle",
@@ -728,7 +729,7 @@
     "afterOnboarding": "Yetkilendirdikten sonra kuruluma devam edin. Kurulum bittiğinde Argus seçilen izinlerle yeniden başlar.",
     "portableConfirm": {
       "title": "Taşınabilir sürümde yönetici olarak çalıştırma açılsın mı?",
-      "body": "Bu seçenek Görev Zamanlayıcı'ya kalıcı bir görev kaydeder ve Program Files\\VietTask Privileged altında korumalı bir kopya tutar. Taşınabilir sürümde kaldırma girdisi yoktur; bu dosyayı taşımadan veya silmeden önce kapatın ya da “Sistem bileşenlerini temizle” seçeneğini kullanın. Günlük kullanım için yükleyici önerilir.",
+      "body": "Bu seçenek Görev Zamanlayıcı'ya kalıcı bir görev kaydeder ve Program Files\\VieTask Privileged altında korumalı bir kopya tutar. Taşınabilir sürümde kaldırma girdisi yoktur; bu dosyayı taşımadan veya silmeden önce kapatın ya da “Sistem bileşenlerini temizle” seçeneğini kullanın. Günlük kullanım için yükleyici önerilir.",
       "confirm": "Yine de aç"
     }
   },
@@ -1005,11 +1006,40 @@
   },
   "game": {
     "title": "Game mode",
-    "desc": "While on, the apps below get less CPU priority so the game comes first. Turned off, or when VietTask exits, they go back to normal. It is always off when VietTask starts.",
+    "desc": "While on, the apps below get less CPU priority so the game comes first. Turned off, or when VieTask exits, they go back to normal. It is always off when VieTask starts.",
     "none": "No apps chosen yet. Choose one below, or right-click a process and pick “Lower in game mode”.",
     "list": "Lowered in game mode (click to remove):",
     "offers": "Running now, usually not needed while playing (click to add):",
     "add": "Add {name}",
     "remove": "Remove {name}"
+  },
+  "smooth": {
+    "scroll": {
+      "title": "Smooth mouse wheel",
+      "desc": "The wheel glides in every app instead of jumping. Off by itself in games and full-screen apps."
+    },
+    "level": {
+      "title": "Glide",
+      "short": "Short",
+      "medium": "Medium",
+      "long": "Long"
+    },
+    "skip": {
+      "none": "If an app scrolls badly, right-click it on the Processes page and pick “Do not smooth its wheel”.",
+      "list": "Not smoothed in (click to remove):"
+    },
+    "taskbar": {
+      "title": "Taskbar background",
+      "desc": "Lets the wallpaper show through the taskbar. It goes back to normal when VieTask exits.",
+      "own": "Windows’ own",
+      "clear": "Clear",
+      "glass": "Frosted"
+    },
+    "centre": {
+      "title": "App icons in the middle of the taskbar",
+      "desc": "The Start button stays on the left. The icons go back when VieTask exits."
+    },
+    "only10": "Only for Windows 10.",
+    "failed": "The smoothing part stopped unexpectedly and the taskbar was put back. Turn a setting off and on to try again."
   }
 }

@@ -19,9 +19,9 @@
     "task": "Tác vụ theo lịch “{entry}” sẽ bị xóa khỏi Task Scheduler. Thao tác này không hoàn tác được, còn bản thân chương trình vẫn được giữ.",
     "done": "Đã xóa mục khởi động {name}.",
     "error": {
-      "accessDenied": "Bị từ chối truy cập: không xóa được mục khởi động {name}. Các mục dùng chung cho mọi người dùng cần chạy VietTask bằng quyền quản trị; các mục khác có thể đang được bảo vệ bởi quyền của tệp hoặc registry.",
-      "taskAccessDenied": "Bị từ chối truy cập: không xóa được tác vụ theo lịch {name}. Hãy chạy VietTask bằng quyền quản trị rồi thử lại.",
-      "taskAccessDeniedElevated": "Bị từ chối truy cập: không xóa được tác vụ theo lịch {name}, kể cả khi VietTask chạy bằng quyền quản trị.",
+      "accessDenied": "Bị từ chối truy cập: không xóa được mục khởi động {name}. Các mục dùng chung cho mọi người dùng cần chạy VieTask bằng quyền quản trị; các mục khác có thể đang được bảo vệ bởi quyền của tệp hoặc registry.",
+      "taskAccessDenied": "Bị từ chối truy cập: không xóa được tác vụ theo lịch {name}. Hãy chạy VieTask bằng quyền quản trị rồi thử lại.",
+      "taskAccessDeniedElevated": "Bị từ chối truy cập: không xóa được tác vụ theo lịch {name}, kể cả khi VieTask chạy bằng quyền quản trị.",
       "notFound": "Không tìm thấy mục khởi động {name}.",
       "refused": "Không xóa được mục khởi động {name}. Tác vụ khởi động của gói ứng dụng chỉ có thể tắt.",
       "generic": "Không xóa được mục khởi động {name}: {error}"
@@ -45,9 +45,9 @@
     "enable": "Bật {name}",
     "disable": "Tắt {name}",
     "error": {
-      "accessDenied": "Bị từ chối truy cập: không thay đổi được mục khởi động {name}. Các mục và tác vụ theo lịch của mọi người dùng, của tài khoản khác hoặc của SYSTEM cần chạy VietTask bằng quyền quản trị.",
-      "taskAccessDenied": "Bị từ chối truy cập: không thay đổi được tác vụ theo lịch {name}. Hãy chạy VietTask bằng quyền quản trị rồi thử lại.",
-      "taskAccessDeniedElevated": "Bị từ chối truy cập: không thay đổi được tác vụ theo lịch {name}, kể cả khi VietTask chạy bằng quyền quản trị.",
+      "accessDenied": "Bị từ chối truy cập: không thay đổi được mục khởi động {name}. Các mục và tác vụ theo lịch của mọi người dùng, của tài khoản khác hoặc của SYSTEM cần chạy VieTask bằng quyền quản trị.",
+      "taskAccessDenied": "Bị từ chối truy cập: không thay đổi được tác vụ theo lịch {name}. Hãy chạy VieTask bằng quyền quản trị rồi thử lại.",
+      "taskAccessDeniedElevated": "Bị từ chối truy cập: không thay đổi được tác vụ theo lịch {name}, kể cả khi VieTask chạy bằng quyền quản trị.",
       "notFound": "Không tìm thấy mục khởi động {name}.",
       "refused": "Không thể thay đổi mục khởi động {name}."
     }

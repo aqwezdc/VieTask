@@ -1,4 +1,4 @@
-//! Two notices of the details pane (VietTask): what a well-known program is
+//! Two notices of the details pane (VieTask): what a well-known program is
 //! (`argus_view_logic::known_programs`), and signs that one may not be what
 //! it seems (`argus_view_logic::suspicion`). Both only tell.
 use super::*;

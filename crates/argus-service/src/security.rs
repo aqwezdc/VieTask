@@ -936,7 +936,7 @@ pub(crate) mod tests {
 
     #[test]
     fn path_failures_preserve_the_existing_service_error_codes() {
-        let install_dir = Path::new(r"C:\Program Files\VietTask Privileged");
+        let install_dir = Path::new(r"C:\Program Files\VieTask Privileged");
         assert_eq!(PathError::Os(5).code(), 5);
         assert_eq!(
             PathError::Os(5).code_for(Path::new(r"C:\Program Files"), install_dir),
@@ -958,12 +958,12 @@ pub(crate) mod tests {
 
     #[test]
     fn protected_paths_encode_their_exact_location_and_failure_reason() {
-        let root = Path::new(r"C:\Program Files\VietTask Privileged");
+        let root = Path::new(r"C:\Program Files\VieTask Privileged");
         for (path, expected) in [
             (r"C:\Program Files", Some(UnsafeTarget::ProgramFiles)),
             (r"c:\program files", Some(UnsafeTarget::ProgramFiles)),
             (
-                r"C:\Program Files\VietTask Privileged",
+                r"C:\Program Files\VieTask Privileged",
                 Some(UnsafeTarget::ProtectedDir),
             ),
             (
@@ -971,15 +971,15 @@ pub(crate) mod tests {
                 Some(UnsafeTarget::ProtectedDir),
             ),
             (
-                r"C:\Program Files\VietTask Privileged\owner.sid",
+                r"C:\Program Files\VieTask Privileged\owner.sid",
                 Some(UnsafeTarget::ProtectedItem),
             ),
             (
-                r"C:\Program Files\VietTask Privileged\runtime\dev.argus\S-1-5-21-1-2-3-1001",
+                r"C:\Program Files\VieTask Privileged\runtime\dev.argus\S-1-5-21-1-2-3-1001",
                 Some(UnsafeTarget::ProtectedItem),
             ),
             (r"C:\Program Files\Other App", None),
-            (r"C:\Program Files\VietTask Privileged 2", None),
+            (r"C:\Program Files\VieTask Privileged 2", None),
             (r"D:\Tools\Argus", None),
         ] {
             assert_eq!(

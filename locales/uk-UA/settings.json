@@ -5,6 +5,7 @@
     "hotkey": "Сполучення клавіш",
     "privilege": "Дозволи",
     "motion": "Анімація",
+    "smooth": "Smoother Windows",
     "data": "Дані та історія",
     "ai": "Доступ ШІ",
     "rules": "Правила",
@@ -219,7 +220,7 @@
     "install": {
       "title": "Увімкнути привілейовану службу?",
       "body": "Служба запускається разом із Windows і дає змогу Argus без повторного підтвердження:\n· завершувати, призупиняти й відновлювати процеси будь-якого користувача (крім критичних системних процесів) і змінювати їхній пріоритет, ядра CPU та режим ефективності;\n· запускати, зупиняти й видаляти будь-які служби Windows і змінювати тип їх запуску, включно зі службами захисного програмного забезпечення й Windows Update;\n· закривати будь-які з’єднання IPv4 TCP, переглядати імена користувачів, блокування файлів, мережевий трафік і операції читання та запису диска кожного процесу;\n· зчитувати дані SMART дисків і датчиків ядра лише для читання.\n\nСлужба доступна лише перевіреним копіям Argus у цьому обліковому записі. Встановлюйте її лише в особистому обліковому записі. Для встановлення потрібні права адміністратора. Видалити службу можна в налаштуваннях.",
-      "portableWarning": "Ви використовуєте портативну версію без запису видалення у Windows. Установлення зареєструє службу автозапуску в Program Files\\VietTask Privileged; перед видаленням файлу обов’язково видаліть службу або скористайтеся «Очистити системні компоненти» в налаштуваннях. Для щоденної роботи радимо інсталятор.",
+      "portableWarning": "Ви використовуєте портативну версію без запису видалення у Windows. Установлення зареєструє службу автозапуску в Program Files\\VieTask Privileged; перед видаленням файлу обов’язково видаліть службу або скористайтеся «Очистити системні компоненти» в налаштуваннях. Для щоденної роботи радимо інсталятор.",
       "action": "Установити й увімкнути"
     },
     "uninstall": {
@@ -258,7 +259,7 @@
     "confirm": {
       "title": "Замінити Диспетчер завдань?",
       "body": "Сполучення Ctrl+Shift+Esc та інші способи відкриття Диспетчера завдань запускатимуть Argus. Зміна стосується всього ПК; в інших облікових записах і далі відкриватиметься Диспетчер завдань Windows. Для ввімкнення потрібні права адміністратора. Якщо Argus не запуститься, програма спробує відкрити вбудований Диспетчер завдань. Збережіть окрему утиліту відновлення, щоб скасувати цю зміну, якщо інтерфейс або служба не зможуть працювати.",
-      "portableWarning": "Ви використовуєте портативну версію без запису видалення у Windows. Не видаляйте цей файл і теку VietTask Privileged, поки заміна активна, інакше ярлики Диспетчера завдань не відкриватимуться; спочатку відновіть Диспетчер завдань Windows або скористайтеся «Очистити системні компоненти»."
+      "portableWarning": "Ви використовуєте портативну версію без запису видалення у Windows. Не видаляйте цей файл і теку VieTask Privileged, поки заміна активна, інакше ярлики Диспетчера завдань не відкриватимуться; спочатку відновіть Диспетчер завдань Windows або скористайтеся «Очистити системні компоненти»."
     },
     "enable": "Увімкнути заміну",
     "restore": "Відновити Диспетчер завдань Windows",
@@ -746,7 +747,7 @@
     "afterOnboarding": "Продовжити налаштування після авторизації. Після завершення налаштування Argus перезапуститься з вибраними правами.",
     "portableConfirm": {
       "title": "Увімкнути запуск від імені адміністратора в портативній версії?",
-      "body": "Це зареєструє постійне завдання в Планувальнику завдань і збереже захищену копію в Program Files\\VietTask Privileged. У портативній версії немає запису видалення; вимкніть параметр або скористайтеся «Очистити системні компоненти» перед переміщенням чи видаленням файлу. Для щоденної роботи радимо інсталятор.",
+      "body": "Це зареєструє постійне завдання в Планувальнику завдань і збереже захищену копію в Program Files\\VieTask Privileged. У портативній версії немає запису видалення; вимкніть параметр або скористайтеся «Очистити системні компоненти» перед переміщенням чи видаленням файлу. Для щоденної роботи радимо інсталятор.",
       "confirm": "Усе одно увімкнути"
     }
   },
@@ -1025,11 +1026,40 @@
   },
   "game": {
     "title": "Game mode",
-    "desc": "While on, the apps below get less CPU priority so the game comes first. Turned off, or when VietTask exits, they go back to normal. It is always off when VietTask starts.",
+    "desc": "While on, the apps below get less CPU priority so the game comes first. Turned off, or when VieTask exits, they go back to normal. It is always off when VieTask starts.",
     "none": "No apps chosen yet. Choose one below, or right-click a process and pick “Lower in game mode”.",
     "list": "Lowered in game mode (click to remove):",
     "offers": "Running now, usually not needed while playing (click to add):",
     "add": "Add {name}",
     "remove": "Remove {name}"
+  },
+  "smooth": {
+    "scroll": {
+      "title": "Smooth mouse wheel",
+      "desc": "The wheel glides in every app instead of jumping. Off by itself in games and full-screen apps."
+    },
+    "level": {
+      "title": "Glide",
+      "short": "Short",
+      "medium": "Medium",
+      "long": "Long"
+    },
+    "skip": {
+      "none": "If an app scrolls badly, right-click it on the Processes page and pick “Do not smooth its wheel”.",
+      "list": "Not smoothed in (click to remove):"
+    },
+    "taskbar": {
+      "title": "Taskbar background",
+      "desc": "Lets the wallpaper show through the taskbar. It goes back to normal when VieTask exits.",
+      "own": "Windows’ own",
+      "clear": "Clear",
+      "glass": "Frosted"
+    },
+    "centre": {
+      "title": "App icons in the middle of the taskbar",
+      "desc": "The Start button stays on the left. The icons go back when VieTask exits."
+    },
+    "only10": "Only for Windows 10.",
+    "failed": "The smoothing part stopped unexpectedly and the taskbar was put back. Turn a setting off and on to try again."
   }
 }

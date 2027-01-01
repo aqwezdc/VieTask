@@ -157,5 +157,6 @@
     "unconfirmed": "Impossible à confirmer",
     "unconfirmedHint": "Le fichier porte une signature numérique, mais il manque sur cet ordinateur les certificats émetteurs nécessaires pour la confirmer. Argus ne les récupère pas en ligne.",
     "checking": "Vérification…"
-  }
+  },
+  "endTree": "Terminer l’arborescence"
 }

@@ -270,7 +270,7 @@
     "legacyLayout": "Eski bir PawnIO sürücüsü bulundu ancak konumu veya kaldırma bilgileri resmi varsayılan kurulumla eşleşmiyor. Otomatik geçiş durduruldu. Eski sürümü Windows Uygulamalar'dan kaldırın, ardından PawnIO web sitesinden en son sürümü yükleyin.",
     "driverInUse": "PawnIO şu anda durdurulamıyor veya başka bir uygulama tarafından hâlâ kullanılıyor. Yükseltme durduruldu. Donanım sensörlerini kullanan diğer uygulamaları kapatıp yeniden deneyin; yine başarısız olursa Windows'u yeniden başlatıp yeniden deneyin.",
     "writableDriverStore": "Windows sürücü deposu dizini DriverStore\\FileRepository, standart kullanıcıların yazmasına izin veriyor. PawnIO etkinleştirilmedi. Bir yöneticiden bu dizinin izinlerini geri yüklemesini isteyip tekrar deneyin.",
-    "unsafeSetupPath": "PawnIO yükleyicisinin hazırlık dizini sahiplik, izin veya bağlantı denetiminden geçemedi. İşlem durduruldu. Bir yöneticiden Program Files\\VietTask Privileged\\setup ve üst dizinini denetlemesini isteyin.",
+    "unsafeSetupPath": "PawnIO yükleyicisinin hazırlık dizini sahiplik, izin veya bağlantı denetiminden geçemedi. İşlem durduruldu. Bir yöneticiden Program Files\\VieTask Privileged\\setup ve üst dizinini denetlemesini isteyin.",
     "notReady": "PawnIO düzgün çalışmıyor. Çekirdek sensörleri kapalı kalıyor. Sürücü durumunu veya sistem iletilerini denetleyip tekrar deneyin.",
     "deviceDisabled": "PawnIO cihazı Windows'ta devre dışı. Çekirdek sensörleri kapalı kalıyor. Aygıt Yöneticisi'nde PawnIO'yu etkinleştirip tekrar deneyin.",
     "storeImageMissing": "Windows Sürücü Deposu’ndaki PawnIO paketinde PawnIO.sys eksik. Sorun giderme kılavuzunu izleyerek hasarlı paketi kaldırın ve çekirdek sensörlerini yeniden açın.",

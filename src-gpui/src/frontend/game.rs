@@ -1,4 +1,4 @@
-//! Game mode's controls (VietTask; `crate::game_mode`): the button in the
+//! Game mode's controls (VieTask; `crate::game_mode`): the button in the
 //! process page's bar, a process's menu item, and the list of programs. The
 //! list's card is in the settings (`pages/settings/game.rs`).
 use super::layout::anchor_probe;

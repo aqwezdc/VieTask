@@ -17,7 +17,7 @@
     "start": "Theo dõi tiến trình",
     "stop": "Dừng ghi",
     "delete": "Xóa bản ghi",
-    "note": "Dữ liệu được giữ tối đa 7 ngày; phải bật theo dõi lại sau khi khởi động lại VietTask.",
+    "note": "Dữ liệu được giữ tối đa 7 ngày; phải bật theo dõi lại sau khi khởi động lại VieTask.",
     "metric": {
       "memory": "Working set riêng",
       "commit": "Bộ nhớ cam kết riêng"
@@ -173,7 +173,7 @@
   "gap": {
     "sleep": "Ngủ",
     "shutdown": "Tắt máy hoặc khởi động lại",
-    "notRunning": "VietTask không chạy",
+    "notRunning": "VieTask không chạy",
     "off": "Tắt ghi",
     "unknown": "Không có dữ liệu",
     "tip": "Không có dữ liệu: {reason}",
@@ -239,7 +239,7 @@
     "moment": "Tiến trình lúc {time}",
     "range": "Tiến trình trong {range}",
     "pid": "PID {pid}",
-    "lastSeen": "Lần cuối VietTask thấy nó đang chạy: {mark}",
+    "lastSeen": "Lần cuối VieTask thấy nó đang chạy: {mark}",
     "loading": "Đang đọc…",
     "modeMoment": "Thời điểm",
     "modeRange": "Khoảng",
@@ -311,7 +311,7 @@
   },
   "error": {
     "directory": "Hãy chọn thư mục ghi được với đường dẫn đầy đủ; vị trí mới và vị trí hiện tại không được nằm trong nhau.",
-    "standardRights": "VietTask chạy bằng quyền thường không ghi được vào thư mục này nên lịch sử sẽ không được lưu khi mở bằng quyền thường. Hãy chọn thư mục khác.",
+    "standardRights": "VieTask chạy bằng quyền thường không ghi được vào thư mục này nên lịch sử sẽ không được lưu khi mở bằng quyền thường. Hãy chọn thư mục khác.",
     "move": "Không chuyển được lịch sử. Hãy kiểm tra xem nơi đến có tệp trùng tên không và quyền truy cập của cả hai thư mục.",
     "save": "Không lưu được cài đặt lịch sử.",
     "open": "Không mở được thư mục lịch sử trong File Explorer.",
@@ -408,7 +408,7 @@
     "system": "Lịch sử hệ thống"
   },
   "notSaved": {
-    "denied": "Lịch sử không được lưu: VietTask không ghi được vào thư mục lịch sử.",
+    "denied": "Lịch sử không được lưu: VieTask không ghi được vào thư mục lịch sử.",
     "full": "Lịch sử không được lưu: ổ đĩa chứa thư mục lịch sử đã đầy.",
     "other": "Lịch sử không được lưu: ghi vào thư mục lịch sử thất bại. Xem chi tiết trong nhật ký chẩn đoán.",
     "locate": "Đổi vị trí"

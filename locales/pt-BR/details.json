@@ -157,5 +157,6 @@
     "unconfirmed": "Não é possível confirmar",
     "unconfirmedHint": "O arquivo tem assinatura digital, mas faltam neste computador os certificados emissores necessários para confirmá-la. O Argus não os obtém online.",
     "checking": "Verificando…"
-  }
+  },
+  "endTree": "Finalizar árvore de processos"
 }

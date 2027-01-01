@@ -261,8 +261,8 @@ mod tests {
         let usual = |real: &str| launch_path(Path::new(real), name);
         for (real, expected) in [
             (
-                r"\\?\C:\Users\a\AppData\Local\vn.viettask.taskmanager\updates\Argus_1.2.3_x64-setup.exe",
-                r"C:\Users\a\AppData\Local\vn.viettask.taskmanager\updates\Argus_1.2.3_x64-setup.exe",
+                r"\\?\C:\Users\a\AppData\Local\vn.vietask.taskmanager\updates\Argus_1.2.3_x64-setup.exe",
+                r"C:\Users\a\AppData\Local\vn.vietask.taskmanager\updates\Argus_1.2.3_x64-setup.exe",
             ),
             // AppData moved to another drive, or kept on a network share.
             (

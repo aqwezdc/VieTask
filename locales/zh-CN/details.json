@@ -145,5 +145,6 @@
     "unconfirmed": "无法确认",
     "unconfirmedHint": "文件带有数字签名，但此计算机缺少确认其证书所需的上级证书，Argus 不会联网获取。",
     "checking": "正在校验…"
-  }
+  },
+  "endTree": "结束进程树"
 }

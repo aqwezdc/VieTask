@@ -1795,7 +1795,7 @@ impl NativeTable {
                 let mark = tag(label("processes.marks.hung"), p.io.opacity(0.55), p.io);
                 element = element.child(hint(mark, "hung", near.then(|| hung_hint(row, marks))));
             }
-            // A program that may not be what it seems (VietTask): why is in
+            // A program that may not be what it seems (VieTask): why is in
             // the details.
             if marks.suspicious > 0 {
                 let mark = tag(label("processes.suspicion.mark"), p.io.opacity(0.55), p.io);

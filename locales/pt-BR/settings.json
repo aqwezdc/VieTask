@@ -5,6 +5,7 @@
     "hotkey": "Atalhos de teclado",
     "privilege": "Permissões",
     "motion": "Animações",
+    "smooth": "Smoother Windows",
     "data": "Dados e histórico",
     "ai": "Acesso de IA",
     "rules": "Regras",
@@ -219,7 +220,7 @@
     "install": {
       "title": "Ativar o serviço privilegiado?",
       "body": "O serviço inicia com o Windows e permite que o Argus, sem nova confirmação, possa:\n· encerrar, suspender ou retomar processos de qualquer usuário (exceto processos críticos do sistema) e alterar sua prioridade, núcleos da CPU e modo de eficiência;\n· iniciar, parar e excluir qualquer serviço do Windows e alterar seu tipo de inicialização, incluindo serviços de software de segurança e do Windows Update;\n· encerrar qualquer conexão IPv4 TCP e consultar nomes de usuário, arquivos em uso, tráfego de rede e leituras e gravações em disco de todos os processos;\n· consultar, somente para leitura, dados SMART dos discos e dos sensores do kernel.\n\nSomente cópias verificadas do Argus nesta conta podem usar o serviço. Instale-o apenas em uma conta pessoal. A instalação requer permissão de administrador. Você pode desinstalá-lo em Configurações.",
-      "portableWarning": "Você está usando a versão portátil, que não tem entrada de desinstalação no Windows. A instalação registra um serviço de início automático em Program Files\\VietTask Privileged; desinstale o serviço ou use “Limpar componentes do sistema” nas configurações antes de excluir este arquivo. O instalador é recomendado para uso diário.",
+      "portableWarning": "Você está usando a versão portátil, que não tem entrada de desinstalação no Windows. A instalação registra um serviço de início automático em Program Files\\VieTask Privileged; desinstale o serviço ou use “Limpar componentes do sistema” nas configurações antes de excluir este arquivo. O instalador é recomendado para uso diário.",
       "action": "Instalar e ativar"
     },
     "uninstall": {
@@ -258,7 +259,7 @@
     "confirm": {
       "title": "Substituir o Gerenciador de Tarefas?",
       "body": "Ctrl+Shift+Esc e outras formas de abrir o Gerenciador de Tarefas passarão a abrir o Argus. Esta alteração vale para todo o computador; outras contas continuarão abrindo o Gerenciador de Tarefas do Windows. A ativação requer permissão de administrador. Se o Argus falhar ao iniciar, ele tentará abrir o Gerenciador de Tarefas nativo. Mantenha a ferramenta de recuperação independente para desfazer a alteração caso a interface ou o serviço não consigam ser executados.",
-      "portableWarning": "Você está usando a versão portátil, sem entrada de desinstalação no Windows. Não exclua este executável nem a pasta VietTask Privileged enquanto a substituição estiver ativa, ou os atalhos do Gerenciador de Tarefas falharão; restaure primeiro o Gerenciador de Tarefas do Windows ou use “Limpar componentes do sistema”."
+      "portableWarning": "Você está usando a versão portátil, sem entrada de desinstalação no Windows. Não exclua este executável nem a pasta VieTask Privileged enquanto a substituição estiver ativa, ou os atalhos do Gerenciador de Tarefas falharão; restaure primeiro o Gerenciador de Tarefas do Windows ou use “Limpar componentes do sistema”."
     },
     "enable": "Ativar substituição",
     "restore": "Restaurar o Gerenciador de Tarefas do Windows",
@@ -737,7 +738,7 @@
     "afterOnboarding": "Após autorizar, continue o guia de boas-vindas. O Argus será reiniciado com as permissões selecionadas ao final.",
     "portableConfirm": {
       "title": "Ativar execução como administrador na versão portátil?",
-      "body": "Isso registra uma tarefa persistente no Agendador de Tarefas e mantém uma cópia protegida em Program Files\\VietTask Privileged. A versão portátil não tem entrada de desinstalação; desative esta opção ou use “Limpar componentes do sistema” antes de mover ou excluir este arquivo. O instalador é recomendado para uso diário.",
+      "body": "Isso registra uma tarefa persistente no Agendador de Tarefas e mantém uma cópia protegida em Program Files\\VieTask Privileged. A versão portátil não tem entrada de desinstalação; desative esta opção ou use “Limpar componentes do sistema” antes de mover ou excluir este arquivo. O instalador é recomendado para uso diário.",
       "confirm": "Ativar mesmo assim"
     }
   },
@@ -1015,11 +1016,40 @@
   },
   "game": {
     "title": "Game mode",
-    "desc": "While on, the apps below get less CPU priority so the game comes first. Turned off, or when VietTask exits, they go back to normal. It is always off when VietTask starts.",
+    "desc": "While on, the apps below get less CPU priority so the game comes first. Turned off, or when VieTask exits, they go back to normal. It is always off when VieTask starts.",
     "none": "No apps chosen yet. Choose one below, or right-click a process and pick “Lower in game mode”.",
     "list": "Lowered in game mode (click to remove):",
     "offers": "Running now, usually not needed while playing (click to add):",
     "add": "Add {name}",
     "remove": "Remove {name}"
+  },
+  "smooth": {
+    "scroll": {
+      "title": "Smooth mouse wheel",
+      "desc": "The wheel glides in every app instead of jumping. Off by itself in games and full-screen apps."
+    },
+    "level": {
+      "title": "Glide",
+      "short": "Short",
+      "medium": "Medium",
+      "long": "Long"
+    },
+    "skip": {
+      "none": "If an app scrolls badly, right-click it on the Processes page and pick “Do not smooth its wheel”.",
+      "list": "Not smoothed in (click to remove):"
+    },
+    "taskbar": {
+      "title": "Taskbar background",
+      "desc": "Lets the wallpaper show through the taskbar. It goes back to normal when VieTask exits.",
+      "own": "Windows’ own",
+      "clear": "Clear",
+      "glass": "Frosted"
+    },
+    "centre": {
+      "title": "App icons in the middle of the taskbar",
+      "desc": "The Start button stays on the left. The icons go back when VieTask exits."
+    },
+    "only10": "Only for Windows 10.",
+    "failed": "The smoothing part stopped unexpectedly and the taskbar was put back. Turn a setting off and on to try again."
   }
 }

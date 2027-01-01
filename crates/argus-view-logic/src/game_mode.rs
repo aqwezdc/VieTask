@@ -1,4 +1,4 @@
-//! Game mode (VietTask): while it is on, the programs the user chose run at
+//! Game mode (VieTask): while it is on, the programs the user chose run at
 //! a priority below normal, so that the game gets the processor first. Off,
 //! each process gets back the priority it had.
 //!

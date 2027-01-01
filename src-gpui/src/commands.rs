@@ -351,7 +351,7 @@ mod tests {
         let dir =
             std::env::temp_dir().join(format!("argus-history-dispatch-{}", std::process::id()));
         core_history::prepare_directory(&dir, None).unwrap();
-        let host = Host::for_test("vn.viettask.taskmanager.test.history-dispatch", &dir);
+        let host = Host::for_test("vn.vietask.taskmanager.test.history-dispatch", &dir);
         let mut rec = core_history::HistoryRecorder::new(dir.clone());
         for n in 0..10 {
             rec.record(&argus_core::Snapshot {
@@ -534,7 +534,7 @@ mod tests {
             }),
         ));
         let host = Host::for_test_with(
-            "vn.viettask.taskmanager.test.history-options",
+            "vn.vietask.taskmanager.test.history-options",
             &root.join("settings.json"),
             &default,
             true,
@@ -856,12 +856,12 @@ mod tests {
             let unread = store.unread();
             let active = store.get().history_dir.unwrap_or_else(|| history.clone());
             let (updates, update_worker) =
-                updater::init_updates("vn.viettask.taskmanager.test.settings-unread", unread);
+                updater::init_updates("vn.vietask.taskmanager.test.settings-unread", unread);
             if unread {
                 assert!(!update_worker);
             }
             Host::new(
-                "vn.viettask.taskmanager.test.settings-unread".into(),
+                "vn.vietask.taskmanager.test.settings-unread".into(),
                 AppState {
                     sampler: crate::sampler::Sampler::inactive(),
                     elevated: false,

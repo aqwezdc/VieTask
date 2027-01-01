@@ -5,6 +5,7 @@
     "hotkey": "Phím tắt",
     "privilege": "Quyền",
     "motion": "Hiệu ứng",
+    "smooth": "Làm mượt Windows",
     "data": "Dữ liệu và lịch sử",
     "ai": "Truy cập AI",
     "rules": "Quy tắc",
@@ -41,14 +42,14 @@
   },
   "language": {
     "title": "Ngôn ngữ hiển thị",
-    "notSaved": "Đã đổi ngôn ngữ nhưng không lưu được; lần mở sau VietTask có thể quay lại ngôn ngữ trước. {error}"
+    "notSaved": "Đã đổi ngôn ngữ nhưng không lưu được; lần mở sau VieTask có thể quay lại ngôn ngữ trước. {error}"
   },
   "theme": {
     "title": "Chủ đề",
     "system": "Theo Windows",
     "light": "Sáng",
     "dark": "Tối",
-    "notSaved": "Đã đổi chủ đề nhưng không lưu được; lần mở sau VietTask có thể quay lại chủ đề trước. {error}"
+    "notSaved": "Đã đổi chủ đề nhưng không lưu được; lần mở sau VieTask có thể quay lại chủ đề trước. {error}"
   },
   "navigation": {
     "title": "Vị trí thanh điều hướng",
@@ -74,8 +75,8 @@
     },
     "closeToTray": {
       "title": "Tiếp tục chạy nền khi đóng",
-      "desc": "Đóng cửa sổ vẫn để VietTask chạy nền; khung trên thanh tác vụ, khung nổi, lịch sử và quy tắc tiếp tục hoạt động.",
-      "off": "Đóng cửa sổ sẽ thoát VietTask; khung trên thanh tác vụ, khung nổi, lịch sử và quy tắc cũng dừng theo.",
+      "desc": "Đóng cửa sổ vẫn để VieTask chạy nền; khung trên thanh tác vụ, khung nổi, lịch sử và quy tắc tiếp tục hoạt động.",
+      "off": "Đóng cửa sổ sẽ thoát VieTask; khung trên thanh tác vụ, khung nổi, lịch sử và quy tắc cũng dừng theo.",
       "error": "Không lưu được cài đặt: {error}"
     }
   },
@@ -95,7 +96,7 @@
     "runTask": "Chạy chương trình hoặc mở tệp, thư mục từ bất kỳ trang nào. Không dùng khi đang nhập chữ.",
     "pause": "Giữ để tạm dừng cập nhật ở trang Tiến trình hoặc Hiệu năng; thả ra để trở lại trạng thái trước đó.",
     "end": "Kết thúc tiến trình hoặc nhóm ứng dụng đã chọn, có hỏi lại.",
-    "taskManager": "Mở VietTask khi đã bật thay thế Task Manager.",
+    "taskManager": "Mở VieTask khi đã bật thay thế Task Manager.",
     "close": "Đóng bảng phím tắt",
     "table": "Khi đang ở trong danh sách",
     "select": "Chọn mục trước / sau",
@@ -152,7 +153,7 @@
     }
   },
   "hotkey": {
-    "title": "Hiện hoặc ẩn VietTask",
+    "title": "Hiện hoặc ẩn VieTask",
     "help": "Nhấn rồi thả một tổ hợp phím để lưu. Esc để hủy; Backspace để tắt phím tắt.",
     "recording": "Hãy nhấn tổ hợp phím mới…",
     "change": "Thay đổi",
@@ -173,14 +174,14 @@
     },
     "warning": {
       "common": "{shortcut} có công dụng riêng trong nhiều ứng dụng. Khi đặt làm phím tắt toàn hệ thống, nó sẽ không dùng được ở đó nữa.",
-      "inApp": "{shortcut} đang dùng để chuyển trang hoặc tìm kiếm trong VietTask. Khi đặt làm phím tắt toàn hệ thống, nó sẽ không còn làm việc đó nữa.",
+      "inApp": "{shortcut} đang dùng để chuyển trang hoặc tìm kiếm trong VieTask. Khi đặt làm phím tắt toàn hệ thống, nó sẽ không còn làm việc đó nữa.",
       "imeSwitch": "Ctrl+Space thường dùng để đổi bộ gõ. Khi đặt làm phím tắt toàn hệ thống, nó sẽ không còn làm việc đó nữa.",
       "numpad": "Các phím số và dấu thập phân trên bàn phím số chỉ kích hoạt phím tắt khi Num Lock đang bật.",
       "printScreen": "{shortcut} có thể trùng với phím chụp màn hình của Windows hoặc ứng dụng chụp màn hình."
     },
     "error": {
       "invalid": "Không thể dùng {shortcut} làm phím tắt: {reason}",
-      "taken": "{shortcut} đang được Windows hoặc ứng dụng khác dùng (có thể là một VietTask khác đang chạy). Hãy chọn tổ hợp khác.",
+      "taken": "{shortcut} đang được Windows hoặc ứng dụng khác dùng (có thể là một VieTask khác đang chạy). Hãy chọn tổ hợp khác.",
       "failed": "Không đăng ký được {shortcut} (lỗi {code}).",
       "saveFailed": "Không lưu được cài đặt. Phím tắt không thay đổi."
     },
@@ -191,13 +192,13 @@
       "lockKey": "Caps Lock, Num Lock và Scroll Lock không thể nằm trong tổ hợp phím.",
       "needsModifier": "Tổ hợp phím cần có Ctrl, Alt hoặc Win (trừ F13–F24 và Shift+F1–F11). Các tổ hợp khác chỉ có Shift sẽ cản trở việc gõ chữ trong mọi ứng dụng.",
       "reserved": "{shortcut} đang được Windows hoặc phần lớn ứng dụng dùng.",
-      "taskManager": "Ctrl+Shift+Esc dùng để mở Task Manager. Muốn phím này mở VietTask, hãy bật “Thay thế Task Manager” trong Cài đặt → Quyền.",
+      "taskManager": "Ctrl+Shift+Esc dùng để mở Task Manager. Muốn phím này mở VieTask, hãy bật “Thay thế Task Manager” trong Cài đặt → Quyền.",
       "editing": "{shortcut} dùng để sao chép, dán và các thao tác chỉnh sửa khác."
     }
   },
   "privilege": {
-    "desc": "Cho phép VietTask chạy bằng quyền thường vẫn quản lý được tiến trình và dịch vụ hệ thống, đồng thời thu thập dữ liệu cần quyền quản trị.",
-    "statusDesc": "VietTask tự kết nối với dịch vụ trong lúc chạy.",
+    "desc": "Cho phép VieTask chạy bằng quyền thường vẫn quản lý được tiến trình và dịch vụ hệ thống, đồng thời thu thập dữ liệu cần quyền quản trị.",
+    "statusDesc": "VieTask tự kết nối với dịch vụ trong lúc chạy.",
     "state": {
       "busy": "Đang chờ cấp quyền quản trị hoặc đang xử lý dịch vụ…",
       "checking": "Đang kiểm tra trạng thái dịch vụ…",
@@ -213,24 +214,24 @@
       "broken": "Bị hỏng",
       "deletePending": "Đang được gỡ bỏ"
     },
-    "outdated": "Phiên bản dịch vụ {service} không khớp với VietTask {app}. Hãy nhấp Cập nhật dịch vụ.",
-    "incompatible": "Nhấp Cập nhật dịch vụ để cài phiên bản khớp với VietTask; sau đó VietTask sẽ kết nối lại.",
+    "outdated": "Phiên bản dịch vụ {service} không khớp với VieTask {app}. Hãy nhấp Cập nhật dịch vụ.",
+    "incompatible": "Nhấp Cập nhật dịch vụ để cài phiên bản khớp với VieTask; sau đó VieTask sẽ kết nối lại.",
     "devClientMismatch": "Dịch vụ bản phát triển không xác minh được bản dựng này. Nếu lần dựng nào cũng bị hỏi cập nhật, hãy khởi động lại start.bat rồi cập nhật dịch vụ một lần trong cửa sổ mới.",
     "install": {
       "title": "Bật dịch vụ đặc quyền?",
-      "body": "Dịch vụ chạy cùng Windows và cho phép VietTask làm những việc sau mà không hỏi xin phép thêm:\n· kết thúc, tạm ngưng hoặc cho chạy tiếp tiến trình của bất kỳ người dùng nào (trừ tiến trình hệ thống quan trọng) và đổi mức ưu tiên, nhân CPU, chế độ tiết kiệm của chúng;\n· chạy, dừng, xóa bất kỳ dịch vụ Windows nào và đổi kiểu khởi động, kể cả dịch vụ của phần mềm bảo mật và Windows Update;\n· đóng bất kỳ kết nối IPv4 TCP nào, xem tên người dùng, tệp đang giữ, lưu lượng mạng và mức đọc ghi ổ đĩa của mọi tiến trình;\n· đọc dữ liệu SMART của ổ đĩa và cảm biến kernel, chỉ đọc.\n\nChỉ những bản VietTask đã xác minh chạy dưới tài khoản này mới dùng được dịch vụ. Chỉ nên cài trên tài khoản cá nhân. Cài đặt cần quản trị viên cho phép. Bạn có thể gỡ dịch vụ trong Cài đặt.",
-      "portableWarning": "Bạn đang dùng bản chạy ngay, không có mục gỡ cài đặt trong Windows. Khi cài, một dịch vụ tự khởi động sẽ được đăng ký trong Program Files\\VietTask Privileged; hãy gỡ dịch vụ hoặc dùng “Dọn thành phần hệ thống” trong Cài đặt trước khi xóa tệp này. Nên dùng bản cài đặt cho nhu cầu hằng ngày.",
+      "body": "Dịch vụ chạy cùng Windows và cho phép VieTask làm những việc sau mà không hỏi xin phép thêm:\n· kết thúc, tạm ngưng hoặc cho chạy tiếp tiến trình của bất kỳ người dùng nào (trừ tiến trình hệ thống quan trọng) và đổi mức ưu tiên, nhân CPU, chế độ tiết kiệm của chúng;\n· chạy, dừng, xóa bất kỳ dịch vụ Windows nào và đổi kiểu khởi động, kể cả dịch vụ của phần mềm bảo mật và Windows Update;\n· đóng bất kỳ kết nối IPv4 TCP nào, xem tên người dùng, tệp đang giữ, lưu lượng mạng và mức đọc ghi ổ đĩa của mọi tiến trình;\n· đọc dữ liệu SMART của ổ đĩa và cảm biến kernel, chỉ đọc.\n\nChỉ những bản VieTask đã xác minh chạy dưới tài khoản này mới dùng được dịch vụ. Chỉ nên cài trên tài khoản cá nhân. Cài đặt cần quản trị viên cho phép. Bạn có thể gỡ dịch vụ trong Cài đặt.",
+      "portableWarning": "Bạn đang dùng bản chạy ngay, không có mục gỡ cài đặt trong Windows. Khi cài, một dịch vụ tự khởi động sẽ được đăng ký trong Program Files\\VieTask Privileged; hãy gỡ dịch vụ hoặc dùng “Dọn thành phần hệ thống” trong Cài đặt trước khi xóa tệp này. Nên dùng bản cài đặt cho nhu cầu hằng ngày.",
       "action": "Cài và bật"
     },
     "uninstall": {
       "title": "Gỡ dịch vụ đặc quyền?",
-      "body": "{lead} Sau đó, các thao tác với tiến trình và dịch vụ hệ thống sẽ bị giới hạn theo quyền hiện tại của VietTask. Gỡ dịch vụ cần quyền quản trị.",
+      "body": "{lead} Sau đó, các thao tác với tiến trình và dịch vụ hệ thống sẽ bị giới hạn theo quyền hiện tại của VieTask. Gỡ dịch vụ cần quyền quản trị.",
       "confirm": "Gỡ dịch vụ",
       "action": "Gỡ cài đặt",
       "leadRestore": "Task Manager của Windows sẽ được khôi phục trước, sau đó dịch vụ nền bị dừng và gỡ bỏ.",
       "leadNative": "Dịch vụ nền bị dừng và gỡ bỏ.",
       "leadOther": "Dịch vụ nền bị dừng và gỡ bỏ; thiết lập Task Manager của chương trình khác vẫn giữ nguyên.",
-      "leadUnknown": "Nếu VietTask đang thay thế Task Manager, Task Manager của Windows sẽ được khôi phục trước, sau đó dịch vụ nền bị dừng và gỡ bỏ."
+      "leadUnknown": "Nếu VieTask đang thay thế Task Manager, Task Manager của Windows sẽ được khôi phục trước, sau đó dịch vụ nền bị dừng và gỡ bỏ."
     },
     "start": "Chạy dịch vụ",
     "update": "Cập nhật dịch vụ",
@@ -247,18 +248,18 @@
     "deletePending": "Đã gỡ dịch vụ. Windows sẽ hoàn tất việc xóa khi các chương trình đang hiện dịch vụ này, như cửa sổ Services, được đóng lại; hãy làm mới trạng thái để kiểm tra. Khởi động lại Windows cũng hoàn tất việc xóa.",
     "repair": {
       "title": "Sửa dịch vụ đặc quyền?",
-      "body": "Thiếu bản ghi cấp quyền nên không xác minh được tài khoản đã được phép trước đây. Việc sửa sẽ cài lại các tệp của dịch vụ và cấp quyền cho tài khoản Windows hiện tại (chỉ cho các bản VietTask đã xác minh). Nếu đang thay thế Task Manager thì Task Manager của Windows được khôi phục trước. Cần quyền quản trị.",
+      "body": "Thiếu bản ghi cấp quyền nên không xác minh được tài khoản đã được phép trước đây. Việc sửa sẽ cài lại các tệp của dịch vụ và cấp quyền cho tài khoản Windows hiện tại (chỉ cho các bản VieTask đã xác minh). Nếu đang thay thế Task Manager thì Task Manager của Windows được khôi phục trước. Cần quyền quản trị.",
       "confirm": "Sửa và bật",
       "action": "Sửa dịch vụ"
     }
   },
   "taskManager": {
     "title": "Thay thế Task Manager",
-    "desc": "Để Ctrl+Shift+Esc và các cách mở Task Manager khác mở VietTask.",
+    "desc": "Để Ctrl+Shift+Esc và các cách mở Task Manager khác mở VieTask.",
     "confirm": {
       "title": "Thay thế Task Manager?",
-      "body": "Ctrl+Shift+Esc và các cách mở Task Manager khác sẽ mở VietTask. Thay đổi áp dụng cho cả máy; các tài khoản khác vẫn mở Task Manager của Windows. Bật tính năng này cần quyền quản trị. Nếu VietTask không mở được, nó sẽ thử mở Task Manager có sẵn. Hãy giữ lại công cụ khôi phục riêng để hoàn tác được khi giao diện hoặc dịch vụ không chạy.",
-      "portableWarning": "Bạn đang dùng bản chạy ngay, không có mục gỡ cài đặt trong Windows. Đừng xóa tệp này hoặc thư mục VietTask Privileged khi đang bật thay thế, nếu không các cách mở Task Manager sẽ bị lỗi; hãy khôi phục Task Manager của Windows hoặc dùng “Dọn thành phần hệ thống” trước."
+      "body": "Ctrl+Shift+Esc và các cách mở Task Manager khác sẽ mở VieTask. Thay đổi áp dụng cho cả máy; các tài khoản khác vẫn mở Task Manager của Windows. Bật tính năng này cần quyền quản trị. Nếu VieTask không mở được, nó sẽ thử mở Task Manager có sẵn. Hãy giữ lại công cụ khôi phục riêng để hoàn tác được khi giao diện hoặc dịch vụ không chạy.",
+      "portableWarning": "Bạn đang dùng bản chạy ngay, không có mục gỡ cài đặt trong Windows. Đừng xóa tệp này hoặc thư mục VieTask Privileged khi đang bật thay thế, nếu không các cách mở Task Manager sẽ bị lỗi; hãy khôi phục Task Manager của Windows hoặc dùng “Dọn thành phần hệ thống” trước."
     },
     "enable": "Bật thay thế",
     "restore": "Khôi phục Task Manager của Windows",
@@ -274,7 +275,7 @@
     "state": {
       "disabled": "Đang dùng Task Manager của Windows",
       "revoked": "Thiết lập thay thế đã bị gỡ",
-      "enabled": "Đã thay bằng VietTask",
+      "enabled": "Đã thay bằng VieTask",
       "recoveryNeeded": "Cần khôi phục",
       "conflict": "Do chương trình khác thiết lập"
     },
@@ -302,7 +303,7 @@
       "title": "Tăng tốc phần cứng",
       "desc": "Khi tắt, CPU vẽ giao diện thay cho GPU và mức dùng CPU sẽ tăng.",
       "error": "Không thay đổi được tăng tốc phần cứng: {error}",
-      "recovery": "Lần khởi động trước bị dừng khi đang vẽ giao diện. Lần này VietTask dùng CPU để vẽ. Nếu vẫn lặp lại, hãy tắt tăng tốc phần cứng."
+      "recovery": "Lần khởi động trước bị dừng khi đang vẽ giao diện. Lần này VieTask dùng CPU để vẽ. Nếu vẫn lặp lại, hãy tắt tăng tốc phần cứng."
     },
     "gpu": {
       "title": "GPU dùng để vẽ",
@@ -314,18 +315,18 @@
     },
     "taskManager": {
       "title": "Hiện dần khi mở bằng phím Task Manager",
-      "desc": "Làm cửa sổ hiện dần khi mở VietTask bằng Ctrl+Shift+Esc, menu thanh tác vụ hoặc cách mở Task Manager khác. Khi tắt, cửa sổ hiện ngay lập tức, kể cả khi máy đang chậm."
+      "desc": "Làm cửa sổ hiện dần khi mở VieTask bằng Ctrl+Shift+Esc, menu thanh tác vụ hoặc cách mở Task Manager khác. Khi tắt, cửa sổ hiện ngay lập tức, kể cả khi máy đang chậm."
     }
   },
   "data": {
-    "intervalDesc": "Làm mới càng nhanh thì biểu đồ càng chi tiết nhưng bản thân VietTask cũng tốn nhiều tài nguyên hơn.",
+    "intervalDesc": "Làm mới càng nhanh thì biểu đồ càng chi tiết nhưng bản thân VieTask cũng tốn nhiều tài nguyên hơn.",
     "minimized": {
       "title": "Tốc độ làm mới khi thu nhỏ",
       "desc": "Áp dụng khi cửa sổ được thu nhỏ xuống thanh tác vụ. Làm mới thưa hơn sẽ nhẹ máy hơn, nhưng quy tắc cho tiến trình mới và việc ghi lịch sử cũng chậm theo."
     },
     "tray": {
       "title": "Tốc độ làm mới khi ở trong khay",
-      "desc": "Áp dụng khi VietTask chạy nền với cửa sổ đã đóng hoặc ẩn vào khay, không áp dụng khi cửa sổ được thu nhỏ. Làm mới thưa hơn sẽ nhẹ máy hơn, nhưng quy tắc cho tiến trình mới và việc ghi lịch sử cũng chậm theo."
+      "desc": "Áp dụng khi VieTask chạy nền với cửa sổ đã đóng hoặc ẩn vào khay, không áp dụng khi cửa sổ được thu nhỏ. Làm mới thưa hơn sẽ nhẹ máy hơn, nhưng quy tắc cho tiến trình mới và việc ghi lịch sử cũng chậm theo."
     },
     "background": {
       "error": "Không lưu được tốc độ làm mới: {error}",
@@ -333,7 +334,7 @@
     },
     "releaseHidden": {
       "title": "Giải phóng bộ nhớ khi ẩn",
-      "desc": "Sau khi cửa sổ được thu nhỏ hoặc nằm trong khay đủ lâu, VietTask giải phóng bộ nhớ dùng cho biểu đồ. Khi mở lại, cửa sổ có thể mất một chút thời gian.",
+      "desc": "Sau khi cửa sổ được thu nhỏ hoặc nằm trong khay đủ lâu, VieTask giải phóng bộ nhớ dùng cho biểu đồ. Khi mở lại, cửa sổ có thể mất một chút thời gian.",
       "option": "Sau {minutes} phút",
       "never": "Không bao giờ"
     },
@@ -534,22 +535,22 @@
       "disabled": "Không kiểm tra cập nhật",
       "idle": "Chưa kiểm tra cập nhật",
       "checking": "Đang kiểm tra cập nhật…",
-      "upToDate": "VietTask đang ở phiên bản mới nhất",
+      "upToDate": "VieTask đang ở phiên bản mới nhất",
       "available": "Đã có phiên bản mới: {version}",
       "downloading": "Đang tải {version}",
       "downloadingPercent": "Đang tải {version} · {percent}%",
-      "ready": "VietTask {version} đã sẵn sàng",
+      "ready": "VieTask {version} đã sẵn sàng",
       "installing": "Đang mở trình cài đặt của {version}…",
       "error": "Cập nhật thất bại"
     },
     "current": "Phiên bản hiện tại {version} · {build}",
     "detail": {
-      "ready": "Cài đặt cần quyền quản trị. VietTask sẽ thoát trong lúc cài và mở lại khi xong.",
+      "ready": "Cài đặt cần quyền quản trị. VieTask sẽ thoát trong lúc cài và mở lại khi xong.",
       "downloaded": "Đã tải {received} từ {source}.",
       "downloadedOf": "Đã tải {received} trên {total} từ {source}.",
       "checked": "Lần kiểm tra cuối: {time}.",
       "checkedFrom": "Lần kiểm tra cuối: {time}, từ {source}.",
-      "source": "Bản cập nhật lấy từ GitHub Releases hoặc máy chủ chính thức của VietTask. VietTask xác minh chữ ký bộ cài trước khi cài."
+      "source": "Bản cập nhật lấy từ GitHub Releases hoặc máy chủ chính thức của VieTask. VieTask xác minh chữ ký bộ cài trước khi cài."
     },
     "restart": "Khởi động lại và cập nhật",
     "download": "Tải xuống",
@@ -560,19 +561,19 @@
     },
     "whatsNew": {
       "title": "Hiện nội dung mới sau khi cập nhật",
-      "desc": "Khi tắt, chỉ có một thông báo ở góc dưới bên phải cho biết VietTask đã được cập nhật.",
+      "desc": "Khi tắt, chỉ có một thông báo ở góc dưới bên phải cho biết VieTask đã được cập nhật.",
       "view": "Xem thay đổi của phiên bản này"
     },
     "channel": {
       "label": "Kênh cập nhật",
-      "desc": "Kênh thử nghiệm có tính năng mới sớm hơn nhưng có thể kém ổn định hơn kênh ổn định. Sau khi chuyển từ thử nghiệm về ổn định, VietTask chỉ cập nhật khi có bản ổn định mới hơn bản hiện tại.",
+      "desc": "Kênh thử nghiệm có tính năng mới sớm hơn nhưng có thể kém ổn định hơn kênh ổn định. Sau khi chuyển từ thử nghiệm về ổn định, VieTask chỉ cập nhật khi có bản ổn định mới hơn bản hiện tại.",
       "stable": "Ổn định",
       "beta": "Thử nghiệm"
     },
     "route": {
       "label": "Nguồn tải",
       "desc": "Proxy GitHub do bên thứ ba vận hành, có thể thấy địa chỉ IP của máy và các tệp được tải. Bộ cài phải qua được bước kiểm tra chữ ký và phiên bản.",
-      "mirrorOnly": "Chỉ lấy bản cập nhật từ máy chủ chính thức của VietTask. Nếu không dùng được, hãy thử lại sau hoặc đổi nguồn.",
+      "mirrorOnly": "Chỉ lấy bản cập nhật từ máy chủ chính thức của VieTask. Nếu không dùng được, hãy thử lại sau hoặc đổi nguồn.",
       "auto": "Tự động (GitHub, máy chủ chính thức, rồi proxy)",
       "direct": "Chỉ GitHub",
       "official": "Chỉ máy chủ chính thức",
@@ -580,7 +581,7 @@
     },
     "proxy": {
       "label": "Proxy GitHub",
-      "fallback": "Nếu không dùng được GitHub và máy chủ chính thức, VietTask thử proxy này rồi đến các proxy có sẵn khác.",
+      "fallback": "Nếu không dùng được GitHub và máy chủ chính thức, VieTask thử proxy này rồi đến các proxy có sẵn khác.",
       "only": "Mọi yêu cầu cập nhật đều đi qua proxy này.",
       "custom": "Tùy chọn…"
     },
@@ -603,7 +604,7 @@
     "service": "Đang chạy bằng quyền thường. Dịch vụ đặc quyền đã kết nối và thực hiện các thao tác cần quyền quản trị.",
     "standard": "Đang chạy bằng quyền thường. Thông tin và thao tác với một số tiến trình hệ thống bị giới hạn.",
     "whatsNew": "Có gì mới",
-    "quit": "Thoát VietTask",
+    "quit": "Thoát VieTask",
     "support": "Dự án và hỗ trợ",
     "links": {
       "website": {
@@ -641,7 +642,7 @@
     },
     "license": {
       "title": "Giấy phép",
-      "desc": "VietTask là phần mềm tự do, được chỉnh sửa từ Argus và phát hành theo cùng Giấy phép Công cộng GNU Affero phiên bản 3 hoặc mới hơn (AGPL-3.0-or-later). Bạn được phép phân phối lại và chỉnh sửa theo giấy phép đó, kèm theo mã nguồn. VietTask không kèm theo bảo hành nào.",
+      "desc": "VieTask là phần mềm tự do, được chỉnh sửa từ Argus và phát hành theo cùng Giấy phép Công cộng GNU Affero phiên bản 3 hoặc mới hơn (AGPL-3.0-or-later). Bạn được phép phân phối lại và chỉnh sửa theo giấy phép đó, kèm theo mã nguồn. VieTask không kèm theo bảo hành nào.",
       "view": "Xem giấy phép"
     },
     "notices": {
@@ -659,7 +660,7 @@
       "desc": "Sao chép phiên bản, trạng thái chạy, phần cứng và thiết lập hiển thị hiện tại để dán vào báo lỗi.",
       "copy": "Sao chép thông tin chẩn đoán",
       "unknown": "Không rõ",
-      "version": "Phiên bản VietTask đầy đủ",
+      "version": "Phiên bản VieTask đầy đủ",
       "windows": "Phiên bản Windows",
       "build": "Loại bản dựng",
       "installation": "Cách cài đặt",
@@ -708,18 +709,18 @@
   "administrator": {
     "title": "Chạy bằng quyền quản trị",
     "allow": "Cho phép chạy bằng quyền quản trị",
-    "desc": "Cấp quyền một lần để VietTask chạy bằng quyền quản trị khi đăng nhập, khi mở từ lối tắt và từ các cách mở Task Manager.",
+    "desc": "Cấp quyền một lần để VieTask chạy bằng quyền quản trị khi đăng nhập, khi mở từ lối tắt và từ các cách mở Task Manager.",
     "authorized": "Đã cấp quyền",
     "off": "Tắt",
     "busy": "Đang xử lý",
     "repair": "Sửa quyền",
     "currentAdmin": "Tiến trình hiện tại: quyền quản trị",
     "currentStandard": "Tiến trình hiện tại: quyền thường",
-    "restart": "VietTask sẽ khởi động lại sau khi chuyển, vẫn giữ cài đặt và lịch sử.",
-    "afterOnboarding": "Sau khi cấp quyền, hãy tiếp tục phần thiết lập. VietTask sẽ khởi động lại với quyền đã chọn khi thiết lập xong.",
+    "restart": "VieTask sẽ khởi động lại sau khi chuyển, vẫn giữ cài đặt và lịch sử.",
+    "afterOnboarding": "Sau khi cấp quyền, hãy tiếp tục phần thiết lập. VieTask sẽ khởi động lại với quyền đã chọn khi thiết lập xong.",
     "portableConfirm": {
       "title": "Bật chạy bằng quyền quản trị trong bản chạy ngay?",
-      "body": "Thao tác này đăng ký một mục lâu dài trong Task Scheduler và giữ một bản sao được bảo vệ trong Program Files\\VietTask Privileged. Bản chạy ngay không có mục gỡ cài đặt trong Windows; hãy tắt tùy chọn này hoặc dùng “Dọn thành phần hệ thống” trước khi di chuyển hoặc xóa tệp. Nên dùng bản cài đặt cho nhu cầu hằng ngày.",
+      "body": "Thao tác này đăng ký một mục lâu dài trong Task Scheduler và giữ một bản sao được bảo vệ trong Program Files\\VieTask Privileged. Bản chạy ngay không có mục gỡ cài đặt trong Windows; hãy tắt tùy chọn này hoặc dùng “Dọn thành phần hệ thống” trước khi di chuyển hoặc xóa tệp. Nên dùng bản cài đặt cho nhu cầu hằng ngày.",
       "confirm": "Vẫn bật"
     }
   },
@@ -767,7 +768,7 @@
     },
     "client": {
       "title": "Thiết lập ứng dụng AI",
-      "desc": "Thêm lệnh này vào phần cài đặt MCP (stdio) của ứng dụng AI. VietTask phải đang chạy khi ứng dụng đọc dữ liệu.",
+      "desc": "Thêm lệnh này vào phần cài đặt MCP (stdio) của ứng dụng AI. VieTask phải đang chạy khi ứng dụng đọc dữ liệu.",
       "copyConfig": "Sao chép cấu hình",
       "copyCommand": "Sao chép lệnh",
       "config": "cấu hình MCP",
@@ -775,10 +776,10 @@
     },
     "prompt": {
       "title": "Để ứng dụng AI tự thiết lập",
-      "desc": "Sao chép lời hướng dẫn này và gửi cho một ứng dụng AI có thể chạy lệnh hoặc sửa tệp; nó sẽ tự thêm VietTask vào cấu hình MCP của mình.",
+      "desc": "Sao chép lời hướng dẫn này và gửi cho một ứng dụng AI có thể chạy lệnh hoặc sửa tệp; nó sẽ tự thêm VieTask vào cấu hình MCP của mình.",
       "copy": "Sao chép lời hướng dẫn",
       "what": "lời hướng dẫn",
-      "text": "Hãy thêm VietTask làm máy chủ MCP cục bộ (tên argus, kiểu kết nối stdio, lệnh `{program}`, tham số `{args}`) vào cấu hình MCP của ứng dụng AI này, và giải thích cách nạp lại để thay đổi có hiệu lực."
+      "text": "Hãy thêm VieTask làm máy chủ MCP cục bộ (tên argus, kiểu kết nối stdio, lệnh `{program}`, tham số `{args}`) vào cấu hình MCP của ứng dụng AI này, và giải thích cách nạp lại để thay đổi có hiệu lực."
     }
   },
   "fonts": {
@@ -795,7 +796,7 @@
   },
   "unread": {
     "title": "Không đọc được tệp cài đặt",
-    "notice": "Lần này VietTask dùng cài đặt mặc định và không lưu thay đổi; lịch sử và phím tắt đang tạm dừng. Hãy đóng chương trình đang dùng tệp rồi khởi động lại VietTask để lấy lại cài đặt của bạn."
+    "notice": "Lần này VieTask dùng cài đặt mặc định và không lưu thay đổi; lịch sử và phím tắt đang tạm dừng. Hãy đóng chương trình đang dùng tệp rồi khởi động lại VieTask để lấy lại cài đặt của bạn."
   },
   "search": {
     "placeholder": "Tìm trong cài đặt",
@@ -803,27 +804,27 @@
   },
   "transfer": {
     "title": "Tệp cấu hình",
-    "desc": "Xuất cài đặt và tùy chọn giao diện ra một tệp để nhập vào máy khác hoặc sau khi cài lại. VietTask sẽ khởi động lại sau khi nhập.",
+    "desc": "Xuất cài đặt và tùy chọn giao diện ra một tệp để nhập vào máy khác hoặc sau khi cài lại. VieTask sẽ khởi động lại sau khi nhập.",
     "excluded": "Không gồm lịch sử và các mục riêng của máy (chạy khi đăng nhập, quyền, truy cập AI, GPU, thư mục và vị trí cửa sổ).",
     "export": "Xuất…",
     "import": "Nhập…",
-    "filter": "Cấu hình VietTask",
-    "fileStem": "VietTask-config",
+    "filter": "Cấu hình VieTask",
+    "fileStem": "VieTask-config",
     "exported": "Đã xuất tệp cấu hình.",
     "confirm": {
       "title": "Nhập cấu hình",
-      "body": "Thao tác này thay thế cài đặt và tùy chọn giao diện hiện tại, rồi khởi động lại VietTask.\n\nXuất từ VietTask {version}, {time}",
+      "body": "Thao tác này thay thế cài đặt và tùy chọn giao diện hiện tại, rồi khởi động lại VieTask.\n\nXuất từ VieTask {version}, {time}",
       "action": "Nhập và khởi động lại"
     },
     "error": {
       "export": "Không xuất được tệp cấu hình: {error}",
       "read": "Không đọc được tệp cấu hình: {error}",
       "tooLarge": "Tệp cấu hình lớn hơn 4 MiB nên không nhập được.",
-      "notConfig": "Tệp đã chọn không phải tệp cấu hình của VietTask.",
-      "newerVersion": "Tệp cấu hình này được xuất từ phiên bản VietTask mới hơn. Hãy cập nhật VietTask trước.",
+      "notConfig": "Tệp đã chọn không phải tệp cấu hình của VieTask.",
+      "newerVersion": "Tệp cấu hình này được xuất từ phiên bản VieTask mới hơn. Hãy cập nhật VieTask trước.",
       "corrupt": "Tệp cấu hình bị hỏng nên không nhập được.",
       "apply": "Không nhập được cấu hình: {error}",
-      "restart": "Đã nhập cấu hình nhưng VietTask không khởi động lại được: {error}"
+      "restart": "Đã nhập cấu hình nhưng VieTask không khởi động lại được: {error}"
     }
   },
   "confirmEnd": {
@@ -840,7 +841,7 @@
     "open": "Dọn thành phần hệ thống",
     "dialogTitle": "Dọn thành phần hệ thống của bản chạy ngay",
     "dialogLead": "Các mục hệ thống đang hoạt động sẽ được khôi phục và gỡ theo thứ tự an toàn (nếu cần, Windows hỏi quyền quản trị một lần):",
-    "sharedScope": "Thay thế Task Manager và dịch vụ đặc quyền áp dụng cho cả máy nên sẽ bị gỡ dù do tài khoản khác hoặc bản VietTask đã cài bật lên. Chạy bằng quyền quản trị và chạy khi đăng nhập chỉ được dọn cho tài khoản này.",
+    "sharedScope": "Thay thế Task Manager và dịch vụ đặc quyền áp dụng cho cả máy nên sẽ bị gỡ dù do tài khoản khác hoặc bản VieTask đã cài bật lên. Chạy bằng quyền quản trị và chạy khi đăng nhập chỉ được dọn cho tài khoản này.",
     "statusWillRestore": "Sẽ khôi phục Task Manager của Windows",
     "statusWillUninstall": "Sẽ dừng và gỡ dịch vụ cùng các tệp được bảo vệ",
     "statusWillRemove": "Sẽ gỡ",
@@ -855,14 +856,14 @@
     "run": "Dọn dẹp",
     "running": "Đang dọn thành phần hệ thống; hãy xác nhận nếu Windows hỏi quyền quản trị…",
     "doneTitle": "Đã dọn thành phần hệ thống",
-    "doneBody": "Bây giờ bạn có thể thoát VietTask và xóa tệp chạy.",
+    "doneBody": "Bây giờ bạn có thể thoát VieTask và xóa tệp chạy.",
     "doneDeletePending": "Dịch vụ đặc quyền đã được đánh dấu để gỡ và sẽ biến mất khi các chương trình đang xem nó đóng lại hoặc khi khởi động lại Windows. Bây giờ bạn có thể thoát và xóa tệp chạy.",
     "doneCopyLocked": "Đã gỡ dịch vụ, tác vụ theo lịch và thiết lập thay thế Task Manager; bản sao được bảo vệ đang chạy sẽ bị xóa vào lần khởi động Windows tiếp theo. Bây giờ bạn có thể thoát và xóa tệp chạy.",
-    "doneDataLeft": "Một số tệp trong các thư mục dữ liệu sau vẫn đang được dùng, có thể xóa sau khi thoát VietTask: {paths}",
+    "doneDataLeft": "Một số tệp trong các thư mục dữ liệu sau vẫn đang được dùng, có thể xóa sau khi thoát VieTask: {paths}",
     "nothingToClean": "Không có thành phần hệ thống nào cần dọn. Bạn có thể thoát rồi xóa thẳng tệp chạy.",
     "uncertain": "Một số thành phần hệ thống không kiểm tra được. Hãy chạy dọn dẹp trước khi xóa tệp; bước này sẽ kiểm tra lại và gỡ những gì còn hoạt động.",
     "revealAndQuit": "Hiện tệp và thoát",
-    "quitOnly": "Thoát VietTask",
+    "quitOnly": "Thoát VieTask",
     "failed": "Dọn dẹp thất bại: {error}"
   },
   "nameMarks": {
@@ -897,15 +898,15 @@
     "memory": "Bộ điều khiển bộ nhớ của nền tảng này chưa được hỗ trợ ({kind}). Thiếu thông số thời gian bộ nhớ; các số liệu khác không bị ảnh hưởng.",
     "disk": "Kiểu SSD này chưa được hỗ trợ ({model}). Thiếu các số liệu như tuổi thọ còn lại, tổng đã đọc và đã ghi; thuộc tính SMART vẫn được hiện.",
     "usbBridge": "Chip cầu nối của ổ USB này chưa được hỗ trợ ({id}). Không đọc được thông tin sức khỏe của ổ.",
-    "intro": "Đây là toàn bộ báo cáo, không có số sê-ri, tên tài khoản hay đường dẫn. VietTask không tự gửi gì cả: hãy sao chép báo cáo rồi dán vào biểu mẫu GitHub.",
+    "intro": "Đây là toàn bộ báo cáo, không có số sê-ri, tên tài khoản hay đường dẫn. VieTask không tự gửi gì cả: hãy sao chép báo cáo rồi dán vào biểu mẫu GitHub.",
     "load": "Hãy lấy mẫu lại khi máy tải nặng: báo cáo giữ cả hai bộ số liệu, so sánh lúc rảnh và lúc tải sẽ dễ kiểm tra hơn.",
     "sampling": "Đang lấy mẫu…",
     "resample": "Lấy mẫu lại",
     "copy": "Sao chép báo cáo",
     "open": "Mở biểu mẫu GitHub",
     "report": "Báo cáo hỗ trợ phần cứng",
-    "updateService": "Dịch vụ đặc quyền không cùng phiên bản với VietTask. Hãy cập nhật dịch vụ trong Cài đặt → Quyền trước.",
-    "updateArgus": "Đã có phiên bản mới hơn và có thể đã hỗ trợ phần cứng này. Hãy cập nhật VietTask trước.",
+    "updateService": "Dịch vụ đặc quyền không cùng phiên bản với VieTask. Hãy cập nhật dịch vụ trong Cài đặt → Quyền trước.",
+    "updateArgus": "Đã có phiên bản mới hơn và có thể đã hỗ trợ phần cứng này. Hãy cập nhật VieTask trước.",
     "sampleMissing": "Báo cáo không có dữ liệu cảm biến thô. Vẫn có thể gửi.",
     "sampleBusy": "Hãy chờ 10 giây giữa các lần lấy mẫu rồi thử lại.",
     "clear": "Xóa mẫu",
@@ -932,7 +933,7 @@
   },
   "plugins": {
     "title": "Gói ngôn ngữ",
-    "desc": "Bản dịch giao diện do bên thứ ba làm, VietTask không kiểm duyệt. Gói ngôn ngữ chỉ thay chữ trên giao diện và không chạy được gì. Các thông báo quan trọng như cấp quyền hoặc xóa luôn hiện chữ gốc của VietTask.",
+    "desc": "Bản dịch giao diện do bên thứ ba làm, VieTask không kiểm duyệt. Gói ngôn ngữ chỉ thay chữ trên giao diện và không chạy được gì. Các thông báo quan trọng như cấp quyền hoặc xóa luôn hiện chữ gốc của VieTask.",
     "browse": "Xem gói của cộng đồng",
     "browseHint": "Tìm và chia sẻ gói ngôn ngữ trong mục Language Plugins trên GitHub.",
     "guide": "Hướng dẫn về gói",
@@ -953,16 +954,16 @@
     "interrupted": "Lần khởi động trước với gói ngôn ngữ chưa hoàn tất nên lần này đã bỏ qua nó. Bạn có thể dùng lại hoặc xóa.",
     "unusable": "Không dùng được gói ngôn ngữ đã chọn nên đang hiện ngôn ngữ có sẵn. {error}",
     "followTitle": "Đang xem trước một tệp gói ngôn ngữ",
-    "following": "Mỗi lần lưu tệp, giao diện sẽ cập nhật theo. Khi thoát VietTask, tệp này sẽ không còn được dùng.",
+    "following": "Mỗi lần lưu tệp, giao diện sẽ cập nhật theo. Khi thoát VieTask, tệp này sẽ không còn được dùng.",
     "unfollow": "Dừng xem trước",
     "filter": "Gói ngôn ngữ Argus",
     "askTitle": "Dùng “{name}”?",
-    "askBody": "Gói này do bên thứ ba viết và chưa được VietTask kiểm duyệt nên bản dịch có thể sai. Gói chỉ thay chữ trên giao diện và không chạy được gì.",
+    "askBody": "Gói này do bên thứ ba viết và chưa được VieTask kiểm duyệt nên bản dịch có thể sai. Gói chỉ thay chữ trên giao diện và không chạy được gì.",
     "keepTitle": "Giữ ngôn ngữ này?",
     "keepBody": "Nếu bạn không giữ, ngôn ngữ trước đó sẽ trở lại sau {seconds} giây.",
     "keep": "Giữ",
     "removeTitle": "Xóa “{name}”?",
-    "removeBody": "Gói sẽ bị xóa khỏi VietTask. Tệp gốc của bạn không bị ảnh hưởng.",
+    "removeBody": "Gói sẽ bị xóa khỏi VieTask. Tệp gốc của bạn không bị ảnh hưởng.",
     "templateName": "Hãy đặt tên tệp theo mã ngôn ngữ, ví dụ nl-NL.argusplugin.",
     "exported": "Đã xuất tệp gói ngôn ngữ.",
     "reportCopied": "Đã sao chép kết quả kiểm tra.",
@@ -970,7 +971,7 @@
       "tooLarge": "Tệp lớn hơn 1 MB.",
       "encoding": "Tệp không được mã hóa UTF-8 không BOM.",
       "malformed": "Tệp không phải JSON hợp lệ. Lỗi ở dòng {line}, cột {column}.",
-      "newer": "Gói này cần phiên bản VietTask mới hơn.",
+      "newer": "Gói này cần phiên bản VieTask mới hơn.",
       "kind": "Tệp này không phải gói ngôn ngữ.",
       "field": "Thông tin gói bị thiếu hoặc sai mục “{field}”.",
       "tooMany": "Có quá nhiều câu dịch.",
@@ -995,11 +996,40 @@
   },
   "game": {
     "title": "Chế độ chơi game",
-    "desc": "Khi bật, các ứng dụng bên dưới được giảm ưu tiên CPU để nhường cho game. Khi tắt hoặc thoát VietTask, chúng trở lại như cũ. Mỗi lần mở VietTask, chế độ này luôn tắt.",
+    "desc": "Khi bật, các ứng dụng bên dưới được giảm ưu tiên CPU để nhường cho game. Khi tắt hoặc thoát VieTask, chúng trở lại như cũ. Mỗi lần mở VieTask, chế độ này luôn tắt.",
     "none": "Chưa chọn ứng dụng nào. Hãy chọn bên dưới, hoặc bấm chuột phải vào một tiến trình rồi chọn “Giảm ưu tiên khi chơi game”.",
     "list": "Sẽ giảm ưu tiên (bấm để bỏ):",
     "offers": "Đang chạy và thường không cần khi chơi game (bấm để thêm):",
     "add": "Thêm {name}",
     "remove": "Bỏ {name}"
+  },
+  "smooth": {
+    "scroll": {
+      "title": "Cuộn chuột mượt",
+      "desc": "Lăn chuột thì trang trôi êm thay vì giật từng nấc, ở mọi ứng dụng. Tự tắt khi vào game hoặc ứng dụng toàn màn hình."
+    },
+    "level": {
+      "title": "Độ trôi",
+      "short": "Ngắn",
+      "medium": "Vừa",
+      "long": "Dài"
+    },
+    "skip": {
+      "none": "Nếu ứng dụng nào cuộn không ổn, hãy bấm chuột phải vào nó ở trang Tiến trình rồi chọn “Không cuộn mượt ở app này”.",
+      "list": "Không cuộn mượt ở (bấm để bỏ):"
+    },
+    "taskbar": {
+      "title": "Nền thanh tác vụ",
+      "desc": "Cho hình nền hiện xuyên qua thanh tác vụ. Khi thoát VieTask, thanh tác vụ trở lại như cũ.",
+      "own": "Mặc định",
+      "clear": "Trong suốt",
+      "glass": "Kính mờ"
+    },
+    "centre": {
+      "title": "Đưa icon ra giữa thanh tác vụ",
+      "desc": "Nút Start vẫn ở bên trái. Khi thoát VieTask, icon trở về chỗ cũ."
+    },
+    "only10": "Chỉ dùng được trên Windows 10.",
+    "failed": "Phần làm mượt đã dừng bất ngờ, thanh tác vụ đã được trả về như cũ. Hãy tắt rồi bật lại để thử lần nữa."
   }
 }

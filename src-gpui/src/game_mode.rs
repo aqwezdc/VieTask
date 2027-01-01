@@ -1,4 +1,4 @@
-//! Game mode (VietTask): lowers the chosen programs while it is on and gives
+//! Game mode (VieTask): lowers the chosen programs while it is on and gives
 //! them their priority back after (`argus_view_logic::game_mode` decides).
 //!
 //! A thread of its own does the work, woken by the samples the list already
@@ -355,7 +355,7 @@ mod tests {
             ProcessRow {
                 pid: self.0.id(),
                 create_time: ProcessBirthMs(ticks / 10_000 - 11_644_473_600_000),
-                name: "VietTask-thu.exe".into(),
+                name: "VieTask-thu.exe".into(),
                 path: Some(image.to_str().unwrap().into()),
                 session_id: 1,
                 base_priority,
@@ -369,7 +369,7 @@ mod tests {
     #[test]
     fn a_real_process_is_lowered_and_given_back() {
         let dir = tempfile::tempdir().unwrap();
-        let image = dir.path().join("VietTask-thu.exe");
+        let image = dir.path().join("VieTask-thu.exe");
         let windows = std::env::var("SystemRoot").unwrap();
         std::fs::copy(format!(r"{windows}\System32\PING.EXE"), &image).unwrap();
         let program = Program::start(&image);
@@ -384,7 +384,7 @@ mod tests {
             })
         };
         let worker = |held| Worker {
-            host: Host::for_test("vn.viettask.taskmanager.test.game-mode", dir.path()),
+            host: Host::for_test("vn.vietask.taskmanager.test.game-mode", dir.path()),
             file: file.clone(),
             held,
             refused: HashSet::new(),
@@ -392,7 +392,7 @@ mod tests {
             programs: BTreeSet::new(),
             latest: None,
         };
-        let on = || Message::Programs(BTreeSet::from(["viettask-thu.exe".to_owned()]));
+        let on = || Message::Programs(BTreeSet::from(["vietask-thu.exe".to_owned()]));
         let run = |worker: Worker, messages: Vec<Message>| {
             let (sender, receiver) = channel();
             for message in messages {

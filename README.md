@@ -1,17 +1,18 @@
-# VietTask
+# VieTask
 
 Trình quản lý tác vụ tiếng Việt cho Windows 10/11 (64-bit), được chỉnh sửa từ [Argus](https://github.com/Ray-lea/Argus) 0.10.1.
 
-VietTask không do nhóm phát triển Argus phát hành. Nếu gặp lỗi, đừng báo cho dự án Argus. README gốc nằm ở [README.argus.md](README.argus.md).
+VieTask không do nhóm phát triển Argus phát hành. Nếu gặp lỗi, đừng báo cho dự án Argus. README gốc nằm ở [README.argus.md](README.argus.md).
 
 ## Khác gì so với Argus
 
 Những thay đổi dưới đây được thực hiện vào tháng 1/2027:
 
 - **Tiếng Việt** cho toàn bộ giao diện, hộp thoại và trình cài đặt, là ngôn ngữ mặc định. Có thể chuyển sang tiếng Anh.
-- **Giải thích tiến trình** bằng tiếng Việt cho 168 chương trình thường gặp, kèm lời khuyên có nên kết thúc hay không ([danh sách](resources/known-programs.json)).
+- **Giải thích tiến trình** bằng tiếng Việt cho 203 chương trình thường gặp, kèm lời khuyên có nên kết thúc hay không ([danh sách](resources/known-programs.json)).
 - **Nhắc chương trình đáng ngờ**: giả tên Windows, giả tài liệu, tệp bị sửa sau khi ký. Chỉ nêu lý do, không tự kết thúc và không thay thế phần mềm diệt virus. Tắt được trong Cài đặt → Dấu hiệu bên cạnh tên.
-- **Chế độ chơi game**: giảm ưu tiên CPU của các ứng dụng nền bạn chọn, trả lại như cũ khi tắt hoặc thoát. Luôn tắt khi mở VietTask; không đụng tới tiến trình Windows, bộ gõ và phần mềm chống gian lận.
+- **Chế độ chơi game**: giảm ưu tiên CPU của các ứng dụng nền bạn chọn, trả lại như cũ khi tắt hoặc thoát. Luôn tắt khi mở VieTask; không đụng tới tiến trình Windows, bộ gõ và phần mềm chống gian lận.
+- **Làm mượt Windows**: cuộn chuột mượt ở mọi ứng dụng, và trên Windows 10 có thêm thanh tác vụ trong suốt, icon ra giữa. Mặc định tắt. Phần này chạy thành một tiến trình riêng (`argus.exe --smooth`), không chèn gì vào Explorer hay ứng dụng khác, và trả mọi thứ về như cũ khi thoát. Khi có game cần phần mềm chống gian lận đang chạy, nó ngừng theo dõi con lăn chuột.
 - **Không tự cập nhật qua mạng.** Đường kết nối của phần cập nhật bị chặn ngay trong code, mục cài đặt tương ứng đã được bỏ.
 - **Tên, logo, thư mục và dịch vụ riêng**, để không ghi đè lên Argus gốc nếu máy có cả hai. Tệp chạy bên trong vẫn tên là `argus.exe`.
 - **Bỏ lời mời của dự án gốc**: thẻ xin tặng sao, liên kết nhóm trò chuyện, mục gửi báo cáo phần cứng.
@@ -25,7 +26,7 @@ Các công tắc của bản này nằm trong [`crates/argus-app/src/edition.rs`
 
 ## Tạo bộ cài
 
-**Trên GitHub:** mở thẻ **Actions → Tạo bộ cài → Run workflow**. Khi chạy xong, tải **VietTask-x64** ở cuối trang kết quả.
+**Trên GitHub:** mở thẻ **Actions → Tạo bộ cài → Run workflow**. Khi chạy xong, tải **VieTask-x64** ở cuối trang kết quả.
 
 **Trên máy Windows:** cài Rust (MSVC), Node.js 26, Visual Studio Build Tools (Desktop development with C++) và NSIS 3.13, rồi chạy:
 

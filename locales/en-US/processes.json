@@ -433,10 +433,10 @@
       "action": "Sign out",
       "title": "Sign out {name}?",
       "body": "All programs this user is running will be closed. Unsaved data may be lost.",
-      "bodyCurrent": "All programs running in the current account will be closed, including VietTask. Unsaved data may be lost.",
+      "bodyCurrent": "All programs running in the current account will be closed, including VieTask. Unsaved data may be lost.",
       "needsAdmin": "Administrator rights required",
       "done": "Signed out {name}",
-      "denied": "Couldn't sign out {name}: access denied. Run VietTask as administrator and try again.",
+      "denied": "Couldn't sign out {name}: access denied. Run VieTask as administrator and try again.",
       "gone": "{name} is no longer signed in.",
       "failed": "Couldn't sign out {name}: {error}"
     }
@@ -779,5 +779,9 @@
     },
     "addProcess": "Lower in game mode",
     "removeProcess": "Do not lower in game mode"
+  },
+  "smooth": {
+    "skip": "Do not smooth its wheel",
+    "again": "Smooth its wheel again"
   }
 }

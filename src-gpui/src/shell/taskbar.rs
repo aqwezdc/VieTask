@@ -674,7 +674,7 @@ fn run(shared: Arc<Shared>, main: HWND, test: bool) {
         CreateWindowExW(
             WS_EX_TOOLWINDOW | WS_EX_NOACTIVATE,
             CONTROL_CLASS,
-            w!("VietTask"),
+            w!("VieTask"),
             WS_POPUP,
             0,
             0,
@@ -1271,7 +1271,7 @@ impl Worker {
             CreateWindowExW(
                 WS_EX_LAYERED | WS_EX_NOPARENTNOTIFY,
                 WINDOW_CLASS,
-                w!("VietTask"),
+                w!("VieTask"),
                 WS_CHILD | WS_CLIPSIBLINGS,
                 0,
                 0,

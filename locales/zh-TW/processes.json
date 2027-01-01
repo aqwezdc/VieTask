@@ -728,5 +728,9 @@
     "refused": "{count} processes did not allow it.",
     "addProcess": "Lower in game mode",
     "removeProcess": "Do not lower in game mode"
+  },
+  "smooth": {
+    "skip": "Do not smooth its wheel",
+    "again": "Smooth its wheel again"
   }
 }

@@ -267,7 +267,7 @@
     "legacyLayout": "偵測到舊版 PawnIO，但安裝位置或解除安裝資訊不符合官方預設安裝，已停止自動移轉。請透過 Windows 的應用程式管理解除安裝舊版，再從 PawnIO 官網安裝新版。",
     "driverInUse": "PawnIO 暫時無法停止或仍被其他程式使用，升級已停止。請結束使用硬體感測器的其他程式後重試；若仍失敗，請重新啟動 Windows 後重試。",
     "writableDriverStore": "Windows 驅動程式存放區目錄 DriverStore\\FileRepository 允許一般使用者寫入，已停止啟用 PawnIO。請由系統管理員還原此目錄的權限後重試。",
-    "unsafeSetupPath": "PawnIO 安裝暫存目錄的擁有者、權限或連結未通過安全檢查，已停止操作。請由系統管理員檢查 Program Files\\VietTask Privileged\\setup 及其父目錄的權限。",
+    "unsafeSetupPath": "PawnIO 安裝暫存目錄的擁有者、權限或連結未通過安全檢查，已停止操作。請由系統管理員檢查 Program Files\\VieTask Privileged\\setup 及其父目錄的權限。",
     "notReady": "PawnIO 尚未正常執行，核心感測器保持關閉。請檢查驅動程式狀態或系統提示後重試。",
     "deviceDisabled": "PawnIO 裝置已在 Windows 中停用，核心感測器保持關閉。請在裝置管理員中啟用 PawnIO 後重試。",
     "storeImageMissing": "Windows 驅動程式存放區中的 PawnIO 套件缺少 PawnIO.sys。請依照疑難排解指南移除受損的套件，再開啟核心感測器。",

@@ -219,8 +219,8 @@ mod tests {
     #[test]
     fn interface_copies_are_told_by_name() {
         for copy in [
-            r"C:\Program Files\VietTask Privileged\argus-taskmgr-ui.exe",
-            r"C:\Program Files\VietTask Privileged\argus-taskmgr-ui.old-2.exe",
+            r"C:\Program Files\VieTask Privileged\argus-taskmgr-ui.exe",
+            r"C:\Program Files\VieTask Privileged\argus-taskmgr-ui.old-2.exe",
         ] {
             assert!(is_interface_copy(Path::new(copy)), "{copy}");
             assert!(
@@ -232,10 +232,10 @@ mod tests {
             r"C:\Program Files\Argus\argus.exe"
         )));
         assert!(!is_interface_copy(Path::new(
-            r"C:\Program Files\VietTask Privileged\argus-taskmgr-ui-x.exe"
+            r"C:\Program Files\VieTask Privileged\argus-taskmgr-ui-x.exe"
         )));
         assert!(!is_interface_copy(Path::new(
-            r"C:\Program Files\VietTask Privileged\argus-taskmgr-launcher.exe"
+            r"C:\Program Files\VieTask Privileged\argus-taskmgr-launcher.exe"
         )));
     }
 
@@ -262,7 +262,7 @@ mod tests {
             (r"C:\Program Files\Argus", r"..\other.exe"),
             (r"C:\Program Files\Argus", "bin/argus.exe"),
             (
-                r"C:\Program Files\VietTask Privileged",
+                r"C:\Program Files\VieTask Privileged",
                 "argus-taskmgr-ui.exe",
             ),
         ] {

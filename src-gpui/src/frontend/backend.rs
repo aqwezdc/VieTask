@@ -1758,6 +1758,7 @@ impl Desktop {
             FrontendAction::Feature(names, keep) => self.set_featured_names(&names, keep, cx),
             FrontendAction::FeaturedOnly(only) => self.set_featured_only(only, window, cx),
             FrontendAction::GameMode(on) => self.set_game_mode(on, window, cx),
+            FrontendAction::SmoothSkip(names, skip) => self.set_smooth_skip(&names, skip, cx),
             FrontendAction::GameProgram(names, keep) => {
                 self.set_game_programs(&names, keep, cx);
             }

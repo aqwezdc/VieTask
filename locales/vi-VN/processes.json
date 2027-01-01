@@ -429,10 +429,10 @@
       "action": "Đăng xuất",
       "title": "Đăng xuất {name}?",
       "body": "Mọi chương trình người dùng này đang chạy sẽ bị đóng. Dữ liệu chưa lưu có thể bị mất.",
-      "bodyCurrent": "Mọi chương trình đang chạy trong tài khoản hiện tại sẽ bị đóng, kể cả VietTask. Dữ liệu chưa lưu có thể bị mất.",
+      "bodyCurrent": "Mọi chương trình đang chạy trong tài khoản hiện tại sẽ bị đóng, kể cả VieTask. Dữ liệu chưa lưu có thể bị mất.",
       "needsAdmin": "Cần quyền quản trị",
       "done": "Đã đăng xuất {name}",
-      "denied": "Không đăng xuất được {name}: bị từ chối truy cập. Hãy chạy VietTask bằng quyền quản trị rồi thử lại.",
+      "denied": "Không đăng xuất được {name}: bị từ chối truy cập. Hãy chạy VieTask bằng quyền quản trị rồi thử lại.",
       "gone": "{name} không còn đăng nhập.",
       "failed": "Không đăng xuất được {name}: {error}"
     }
@@ -762,5 +762,9 @@
     },
     "addProcess": "Giảm ưu tiên khi chơi game",
     "removeProcess": "Không giảm ưu tiên khi chơi game"
+  },
+  "smooth": {
+    "skip": "Không cuộn mượt ở app này",
+    "again": "Cuộn mượt lại ở app này"
   }
 }

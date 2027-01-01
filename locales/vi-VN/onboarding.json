@@ -5,23 +5,23 @@
   "finish": "Bắt đầu dùng",
   "saveFailed": "Không lưu được cài đặt: {error}",
   "welcome": {
-    "title": "Chào mừng đến với VietTask",
-    "intro": "<b>VietTask là bản tiếng Việt được chỉnh sửa từ phần mềm mã nguồn mở Argus.</b> Ứng dụng có thể kết thúc tiến trình, điều khiển dịch vụ và xin quyền quản trị, vì vậy chỉ dùng bản do người bạn tin tưởng gửi. Hai liên kết dưới đây dẫn tới Argus gốc.",
-    "only": "VietTask không do nhóm phát triển Argus phát hành. Trang web của Argus là {site}."
+    "title": "Chào mừng đến với VieTask",
+    "intro": "<b>VieTask là bản tiếng Việt được chỉnh sửa từ phần mềm mã nguồn mở Argus.</b> Ứng dụng có thể kết thúc tiến trình, điều khiển dịch vụ và xin quyền quản trị, vì vậy chỉ dùng bản do người bạn tin tưởng gửi. Hai liên kết dưới đây dẫn tới Argus gốc.",
+    "only": "VieTask không do nhóm phát triển Argus phát hành. Trang web của Argus là {site}."
   },
   "display": {
     "title": "Hiển thị và làm mới",
     "navHint": "Thanh bên mặc định chỉ hiện biểu tượng; mở rộng để hiện tên trang.",
     "motionHint": "Hiệu ứng chuyển khi đổi trang, mở menu và hộp thoại.",
-    "intervalHint": "Làm mới càng nhanh thì số liệu càng sát thực tế, nhưng bản thân VietTask cũng tốn nhiều tài nguyên hơn."
+    "intervalHint": "Làm mới càng nhanh thì số liệu càng sát thực tế, nhưng bản thân VieTask cũng tốn nhiều tài nguyên hơn."
   },
   "background": {
     "title": "Chạy nền",
-    "body": "VietTask có thể nằm trong khay hệ thống để ghi lịch sử và áp dụng quy tắc, cần là có ngay.",
+    "body": "VieTask có thể nằm trong khay hệ thống để ghi lịch sử và áp dụng quy tắc, cần là có ngay.",
     "autostartHint": "Chạy lặng lẽ trong khay hệ thống, không mở cửa sổ.",
-    "hotkey": "Nhấn {hotkey} bất cứ lúc nào để hiện hoặc ẩn VietTask; có thể đổi trong Cài đặt.",
-    "hotkeyOff": "Phím tắt hiện hoặc ẩn VietTask đang tắt. Có thể bật lại trong Cài đặt.",
-    "hotkeyTaken": "{shortcut} đang được Windows hoặc ứng dụng khác dùng (có thể là một VietTask khác đang chạy). Hãy chọn tổ hợp khác trong Cài đặt.",
+    "hotkey": "Nhấn {hotkey} bất cứ lúc nào để hiện hoặc ẩn VieTask; có thể đổi trong Cài đặt.",
+    "hotkeyOff": "Phím tắt hiện hoặc ẩn VieTask đang tắt. Có thể bật lại trong Cài đặt.",
+    "hotkeyTaken": "{shortcut} đang được Windows hoặc ứng dụng khác dùng (có thể là một VieTask khác đang chạy). Hãy chọn tổ hợp khác trong Cài đặt.",
     "hotkeyProblem": "{problem} Có thể đổi phím tắt trong Cài đặt."
   },
   "components": {
@@ -34,17 +34,17 @@
   },
   "update": {
     "title": "Luôn cập nhật",
-    "body": "VietTask kiểm tra bản cập nhật từ nguồn đã chọn, xác minh chữ ký bộ cài và hỏi lại trước khi cài.",
+    "body": "VieTask kiểm tra bản cập nhật từ nguồn đã chọn, xác minh chữ ký bộ cài và hỏi lại trước khi cài.",
     "checkHint": "Khoảng một phút sau khi mở, sau đó mỗi ngày một lần.",
-    "notifyHint": "Dùng thông báo của Windows khi VietTask đang ẩn hoặc không được chọn.",
+    "notifyHint": "Dùng thông báo của Windows khi VieTask đang ẩn hoặc không được chọn.",
     "betaHint": "Bản thử nghiệm nhận cả các bản phát hành sớm: có tính năng mới trước nhưng có thể kém ổn định hơn.",
     "routeAuto": "Tự động",
     "unavailable": "Bản này không tự cập nhật."
   },
   "privilege": {
     "title": "Dịch vụ đặc quyền (không bắt buộc)",
-    "body": "Mặc định VietTask chạy bằng quyền thường nên không đọc được thông tin của một số tiến trình hệ thống, cũng không kết thúc hay điều chỉnh được chúng. Dịch vụ đặc quyền là tùy chọn, chạy nền với tài khoản SYSTEM. Khi có dịch vụ này, VietTask có thể:",
-    "bodyElevated": "VietTask đang chạy bằng quyền quản trị nên việc quản lý tiến trình không cần dịch vụ đặc quyền; cảm biến kernel và thay thế Task Manager thì vẫn cần. Dịch vụ đặc quyền là tùy chọn, chạy nền với tài khoản SYSTEM. Khi có dịch vụ này, VietTask có thể:",
+    "body": "Mặc định VieTask chạy bằng quyền thường nên không đọc được thông tin của một số tiến trình hệ thống, cũng không kết thúc hay điều chỉnh được chúng. Dịch vụ đặc quyền là tùy chọn, chạy nền với tài khoản SYSTEM. Khi có dịch vụ này, VieTask có thể:",
+    "bodyElevated": "VieTask đang chạy bằng quyền quản trị nên việc quản lý tiến trình không cần dịch vụ đặc quyền; cảm biến kernel và thay thế Task Manager thì vẫn cần. Dịch vụ đặc quyền là tùy chọn, chạy nền với tài khoản SYSTEM. Khi có dịch vụ này, VieTask có thể:",
     "features": {
       "end": "Kết thúc, tạm ngưng hoặc cho chạy tiếp tiến trình của người dùng khác (trừ tiến trình hệ thống quan trọng)",
       "tune": "Đặt mức ưu tiên và chế độ tiết kiệm (kể cả qua quy tắc), cùng mức ưu tiên I/O và bộ nhớ",
@@ -52,7 +52,7 @@
       "control": "Điều khiển và xóa dịch vụ Windows, đóng kết nối mạng",
       "sensors": "Cung cấp quyền truy cập cảm biến kernel (driver được bật riêng)"
     },
-    "risk": "Chỉ những bản VietTask đã xác minh, chạy dưới tài khoản Windows này, mới dùng được dịch vụ. Các thao tác trên không hỏi xin phép thêm và có thể làm gián đoạn phần mềm bảo mật hoặc sao lưu. Hãy dùng VietTask từ nguồn đáng tin cậy.",
+    "risk": "Chỉ những bản VieTask đã xác minh, chạy dưới tài khoản Windows này, mới dùng được dịch vụ. Các thao tác trên không hỏi xin phép thêm và có thể làm gián đoạn phần mềm bảo mật hoặc sao lưu. Hãy dùng VieTask từ nguồn đáng tin cậy.",
     "replace": "Các bước tiếp theo sẽ giới thiệu cảm biến kernel và thay thế Task Manager.",
     "manage": "Xem chi tiết, cập nhật hoặc cài lại trong Cài đặt → Quyền."
   },
@@ -70,8 +70,8 @@
   },
   "taskManager": {
     "title": "Thay thế Task Manager (không bắt buộc)",
-    "body": "Khi bật, Ctrl+Shift+Esc, mục Task Manager trong menu chuột phải của thanh tác vụ và các cách mở Task Manager khác đều sẽ mở VietTask.",
-    "scope": "Thiết lập này áp dụng cho cả máy; các tài khoản khác vẫn mở Task Manager của Windows. Nếu VietTask không mở được, Task Manager của Windows sẽ mở thay.",
+    "body": "Khi bật, Ctrl+Shift+Esc, mục Task Manager trong menu chuột phải của thanh tác vụ và các cách mở Task Manager khác đều sẽ mở VieTask.",
+    "scope": "Thiết lập này áp dụng cho cả máy; các tài khoản khác vẫn mở Task Manager của Windows. Nếu VieTask không mở được, Task Manager của Windows sẽ mở thay.",
     "undo": "Có thể tắt bất cứ lúc nào trong Cài đặt → Quyền. Ngoài ra còn có công cụ khôi phục riêng, dùng được cả khi giao diện hoặc dịch vụ không chạy.",
     "needsService": "Tính năng thay thế dựa vào dịch vụ đặc quyền; hãy cài và chạy dịch vụ ở bước Dịch vụ đặc quyền trước."
   },

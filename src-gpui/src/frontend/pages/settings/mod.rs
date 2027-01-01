@@ -25,6 +25,7 @@ mod privilege;
 mod results;
 mod rules;
 mod shortcuts;
+mod smooth;
 mod startup;
 mod transfer;
 mod update;
@@ -34,12 +35,13 @@ pub(in crate::frontend) use animation::AdapterListing;
 pub(in crate::frontend) use cards::BODY_INDENT;
 pub(in crate::frontend) use plugins::PluginPanel;
 
-pub(super) const SECTIONS: [&str; 9] = [
+pub(super) const SECTIONS: [&str; 10] = [
     "language",
     "startup",
     "hotkey",
     "privilege",
     "motion",
+    "smooth",
     "data",
     "ai",
     "rules",
@@ -54,6 +56,7 @@ fn section_icon(section: &str) -> &'static str {
         "hotkey" => "KeyboardIcon",
         "privilege" => "ShieldIcon",
         "motion" => "SparkleIcon",
+        "smooth" => "SmoothIcon",
         "data" => "HistoryIcon",
         "ai" => "BotIcon",
         "rules" => "RulesIcon",
@@ -592,6 +595,7 @@ impl Desktop {
                     .folded("graphicsAdapter", acceleration_on),
                 );
             }
+            "smooth" => self.smooth_cards(&mut cards, window, cx),
             "data" => self.data_cards(&mut cards, window, cx),
             "ai" => self.ai_cards(&mut cards, window, cx),
             "rules" => {
