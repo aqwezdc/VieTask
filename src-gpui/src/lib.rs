@@ -14,6 +14,7 @@ mod explorer;
 mod frontend;
 mod game_mode;
 mod graphics_startup;
+mod health;
 mod help;
 mod hotkey;
 mod installer;
@@ -34,6 +35,7 @@ mod sampler;
 mod settings;
 mod shell;
 mod smooth;
+mod sounds;
 mod startup_timeline;
 mod subclass;
 #[cfg(target_os = "windows")]

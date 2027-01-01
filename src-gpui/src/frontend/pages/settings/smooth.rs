@@ -2,7 +2,7 @@
 //! background and place of its buttons. All off until turned on here.
 use super::super::section_rail::SectionCard;
 use super::*;
-use argus_view_logic::smoothing::{CENTRE, LEVEL, Level, SCROLL, TASKBAR, Taskbar};
+use argus_view_logic::smoothing::{CENTRE, DIM, LEVEL, Level, RIPPLE, SCROLL, TASKBAR, Taskbar};
 
 impl Desktop {
     pub(super) fn smooth_cards(
@@ -12,6 +12,17 @@ impl Desktop {
         cx: &mut Context<Self>,
     ) {
         cards.push(self.smooth_wheel_card(window, cx));
+        cards.push(self.smooth_switch(
+            RIPPLE,
+            "RippleIcon",
+            (
+                label("settings.smooth.ripple.title"),
+                label("settings.smooth.ripple.desc"),
+            ),
+            true,
+            window,
+            cx,
+        ));
         let drawn = crate::smooth::taskbar_supported();
         let desc = |key: &str| {
             if drawn {
@@ -44,33 +55,55 @@ impl Desktop {
                 self.glyph("TaskbarIcon"),
                 title.clone(),
                 Some(text.clone().into_any_element()),
-                None,
+                // Black on the wallpaper is hard to read.
+                (drawn && look == Taskbar::Clear && crate::smooth::dark_text())
+                    .then(|| label("settings.health.darkOnClear.text").into_any_element()),
                 if drawn { vec![looks] } else { Vec::new() },
             ),
             [title, text],
         ));
-        let title = label("settings.smooth.centre.title");
-        let text = desc("settings.smooth.centre.desc");
-        let centre = self.toggle(
-            CENTRE,
+        for (key, glyph, name, usable) in [
+            (DIM, "ThemeIcon", "dim", drawn && look != Taskbar::Own),
+            (CENTRE, "CentreIcon", "centre", drawn),
+        ] {
+            let texts = (
+                label(&format!("settings.smooth.{name}.title")),
+                desc(&format!("settings.smooth.{name}.desc")),
+            );
+            cards.push(self.smooth_switch(key, glyph, texts, usable, window, cx));
+        }
+    }
+
+    /// A card with one switch; off and grey where it cannot be used.
+    fn smooth_switch(
+        &self,
+        key: &'static str,
+        glyph: &str,
+        (title, desc): (String, String),
+        usable: bool,
+        window: &mut Window,
+        cx: &mut Context<Self>,
+    ) -> SectionCard {
+        let switch = self.toggle(
+            key,
             title.clone(),
-            drawn && self.prefs.get(CENTRE, false),
-            !drawn,
-            |this, on, window, cx| this.preference(CENTRE, json!(on), window, cx),
+            usable && self.prefs.get(key, false),
+            !usable,
+            move |this, on, window, cx| this.preference(key, json!(on), window, cx),
             window,
             cx,
         );
-        cards.push(SectionCard::new(
+        SectionCard::new(
             self.setting(
-                "smoothCentre",
-                self.glyph("CentreIcon"),
+                key,
+                self.glyph(glyph),
                 title.clone(),
-                Some(text.clone().into_any_element()),
+                Some(desc.clone().into_any_element()),
                 None,
-                vec![centre],
+                vec![switch],
             ),
-            [title, text],
-        ));
+            [title, desc],
+        )
     }
 
     fn smooth_wheel_card(&self, window: &mut Window, cx: &mut Context<Self>) -> SectionCard {

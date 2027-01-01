@@ -10,7 +10,8 @@
     "ai": "Truy cập AI",
     "rules": "Quy tắc",
     "update": "Cập nhật",
-    "transfer": "Nhập và xuất"
+    "transfer": "Nhập và xuất",
+    "health": "Kiểm tra máy"
   },
   "toggle": {
     "on": "Bật",
@@ -996,12 +997,16 @@
   },
   "game": {
     "title": "Chế độ chơi game",
-    "desc": "Khi bật, các ứng dụng bên dưới được giảm ưu tiên CPU để nhường cho game. Khi tắt hoặc thoát VieTask, chúng trở lại như cũ. Mỗi lần mở VieTask, chế độ này luôn tắt.",
+    "desc": "Khi bật, các ứng dụng bên dưới được giảm ưu tiên CPU để nhường cho game. Khi tắt hoặc thoát VieTask, chúng trở lại như cũ.",
     "none": "Chưa chọn ứng dụng nào. Hãy chọn bên dưới, hoặc bấm chuột phải vào một tiến trình rồi chọn “Giảm ưu tiên khi chơi game”.",
     "list": "Sẽ giảm ưu tiên (bấm để bỏ):",
     "offers": "Đang chạy và thường không cần khi chơi game (bấm để thêm):",
     "add": "Thêm {name}",
-    "remove": "Bỏ {name}"
+    "remove": "Bỏ {name}",
+    "auto": {
+      "title": "Tự bật khi vào game",
+      "desc": "Bật khi mở game và tắt khi game đóng. Ứng dụng đang phát nhạc, gọi thoại hoặc dùng mic sẽ không bị giảm ưu tiên. Nếu game không được nhận ra, hãy bấm chuột phải vào nó ở trang Tiến trình rồi chọn “Đây là game”."
+    }
   },
   "smooth": {
     "scroll": {
@@ -1020,16 +1025,80 @@
     },
     "taskbar": {
       "title": "Nền thanh tác vụ",
-      "desc": "Cho hình nền hiện xuyên qua thanh tác vụ. Khi thoát VieTask, thanh tác vụ trở lại như cũ.",
+      "desc": "Cho hình nền hiện xuyên qua thanh tác vụ, hoặc cho nền chuyển màu chậm. Khi thoát VieTask, thanh tác vụ trở lại như cũ.",
       "own": "Mặc định",
       "clear": "Trong suốt",
-      "glass": "Kính mờ"
+      "glass": "Kính mờ",
+      "colors": "Đổi màu"
     },
     "centre": {
       "title": "Đưa icon ra giữa thanh tác vụ",
       "desc": "Nút Start vẫn ở bên trái. Khi thoát VieTask, icon trở về chỗ cũ."
     },
     "only10": "Chỉ dùng được trên Windows 10.",
-    "failed": "Phần làm mượt đã dừng bất ngờ, thanh tác vụ đã được trả về như cũ. Hãy tắt rồi bật lại để thử lần nữa."
+    "failed": "Phần làm mượt đã dừng bất ngờ, thanh tác vụ đã được trả về như cũ. Hãy tắt rồi bật lại để thử lần nữa.",
+    "dim": {
+      "title": "Tự mờ khi có cửa sổ phóng to",
+      "desc": "Thanh tác vụ chuyển sang kính mờ khi một cửa sổ chiếm hết màn hình, để chữ dễ đọc hơn."
+    },
+    "ripple": {
+      "title": "Gợn sóng khi bấm chuột",
+      "desc": "Một vòng tròn lan ra từ chỗ bấm chuột. Tự tắt khi vào game hoặc ứng dụng toàn màn hình."
+    }
+  },
+  "health": {
+    "title": "Kiểm tra máy",
+    "desc": "Tìm những thiết lập hay khiến máy chậm hoặc kém an toàn. Chỉ xem, không tự thay đổi và không gửi gì đi.",
+    "check": "Kiểm tra ngay",
+    "running": "Đang kiểm tra…",
+    "fine": "Không thấy điều gì cần chỉnh.",
+    "found": {
+      "other": "Có {count} điều nên xem ở bên dưới."
+    },
+    "open": "Mở trong Windows",
+    "wrongCard": {
+      "title": "Màn hình đang cắm vào card đồ họa yếu hơn",
+      "text": "Màn hình đang dùng {a}, còn {b} không nối với màn hình nào. Hãy tắt máy rồi chuyển dây sang cổng của card rời, thường nằm dưới các cổng USB."
+    },
+    "rate": {
+      "title": "Màn hình có thể chạy mượt hơn",
+      "text": "Đang chạy {a} Hz, trong khi ở độ phân giải này có thể chọn {b} Hz. Hãy đổi trong phần cài đặt màn hình nâng cao."
+    },
+    "memorySpeed": {
+      "title": "RAM chạy chậm hơn tốc độ của nó",
+      "text": "Đang chạy {a} MT/s, thanh RAM hỗ trợ {b} MT/s. Bật XMP hoặc EXPO trong BIOS có thể tăng tốc độ. Cũng có thể CPU hoặc bo mạch chủ chỉ hỗ trợ tới mức này; nếu bật xong máy không ổn định thì hãy tắt lại."
+    },
+    "oneModule": {
+      "title": "Chỉ có một thanh RAM",
+      "text": "Máy còn khe trống. Hai thanh giống nhau chạy nhanh hơn một thanh, rõ nhất ở máy không có card đồ họa rời."
+    },
+    "updatesOff": {
+      "title": "Windows không tự cập nhật",
+      "text": "Một chính sách hoặc phần mềm đã tắt tự động cập nhật, nên máy không tự nhận bản vá bảo mật. Hãy tự kiểm tra cập nhật hoặc bật lại."
+    },
+    "oldWindows": {
+      "title": "Windows 10 này không còn nhận bản vá bảo mật",
+      "text": "Máy đang ở bản {a}, hỗ trợ miễn phí đã kết thúc từ tháng 10/2025. Mục Windows Update cho biết máy có thể đăng ký cập nhật mở rộng (ESU) hoặc lên Windows 11 hay không."
+    },
+    "noAntivirus": {
+      "title": "Phần chống virus đang tắt",
+      "text": "Windows báo không có phần mềm chống virus nào đang bật hoặc còn mới. Hãy bật lại trong Windows Security."
+    },
+    "driveFull": {
+      "title": "Ổ chứa Windows sắp đầy",
+      "text": "Chỉ còn {a} GB trống. Khi hết chỗ, Windows sẽ chậm đi và có thể không cập nhật được."
+    },
+    "uptime": {
+      "title": "Lâu chưa khởi động lại",
+      "text": "Máy đã chạy {a} ngày. Tắt máy có thể không được tính vì Windows giữ lại một phần để mở nhanh hơn, nên hãy chọn Khởi động lại."
+    },
+    "remote": {
+      "title": "Có phần mềm điều khiển từ xa đang chạy",
+      "text": "{a}. Ai có mã kết nối đều có thể điều khiển máy này. Nếu không phải bạn cài hoặc không còn dùng, hãy gỡ đi."
+    },
+    "darkOnClear": {
+      "title": "Chữ đen trên thanh tác vụ trong suốt",
+      "text": "Chữ trên thanh tác vụ đang màu đen, khó đọc trên hình nền tối. Hãy vào Cài đặt, mục Màu sắc và chọn chế độ Windows tối."
+    }
   }
 }

@@ -5,9 +5,13 @@
 //! This decides who is lowered and raised; `src-gpui/src/game_mode.rs` does
 //! it. Parts of Windows, input methods, anti-cheat programs and Argus itself
 //! are never touched, nor is a program while its window is in front: that
-//! may be the game.
+//! may be the game. A program that plays or records sound is left alone as
+//! long as it does: music, a call, a stream.
+//!
+//! It may turn on by itself while a game runs (`Auto`).
 
 use crate::known_programs::in_windows;
+use crate::smoothing::{is_game, is_guarded};
 use argus_core::ProcessRow;
 use argus_core::actions::Priority;
 use serde::{Deserialize, Serialize};
@@ -15,6 +19,12 @@ use std::collections::BTreeSet;
 
 /// The preference holding the programs' names (`Vec<String>`).
 pub const PROGRAMS: &str = "gameMode.programs";
+/// Whether it turns on by itself while a game runs (`bool`, off by default).
+pub const AUTO: &str = "gameMode.auto";
+/// Programs the user says are games (`Vec<String>`).
+pub const GAMES: &str = "gameMode.games";
+/// Programs the user says are none (`Vec<String>`).
+pub const NO_GAMES: &str = "gameMode.noGames";
 /// At most this many programs are kept.
 pub const LIMIT: usize = 100;
 /// What a program is lowered to.
@@ -109,11 +119,13 @@ fn class(base: i32) -> Option<Priority> {
 }
 
 /// What to do so that the processes of `programs` (names in lower case) are
-/// lowered, but for the one whose window is in front (`front`, a pid).
+/// lowered, but for the one whose window is in front (`front`, a pid) and
+/// those `spared` (names in lower case).
 /// `held` are those lowered so far; with game mode off `programs` is empty.
 pub fn plan(
     processes: &[ProcessRow],
     programs: &BTreeSet<String>,
+    spared: &BTreeSet<String>,
     front: Option<u32>,
     held: &[Lowered],
 ) -> Plan {
@@ -122,7 +134,10 @@ pub fn plan(
         .map(|process| process.name.to_lowercase());
     let wanted = |process: &ProcessRow| {
         let name = process.name.to_lowercase();
-        programs.contains(&name) && in_front.as_ref() != Some(&name) && allowed(process)
+        programs.contains(&name)
+            && !spared.contains(&name)
+            && in_front.as_ref() != Some(&name)
+            && allowed(process)
     };
     let mut plan = Plan::default();
     for lowered in held {
@@ -162,9 +177,116 @@ pub fn plan(
     plan
 }
 
+/// Programs in the games' folders, or close to games, that are none.
+const LAUNCHERS: [&str; 26] = [
+    "leagueclient.exe",
+    "leagueclientux.exe",
+    "leagueclientuxrender.exe",
+    "riotclientservices.exe",
+    "riotclientux.exe",
+    "riotclientuxrender.exe",
+    "riot client.exe",
+    "garena.exe",
+    "gxxclient.exe",
+    "battle.net.exe",
+    "battle.net launcher.exe",
+    "ealauncher.exe",
+    "ubisoftconnect.exe",
+    "steam.exe",
+    "steamwebhelper.exe",
+    "wallpaper32.exe",
+    "wallpaper64.exe",
+    "ui32.exe",
+    "webwallpaper32.exe",
+    "soundpad.exe",
+    "vtube studio.exe",
+    "losslessscaling.exe",
+    "crosshairx.exe",
+    "obs64.exe",
+    "vrmonitor.exe",
+    "robloxstudiobeta.exe",
+];
+
+/// Games that run from no folder of games: phones on the computer, mostly.
+const GAMES_BY_NAME: [&str; 8] = [
+    "dnplayer.exe",
+    "ld9boxheadless.exe",
+    "hd-player.exe",
+    "nox.exe",
+    "memu.exe",
+    "minecraft.windows.exe",
+    "gta5.exe",
+    "osu!.exe",
+];
+
+/// What the user says of programs, by name in lower case.
+#[derive(Clone, Debug, Default, PartialEq)]
+pub struct Told {
+    pub games: BTreeSet<String>,
+    pub no_games: BTreeSet<String>,
+}
+
+/// Whether `process` is a game: as the user says, by its name or by its
+/// folder.
+pub fn plays(process: &ProcessRow, told: &Told) -> bool {
+    let name = process.name.to_lowercase();
+    if process.session_id == 0 || process.windows_process {
+        return false;
+    }
+    told.games.contains(&name)
+        || (!told.no_games.contains(&name)
+            && !LAUNCHERS.contains(&name.as_str())
+            && (is_guarded(&name)
+                || GAMES_BY_NAME.contains(&name.as_str())
+                || process.path.as_deref().is_some_and(is_game)))
+}
+
+/// Turns game mode on while a game runs. A game counts from the moment its
+/// window is in front until it ends, so that looking something up meanwhile
+/// changes nothing.
+#[derive(Debug, Default)]
+pub struct Auto {
+    /// The game's pid and birth.
+    game: Option<(u32, i64)>,
+    name: String,
+    /// The user turned game mode off during this game: off until it ends.
+    dismissed: bool,
+}
+
+impl Auto {
+    /// Whether game mode is to be on after this sample.
+    pub fn sample(&mut self, processes: &[ProcessRow], told: &Told, front: Option<u32>) -> bool {
+        let still = self.game.is_some_and(|(pid, birth)| {
+            processes
+                .iter()
+                .any(|p| p.pid == pid && p.create_time.0 == birth)
+        });
+        if !still {
+            *self = Self::default();
+            let begun = processes
+                .iter()
+                .find(|p| Some(p.pid) == front && p.create_time.0 > 0 && plays(p, told));
+            if let Some(game) = begun {
+                self.game = Some((game.pid, game.create_time.0));
+                self.name = game.name.to_string();
+            }
+        }
+        self.game.is_some() && !self.dismissed
+    }
+
+    pub fn dismiss(&mut self) {
+        self.dismissed = self.game.is_some();
+    }
+
+    /// The game that runs, if one does.
+    pub fn game(&self) -> Option<&str> {
+        self.game.map(|_| self.name.as_str())
+    }
+}
+
 #[cfg(test)]
 mod tests {
-    use super::{Lowered, Plan, allowed, confirm, plan};
+    use super::{Auto, Lowered, Plan, Told, allowed, confirm, plan, plays};
     use argus_core::actions::Priority;
     use argus_core::{ProcessBirthMs, ProcessRow};
     use std::collections::BTreeSet;
@@ -203,7 +325,13 @@ mod tests {
             process(4, "chrome.exe", 24),
             process(5, "game.exe", 8),
         ];
-        let plan = plan(&processes, &programs(&["chrome.exe"]), Some(5), &[]);
+        let plan = plan(
+            &processes,
+            &programs(&["chrome.exe"]),
+            &BTreeSet::new(),
+            Some(5),
+            &[],
+        );
         assert_eq!(
             plan.lower,
             [
@@ -218,7 +346,13 @@ mod tests {
     fn the_program_in_front_is_left_alone_and_raised_again() {
         let held = [lowered(1, Priority::Normal)];
         let processes = [process(1, "chrome.exe", 6), process(2, "chrome.exe", 8)];
-        let plan = plan(&processes, &programs(&["chrome.exe"]), Some(2), &held);
+        let plan = plan(
+            &processes,
+            &programs(&["chrome.exe"]),
+            &BTreeSet::new(),
+            Some(2),
+            &held,
+        );
         assert_eq!(plan.raise, held);
         assert!(plan.lower.is_empty());
     }
@@ -241,7 +375,7 @@ mod tests {
             process(3, "c.exe", 4),
         ];
         held[2].seen = true;
-        let plan = plan(&processes, &BTreeSet::new(), None, &held);
+        let plan = plan(&processes, &BTreeSet::new(), &BTreeSet::new(), None, &held);
         assert_eq!(
             plan,
             Plan {
@@ -259,15 +393,24 @@ mod tests {
         let after = [process(1, "a.exe", 6)];
         let on = programs(&["a.exe"]);
         // Still wanted: neither lowered again nor given up.
-        assert_eq!(plan(&before, &on, None, &held), Plan::default());
+        assert_eq!(
+            plan(&before, &on, &BTreeSet::new(), None, &held),
+            Plan::default()
+        );
         // Turned off at once: it goes back all the same.
-        assert_eq!(plan(&before, &BTreeSet::new(), None, &held).raise, held);
+        assert_eq!(
+            plan(&before, &BTreeSet::new(), &BTreeSet::new(), None, &held).raise,
+            held
+        );
         confirm(&mut held, &before);
         assert!(!held[0].seen);
         confirm(&mut held, &after);
         assert!(held[0].seen);
         // Seen lowered and now normal: someone else did that.
-        assert_eq!(plan(&before, &BTreeSet::new(), None, &held).forget, held);
+        assert_eq!(
+            plan(&before, &BTreeSet::new(), &BTreeSet::new(), None, &held).forget,
+            held
+        );
     }
 
     #[test]
@@ -296,5 +439,71 @@ mod tests {
             ..process(1, "a.exe", 8)
         };
         assert!(!allowed(&pending));
+    }
+
+    #[test]
+    fn a_program_that_makes_sound_is_left_alone_and_raised_again() {
+        let held = [lowered(1, Priority::Normal)];
+        let processes = [process(1, "chrome.exe", 6), process(2, "zalo.exe", 8)];
+        let on = programs(&["chrome.exe", "zalo.exe"]);
+        let plan = plan(&processes, &on, &programs(&["chrome.exe"]), None, &held);
+        assert_eq!(plan.raise, held);
+        assert_eq!(plan.lower, [lowered(2, Priority::Normal)]);
+    }
+
+    fn placed(pid: u32, name: &str, path: &str) -> ProcessRow {
+        ProcessRow {
+            path: Some(path.into()),
+            ..process(pid, name, 8)
+        }
+    }
+
+    #[test]
+    fn games_are_games_and_their_launchers_are_not() {
+        let none = Told::default();
+        let riot = |name: &str| placed(1, name, &format!(r"C:\Riot Games\x\{name}"));
+        assert!(plays(&riot("League of Legends.exe"), &none));
+        assert!(!plays(&riot("LeagueClientUx.exe"), &none));
+        assert!(!plays(&riot("RiotClientServices.exe"), &none));
+        let steam = |name: &str| {
+            placed(
+                1,
+                name,
+                &format!(r"E:\SteamLibrary\steamapps\common\x\{name}"),
+            )
+        };
+        assert!(plays(&steam("eldenring.exe"), &none));
+        assert!(!plays(&steam("wallpaper64.exe"), &none));
+        assert!(plays(&process(1, "dnplayer.exe", 8), &none));
+        assert!(!plays(&process(1, "chrome.exe", 8), &none));
+        let told = Told {
+            games: programs(&["mygame.exe"]),
+            no_games: programs(&["tool.exe"]),
+        };
+        assert!(plays(&process(1, "MyGame.exe", 8), &told));
+        assert!(plays(&steam("tool.exe"), &none) && !plays(&steam("tool.exe"), &told));
+    }
+
+    #[test]
+    fn it_turns_on_with_the_game_and_off_when_the_game_ends() {
+        let none = Told::default();
+        let game = placed(7, "x.exe", r"D:\steamapps\common\x\x.exe");
+        let chrome = process(1, "chrome.exe", 8);
+        let both = [chrome.clone(), game];
+        let mut auto = Auto::default();
+        // Loading behind another window: not yet.
+        assert!(!auto.sample(&both, &none, Some(1)));
+        assert!(auto.sample(&both, &none, Some(7)));
+        assert_eq!(auto.game(), Some("x.exe"));
+        // Looking something up does not end it; the game's end does.
+        assert!(auto.sample(&both, &none, Some(1)));
+        assert!(!auto.sample(std::slice::from_ref(&chrome), &none, Some(1)));
+        assert_eq!(auto.game(), None);
+        // Turned off by hand: off for this game, on again for the next.
+        assert!(auto.sample(&both, &none, Some(7)));
+        auto.dismiss();
+        assert!(!auto.sample(&both, &none, Some(7)));
+        assert!(!auto.sample(std::slice::from_ref(&chrome), &none, Some(1)));
+        assert!(auto.sample(&both, &none, Some(7)));
     }
 }

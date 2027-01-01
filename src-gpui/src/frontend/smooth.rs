@@ -3,7 +3,7 @@
 //! settings (`pages/settings/smooth.rs`).
 use super::*;
 use argus_view_logic::smoothing::{
-    CENTRE, LEVEL, LIMIT, Level, Orders, SCROLL, SKIP, TASKBAR, Taskbar,
+    CENTRE, DIM, LEVEL, LIMIT, Level, Orders, RIPPLE, SCROLL, SKIP, TASKBAR, Taskbar,
 };
 
 impl Desktop {
@@ -29,13 +29,20 @@ impl Desktop {
                 .map(|name| name.to_lowercase())
                 .collect(),
             game_runs: false,
-            taskbar: if drawn {
-                Taskbar::of(&self.prefs.get(TASKBAR, String::new()))
-            } else {
-                Taskbar::Own
-            },
+            taskbar: self.taskbar_look(),
             centre: drawn && self.prefs.get(CENTRE, false),
+            dim: self.prefs.get(DIM, false),
+            ripple: self.prefs.get(RIPPLE, false),
         });
+    }
+
+    /// The taskbar's look as chosen, Windows' own where it cannot be changed.
+    pub(in crate::frontend) fn taskbar_look(&self) -> Taskbar {
+        if crate::smooth::taskbar_supported() {
+            Taskbar::of(&self.prefs.get(TASKBAR, String::new()))
+        } else {
+            Taskbar::Own
+        }
     }
 
     /// Leaves the wheel alone in these programs, or with false smooths it

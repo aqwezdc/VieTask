@@ -10,7 +10,8 @@
     "ai": "AI access",
     "rules": "Rules",
     "update": "Updates",
-    "transfer": "Import and export"
+    "transfer": "Import and export",
+    "health": "Check this computer"
   },
   "toggle": {
     "on": "On",
@@ -1006,12 +1007,16 @@
   },
   "game": {
     "title": "Game mode",
-    "desc": "While on, the apps below get less CPU priority so the game comes first. Turned off, or when VieTask exits, they go back to normal. It is always off when VieTask starts.",
+    "desc": "While on, the apps below get less CPU priority so the game comes first. Turned off, or when VieTask exits, they go back to normal.",
     "none": "No apps chosen yet. Choose one below, or right-click a process and pick “Lower in game mode”.",
     "list": "Lowered in game mode (click to remove):",
     "offers": "Running now, usually not needed while playing (click to add):",
     "add": "Add {name}",
-    "remove": "Remove {name}"
+    "remove": "Remove {name}",
+    "auto": {
+      "title": "Turn game mode on by itself",
+      "desc": "On when a game comes to the front, off when it ends. Apps that play sound or use the microphone (music, calls) are left alone. If a game is not recognized, right-click it on the Processes page and pick “This is a game”."
+    }
   },
   "smooth": {
     "scroll": {
@@ -1030,16 +1035,81 @@
     },
     "taskbar": {
       "title": "Taskbar background",
-      "desc": "Lets the wallpaper show through the taskbar. It goes back to normal when VieTask exits.",
+      "desc": "Lets the wallpaper show through the taskbar, or has its colour change slowly. It goes back to normal when VieTask exits.",
       "own": "Windows’ own",
       "clear": "Clear",
-      "glass": "Frosted"
+      "glass": "Frosted",
+      "colors": "Shifting colour"
     },
     "centre": {
       "title": "App icons in the middle of the taskbar",
       "desc": "The Start button stays on the left. The icons go back when VieTask exits."
     },
     "only10": "Only for Windows 10.",
-    "failed": "The smoothing part stopped unexpectedly and the taskbar was put back. Turn a setting off and on to try again."
+    "failed": "The smoothing part stopped unexpectedly and the taskbar was put back. Turn a setting off and on to try again.",
+    "dim": {
+      "title": "Frosted under a maximized window",
+      "desc": "The taskbar turns frosted while a window fills the screen, so that its text stays readable."
+    },
+    "ripple": {
+      "title": "Ripple on click",
+      "desc": "A ring spreads from where you click. Off by itself in games and full-screen apps."
+    }
+  },
+  "health": {
+    "title": "Check this computer",
+    "desc": "Looks for settings that commonly slow a computer down or leave it unsafe. It only reads; nothing is changed or sent.",
+    "check": "Check now",
+    "running": "Checking…",
+    "fine": "Nothing to improve was found.",
+    "found": {
+      "one": "{count} thing to look at, below.",
+      "other": "{count} things to look at, below."
+    },
+    "open": "Open in Windows",
+    "wrongCard": {
+      "title": "The screen is on the weaker graphics card",
+      "text": "The screen uses {a} while {b} has no screen. Turn the computer off and move the cable to the graphics card's own port, usually below the USB ports."
+    },
+    "rate": {
+      "title": "The screen can refresh faster",
+      "text": "It runs at {a} Hz and offers {b} Hz at this resolution. Choose the higher rate in the advanced display settings."
+    },
+    "memorySpeed": {
+      "title": "The memory runs below its speed",
+      "text": "It runs at {a} MT/s and is made for {b} MT/s. XMP or EXPO in the BIOS may raise it. The processor or mainboard may also be the limit; turn it off again if the computer becomes unstable."
+    },
+    "oneModule": {
+      "title": "Only one memory module",
+      "text": "There is a free slot. Two equal modules are faster than one, most of all without a separate graphics card."
+    },
+    "updatesOff": {
+      "title": "Automatic Windows updates are off",
+      "text": "A policy or a program turned them off, so security fixes do not arrive by themselves. Check for updates by hand, or turn them on again."
+    },
+    "oldWindows": {
+      "title": "This Windows 10 gets no more security fixes",
+      "text": "It is at version {a}; free support ended in October 2025. Windows Update shows whether you can sign up for longer updates or move to Windows 11."
+    },
+    "noAntivirus": {
+      "title": "Virus protection is off",
+      "text": "Windows reports that no antivirus is on or up to date. Turn it on in Windows Security."
+    },
+    "driveFull": {
+      "title": "The Windows drive is nearly full",
+      "text": "{a} GB are left. Windows slows down and updates may fail when it runs out."
+    },
+    "uptime": {
+      "title": "Not restarted for a while",
+      "text": "It has been on for {a} days. Shutting down may not count, as Windows keeps part of itself for a faster start: choose Restart."
+    },
+    "remote": {
+      "title": "A remote control program is running",
+      "text": "{a}. Others can control this computer through it if they have its code. Remove it if you did not install it or no longer need it."
+    },
+    "darkOnClear": {
+      "title": "Black text on a clear taskbar",
+      "text": "Windows writes in black on the taskbar, which is hard to read on a dark wallpaper. Choose the dark Windows mode in Settings, Colors."
+    }
   }
 }

@@ -33,7 +33,7 @@
     "moved": {
       "title": "Khay hệ thống và các khung",
       "desc": "Biểu tượng khay, bảng nhanh, cách xử lý khi đóng cửa sổ, trang được mở lại và tốc độ làm mới khi nằm trong khay.",
-      "open": "Mở trang Khung theo dõi"
+      "open": "Mở trang Theo dõi"
     },
     "show": {
       "title": "Hiện biểu tượng khay",
@@ -45,7 +45,7 @@
       "title": "Ẩn biểu tượng khay?",
       "confirm": "Ẩn biểu tượng",
       "body": "Sau khi ẩn, hãy chạy lại VieTask để mở cửa sổ. Việc lấy số liệu nền và quy tắc vẫn chạy như thường.",
-      "toast": "Đã ẩn biểu tượng khay. Bạn có thể hiện lại bất cứ lúc nào ở trang Khung theo dõi."
+      "toast": "Đã ẩn biểu tượng khay. Bạn có thể hiện lại bất cứ lúc nào ở trang Theo dõi."
     },
     "closeQuit": {
       "title": "Thoát VieTask?",

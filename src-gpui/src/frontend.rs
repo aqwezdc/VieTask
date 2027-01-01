@@ -216,6 +216,8 @@ pub(in crate::frontend) enum FrontendAction {
     /// Adds these executable names to game mode's programs, or with false
     /// removes them.
     GameProgram(Vec<String>, bool),
+    /// Takes this executable name for a game, or for none.
+    GameTold(String, bool),
     /// Leaves the wheel alone in these programs, or with false smooths it
     /// there again (`smooth`).
     SmoothSkip(Vec<String>, bool),
@@ -421,6 +423,8 @@ struct Desktop {
     /// The graphics adapters listed again in the background as Settings and
     /// its rendering GPU list open (`read_graphics_adapters`).
     adapter_listing: pages::AdapterListing,
+    /// What "Check this computer" found (`pages/settings/health.rs`).
+    health: pages::HealthCheck,
     next_request: u64,
     interval: u64,
     paused: bool,
@@ -604,6 +608,7 @@ impl Desktop {
             settings_queue: Default::default(),
             quit_asked: None,
             adapter_listing: Default::default(),
+            health: Default::default(),
             next_request: 0,
             interval,
             paused: false,
@@ -1131,6 +1136,9 @@ pub(crate) fn run(
                 // The rows carry the counters of the saved columns from the start.
                 view.read(cx).sync_extra_counters();
                 view.read(cx).apply_smoothing();
+                if view.read(cx).game_auto() {
+                    view.read(cx).apply_game_mode();
+                }
                 // Apply platform integration after the component root is constructed.
                 window.defer(cx, move |window, cx| {
                     crate::platform::attach_window(&host, &options, window, cx);

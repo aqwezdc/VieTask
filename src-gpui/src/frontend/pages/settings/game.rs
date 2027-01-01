@@ -88,8 +88,38 @@ impl Desktop {
         SectionCard::new(element, terms)
     }
 
+    /// The switch that turns it on by itself while a game runs.
+    pub(super) fn game_auto_setting(
+        &self,
+        window: &mut Window,
+        cx: &mut Context<Self>,
+    ) -> SectionCard {
+        let title = label("settings.game.auto.title");
+        let desc = label("settings.game.auto.desc");
+        let switch = self.toggle(
+            game_mode::AUTO,
+            title.clone(),
+            self.game_auto(),
+            false,
+            |this, on, _, cx| this.set_game_auto(on, cx),
+            window,
+            cx,
+        );
+        SectionCard::new(
+            self.setting(
+                "gameAuto",
+                self.glyph("PlayIcon"),
+                title.clone(),
+                Some(desc.clone().into_any_element()),
+                None,
+                vec![switch],
+            ),
+            [title, desc],
+        )
+    }
+
     /// Running programs that usually need not run beside a game, by name.
-    fn game_offers(&self, programs: &[String]) -> Vec<String> {
+    pub(in crate::frontend) fn game_offers(&self, programs: &[String]) -> Vec<String> {
         let Some(snapshot) = self.snapshot.as_ref() else {
             return Vec::new();
         };

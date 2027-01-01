@@ -761,7 +761,11 @@
       "other": "{count} tiến trình không cho phép thay đổi."
     },
     "addProcess": "Giảm ưu tiên khi chơi game",
-    "removeProcess": "Không giảm ưu tiên khi chơi game"
+    "removeProcess": "Không giảm ưu tiên khi chơi game",
+    "playing": "Tự bật vì {name} đang chạy.",
+    "spared": "Chừa ra vì đang có tiếng hoặc dùng mic: {names}.",
+    "isGame": "Đây là game",
+    "noGame": "Đây không phải game"
   },
   "smooth": {
     "skip": "Không cuộn mượt ở app này",

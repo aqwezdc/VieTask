@@ -1,5 +1,5 @@
-//! Smoothing Windows (VieTask): a gliding mouse wheel, a clear taskbar and
-//! its buttons in the middle (`argus_view_logic::smoothing`). All off until
+//! Smoothing Windows (VieTask): a gliding mouse wheel, a ring at each click,
+//! a clear or coloured taskbar and its buttons in the middle (`argus_view_logic::smoothing`). All off until
 //! the user turns them on.
 //!
 //! The work is done by this program started once more with `--smooth`
@@ -9,6 +9,7 @@
 //! the one to end, this process puts the taskbar back, and a file tells the
 //! next start to, should both be gone at once.
 mod helper;
+mod ripple;
 mod taskbar;
 mod wheel;
 
@@ -24,7 +25,7 @@ use std::sync::mpsc::{Receiver, RecvTimeoutError, Sender, channel};
 use std::time::{Duration, Instant};
 
 pub use helper::run_mode;
-pub use taskbar::supported as taskbar_supported;
+pub use taskbar::{light as dark_text, supported as taskbar_supported};
 
 /// The argument that makes this program the helper.
 const ARGUMENT: &str = "--smooth";

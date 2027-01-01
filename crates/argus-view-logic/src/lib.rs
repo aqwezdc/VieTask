@@ -23,6 +23,7 @@ pub mod fonts;
 pub mod game_mode;
 pub mod gpu_usage;
 pub mod hardware_report;
+pub mod health;
 pub mod heat;
 pub mod held_order;
 pub mod history_series;

@@ -13,7 +13,7 @@ pub(super) use about::UpdateCheck;
 use argus_view_logic::fonts::FontRole;
 pub(super) use details::{cpu_time, date_time};
 use gpui_kit::component::ActiveTheme;
-pub(super) use settings::{AdapterListing, FontTarget, PluginPanel, monitor_family};
+pub(super) use settings::{AdapterListing, FontTarget, HealthCheck, PluginPanel, monitor_family};
 impl Desktop {
     pub(in crate::frontend) fn page_content(
         &mut self,
@@ -584,10 +584,16 @@ impl Desktop {
                 cx.notify();
                 return;
             }
+            argus_view_logic::game_mode::AUTO => {
+                self.set_game_auto(value.as_bool().unwrap_or(false), cx);
+                return;
+            }
             argus_view_logic::smoothing::SCROLL
             | argus_view_logic::smoothing::LEVEL
             | argus_view_logic::smoothing::TASKBAR
-            | argus_view_logic::smoothing::CENTRE => {
+            | argus_view_logic::smoothing::CENTRE
+            | argus_view_logic::smoothing::DIM
+            | argus_view_logic::smoothing::RIPPLE => {
                 self.prefs.set(key, value);
                 self.apply_smoothing();
                 cx.notify();

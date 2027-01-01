@@ -1,7 +1,7 @@
 //! The smoothing process (`argus.exe --smooth`): takes its orders from its
 //! standard input, and ends when that closes.
-use super::{ARGUMENT, held, taskbar, wheel};
-use argus_view_logic::smoothing::{Orders, is_game, may_play};
+use super::{ARGUMENT, held, ripple, taskbar, wheel};
+use argus_view_logic::smoothing::{Orders, Taskbar, is_game, may_play};
 use std::io::BufRead;
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::{Arc, Mutex};
@@ -19,6 +19,8 @@ use windows::Win32::UI::WindowsAndMessaging::{
 
 /// How often the front window and the taskbar are looked at.
 const TICK: Duration = Duration::from_millis(200);
+/// The same while the taskbar's colour goes round.
+const COLOR_TICK: Duration = Duration::from_millis(66);
 
 pub fn run_mode() -> Option<i32> {
     if !std::env::args().skip(1).any(|arg| arg == ARGUMENT) {
@@ -30,6 +32,7 @@ pub fn run_mode() -> Option<i32> {
     let orders = Arc::new(Mutex::new(Orders::default()));
     let quit = Arc::new(AtomicBool::new(false));
     wheel::start();
+    ripple::start();
     let watcher = std::thread::spawn({
         let (orders, quit) = (orders.clone(), quit.clone());
         move || watch(&orders, &quit)
@@ -38,7 +41,7 @@ pub fn run_mode() -> Option<i32> {
         let Ok(line) = line else { break };
         // A line this version does not know changes nothing.
         if let Ok(new) = serde_json::from_str::<Orders>(&line) {
-            wheel::choose(new.scroll, new.skip.clone());
+            wheel::choose(new.scroll, new.skip.clone(), new.ripple);
             *held(&orders) = new;
             watcher.thread().unpark();
         }
@@ -53,9 +56,16 @@ fn watch(orders: &Mutex<Orders>, quit: &AtomicBool) {
     let mut bar = taskbar::Keeper::new();
     while !quit.load(Ordering::Acquire) {
         let now = held(orders).clone();
-        wheel::listen(now.scroll.is_some() && !now.game_runs && !playing());
-        bar.keep(now.taskbar, now.centre);
-        std::thread::park_timeout(TICK);
+        let plays = now.game_runs || playing();
+        wheel::listen((now.scroll.is_some() || now.ripple) && !plays);
+        // In a game the colour stands still: every change has the desktop
+        // drawn anew.
+        bar.keep(&now, plays);
+        std::thread::park_timeout(if now.taskbar == Taskbar::Colors && !plays {
+            COLOR_TICK
+        } else {
+            TICK
+        });
     }
     bar.end();
 }

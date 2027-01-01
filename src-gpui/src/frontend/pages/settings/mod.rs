@@ -17,6 +17,7 @@ mod cards;
 mod data;
 mod fonts;
 mod game;
+mod health;
 mod hotkey;
 mod language;
 mod name_marks;
@@ -33,15 +34,17 @@ pub(in crate::frontend) use fonts::{FontTarget, monitor_family};
 
 pub(in crate::frontend) use animation::AdapterListing;
 pub(in crate::frontend) use cards::BODY_INDENT;
+pub(in crate::frontend) use health::HealthCheck;
 pub(in crate::frontend) use plugins::PluginPanel;
 
-pub(super) const SECTIONS: [&str; 10] = [
+pub(super) const SECTIONS: [&str; 11] = [
     "language",
     "startup",
     "hotkey",
     "privilege",
     "motion",
     "smooth",
+    "health",
     "data",
     "ai",
     "rules",
@@ -57,6 +60,7 @@ fn section_icon(section: &str) -> &'static str {
         "privilege" => "ShieldIcon",
         "motion" => "SparkleIcon",
         "smooth" => "SmoothIcon",
+        "health" => "PulseIcon",
         "data" => "HistoryIcon",
         "ai" => "BotIcon",
         "rules" => "RulesIcon",
@@ -596,11 +600,13 @@ impl Desktop {
                 );
             }
             "smooth" => self.smooth_cards(&mut cards, window, cx),
+            "health" => self.health_cards(&mut cards, cx),
             "data" => self.data_cards(&mut cards, window, cx),
             "ai" => self.ai_cards(&mut cards, window, cx),
             "rules" => {
                 cards.push(self.rules_setting(cx));
                 cards.push(self.game_setting(window, cx));
+                cards.push(self.game_auto_setting(window, cx));
             }
             "update" => self.update_cards(&mut cards, window, cx),
             "transfer" => self.transfer_cards(&mut cards, cx),

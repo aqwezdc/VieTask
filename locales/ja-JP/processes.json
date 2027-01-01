@@ -751,7 +751,11 @@
       "other": "{count} processes did not allow it."
     },
     "addProcess": "Lower in game mode",
-    "removeProcess": "Do not lower in game mode"
+    "removeProcess": "Do not lower in game mode",
+    "playing": "Turned on by {name}.",
+    "spared": "Left alone for their sound: {names}.",
+    "isGame": "This is a game",
+    "noGame": "This is not a game"
   },
   "smooth": {
     "skip": "Do not smooth its wheel",

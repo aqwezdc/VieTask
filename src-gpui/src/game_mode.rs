@@ -4,27 +4,61 @@
 //! A thread of its own does the work, woken by the samples the list already
 //! takes, so that nothing is asked of Windows on the UI thread. What was
 //! lowered is written to a file before it is, and the file is removed once
-//! all is undone: a start that finds one undoes it. Game mode itself is
-//! never on at start.
+//! all is undone: a start that finds one undoes it. Turned on by hand it is
+//! never on at start; chosen so, it turns on by itself while a game runs.
+//!
+//! Programs that play or record sound are left alone, and for `QUIET` after:
+//! between two songs nothing changes.
 use crate::commands;
 use crate::native_runtime::HostServices;
+use crate::sounds;
 use argus_core::collector::Snapshot;
-use argus_view_logic::game_mode::{LOWERED, Lowered, confirm, plan};
-use std::collections::{BTreeSet, HashSet};
+use argus_view_logic::game_mode::{Auto, LOWERED, Lowered, Told, confirm, plan};
+use std::collections::{BTreeSet, HashMap, HashSet};
 use std::path::{Path, PathBuf};
-use std::sync::atomic::{AtomicBool, AtomicUsize, Ordering};
+use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::mpsc::{Receiver, Sender, channel};
 use std::sync::{Arc, Mutex};
-use std::time::Duration;
+use std::time::{Duration, Instant};
 
 /// In the application's local data folder.
 const FILE: &str = "game-mode.json";
 /// How long an exit waits for the priorities to go back.
 const EXIT_WAIT: Duration = Duration::from_secs(3);
 
+/// How long a program that fell silent is still left alone.
+const QUIET: Duration = Duration::from_secs(45);
+
+/// What the user chose, with the names in lower case.
+#[derive(Clone, Default)]
+pub struct Choice {
+    /// Turned on by hand.
+    pub on: bool,
+    /// To turn on by itself while a game runs.
+    pub auto: bool,
+    /// The programs to lower.
+    pub programs: BTreeSet<String>,
+    /// What the user says is a game, and what is none.
+    pub told: Told,
+}
+
+/// What game mode does now, for the interface.
+#[derive(Clone, Default)]
+pub struct Status {
+    pub lowered: usize,
+    pub refused: usize,
+    /// The game that turned it on.
+    pub game: Option<String>,
+    /// Programs left alone for the sound they make.
+    pub spared: Vec<String>,
+}
+
 enum Message {
-    /// The programs to keep lowered, in lower case; none with game mode off.
-    Programs(BTreeSet<String>),
+    /// `dismiss`: the user turned it off while a game had it on.
+    Choice {
+        choice: Choice,
+        dismiss: bool,
+    },
     Sample(Arc<Snapshot>),
     Finish(Sender<()>),
 }
@@ -33,8 +67,8 @@ static WORKER: Mutex<Option<Sender<Message>>> = Mutex::new(None);
 static ON: AtomicBool = AtomicBool::new(false);
 /// Whether the thread wants the samples: on, or with something to undo.
 static LISTENING: AtomicBool = AtomicBool::new(false);
-static LOWERED_COUNT: AtomicUsize = AtomicUsize::new(0);
-static REFUSED_COUNT: AtomicUsize = AtomicUsize::new(0);
+static BY_HAND: AtomicBool = AtomicBool::new(false);
+static STATUS: Mutex<Option<Status>> = Mutex::new(None);
 
 /// Starts the thread, and undoes what a session that was cut short left.
 /// Only the instance that owns `local_data` calls this.
@@ -55,7 +89,9 @@ pub fn install(host: &HostServices, local_data: &Path) {
         held,
         refused: HashSet::new(),
         left: HashSet::new(),
-        programs: BTreeSet::new(),
+        choice: Choice::default(),
+        auto: Auto::default(),
+        sounded: HashMap::new(),
         latest: None,
     };
     match std::thread::Builder::new()
@@ -71,25 +107,27 @@ pub fn on() -> bool {
     ON.load(Ordering::Acquire)
 }
 
-/// How many processes are lowered now, and how many did not allow it.
-pub fn counts() -> (usize, usize) {
-    (
-        LOWERED_COUNT.load(Ordering::Acquire),
-        REFUSED_COUNT.load(Ordering::Acquire),
-    )
+/// Whether the user turned it on by hand.
+pub fn by_hand() -> bool {
+    BY_HAND.load(Ordering::Acquire)
 }
 
-/// Turns game mode on or off, or takes up a changed list; `latest` lets it
-/// act at once rather than with the next sample.
-pub fn set(on: bool, programs: &[String], latest: Option<Arc<Snapshot>>) {
-    ON.store(on, Ordering::Release);
+/// What it does now; None before it did anything.
+pub fn status() -> Option<Status> {
+    STATUS.lock().unwrap().clone()
+}
+
+/// Takes up what the user chose; `latest` lets it act at once rather than
+/// with the next sample. `dismiss` turns it off for the game that runs.
+pub fn set(choice: Choice, dismiss: bool, latest: Option<Arc<Snapshot>>) {
+    BY_HAND.store(choice.on, Ordering::Release);
+    // Shown at once; the thread corrects it if a game keeps it on.
+    ON.store(
+        choice.on || (on() && choice.auto && !dismiss),
+        Ordering::Release,
+    );
     LISTENING.store(true, Ordering::Release);
-    let programs = if on {
-        programs.iter().map(|name| name.to_lowercase()).collect()
-    } else {
-        BTreeSet::new()
-    };
-    send(Message::Programs(programs));
+    send(Message::Choice { choice, dismiss });
     if let Some(latest) = latest {
         send(Message::Sample(latest));
     }
@@ -130,7 +168,10 @@ struct Worker {
     /// Processes given another priority after they were lowered: that choice
     /// stands until game mode is set again.
     left: HashSet<(u32, i64)>,
-    programs: BTreeSet<String>,
+    choice: Choice,
+    auto: Auto,
+    /// When each program (by name, in lower case) last made a sound.
+    sounded: HashMap<String, Instant>,
     latest: Option<Arc<Snapshot>>,
 }
 
@@ -138,8 +179,11 @@ impl Worker {
     fn run(mut self, receiver: &Receiver<Message>) {
         while let Ok(message) = receiver.recv() {
             match message {
-                Message::Programs(programs) => {
-                    self.programs = programs;
+                Message::Choice { choice, dismiss } => {
+                    self.choice = choice;
+                    if dismiss {
+                        self.auto.dismiss();
+                    }
                     self.refused.clear();
                     self.left.clear();
                 }
@@ -148,7 +192,7 @@ impl Worker {
                     self.apply();
                 }
                 Message::Finish(done) => {
-                    self.programs.clear();
+                    self.choice = Choice::default();
                     self.latest = self.host.latest().0.read().unwrap().clone();
                     self.apply();
                     let _ = done.send(());
@@ -164,19 +208,38 @@ impl Worker {
         let Some(snapshot) = latest.filter(|latest| !latest.processes.is_empty()) else {
             // An exit before the first sample: the record is all there is to
             // go by. Each process is named by its birth, too.
-            if self.programs.is_empty() {
+            if !self.choice.on && !self.choice.auto {
                 self.raise(&self.held.clone());
                 self.settled();
             }
             return;
         };
         confirm(&mut self.held, &snapshot.processes);
-        let mut plan = plan(
-            &snapshot.processes,
-            &self.programs,
-            foreground(),
-            &self.held,
-        );
+        let front = foreground();
+        let plays = if self.choice.auto {
+            self.auto
+                .sample(&snapshot.processes, &self.choice.told, front)
+        } else {
+            self.auto = Auto::default();
+            false
+        };
+        let on = self.choice.on || plays;
+        ON.store(on, Ordering::Release);
+        let none = BTreeSet::new();
+        let programs = if on { &self.choice.programs } else { &none };
+        let mut spared = if programs.is_empty() {
+            self.sounded.clear();
+            BTreeSet::new()
+        } else {
+            sounded_lately(&mut self.sounded, &snapshot)
+        };
+        spared.retain(|name| programs.contains(name));
+        let told: Vec<String> = spared.iter().cloned().collect();
+        // The game itself, should it be among the programs.
+        if let Some(game) = self.auto.game() {
+            spared.insert(game.to_lowercase());
+        }
+        let mut plan = plan(&snapshot.processes, programs, &spared, front, &self.held);
         plan.lower.retain(|lowered| {
             let process = (lowered.pid, lowered.create_time);
             !self.refused.contains(&process) && !self.left.contains(&process)
@@ -205,6 +268,12 @@ impl Worker {
         if !(plan.lower.is_empty() && plan.raise.is_empty() && plan.forget.is_empty()) {
             write(&self.file, &self.held);
         }
+        *STATUS.lock().unwrap() = Some(Status {
+            lowered: self.held.len(),
+            refused: self.refused.len(),
+            game: plays.then(|| self.auto.game().unwrap_or_default().to_owned()),
+            spared: told,
+        });
         self.settled();
     }
 
@@ -225,17 +294,28 @@ impl Worker {
     }
 
     fn settled(&self) {
-        LOWERED_COUNT.store(self.held.len(), Ordering::Release);
-        REFUSED_COUNT.store(self.refused.len(), Ordering::Release);
-        // Turned on meanwhile, `set` has asked for samples itself; its
-        // message is still to come.
-        if self.programs.is_empty() && self.held.is_empty() && !on() {
+        // Chosen meanwhile, `set` has asked for samples itself; its message
+        // is still to come.
+        if !self.choice.on && !self.choice.auto && self.held.is_empty() && !on() {
             LISTENING.store(false, Ordering::Release);
             if on() {
                 LISTENING.store(true, Ordering::Release);
             }
         }
     }
+}
+
+/// The programs that make or take sound now, or did until just now.
+fn sounded_lately(sounded: &mut HashMap<String, Instant>, snapshot: &Snapshot) -> BTreeSet<String> {
+    let now = Instant::now();
+    let pids = sounds::active();
+    for process in &snapshot.processes {
+        if pids.contains(&process.pid) {
+            sounded.insert(process.name.to_lowercase(), now);
+        }
+    }
+    sounded.retain(|_, at| now - *at < QUIET);
+    sounded.keys().cloned().collect()
 }
 
 /// The process whose window is in front.
@@ -280,12 +360,12 @@ fn write(file: &Path, held: &[Lowered]) -> bool {
 
 #[cfg(test)]
 mod tests {
-    use super::{Message, Worker, read, write};
+    use super::{Choice, Message, Worker, read, write};
     use crate::native_runtime::Host;
     use argus_core::actions::Priority;
     use argus_core::{ProcessBirthMs, ProcessRow, Snapshot};
-    use argus_view_logic::game_mode::Lowered;
-    use std::collections::{BTreeSet, HashSet};
+    use argus_view_logic::game_mode::{Auto, Lowered};
+    use std::collections::{HashMap, HashSet};
     use std::os::windows::io::AsRawHandle;
     use std::os::windows::process::CommandExt;
     use std::process::{Child, Command, Stdio};
@@ -389,10 +469,19 @@ mod tests {
             held,
             refused: HashSet::new(),
             left: HashSet::new(),
-            programs: BTreeSet::new(),
+            choice: Choice::default(),
+            auto: Auto::default(),
+            sounded: HashMap::new(),
             latest: None,
         };
-        let on = || Message::Programs(BTreeSet::from(["vietask-thu.exe".to_owned()]));
+        let on = || Message::Choice {
+            choice: Choice {
+                on: true,
+                programs: ["vietask-thu.exe".to_owned()].into(),
+                ..Choice::default()
+            },
+            dismiss: false,
+        };
         let run = |worker: Worker, messages: Vec<Message>| {
             let (sender, receiver) = channel();
             for message in messages {

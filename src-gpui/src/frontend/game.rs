@@ -3,7 +3,9 @@
 //! list's card is in the settings (`pages/settings/game.rs`).
 use super::layout::anchor_probe;
 use super::*;
-use argus_view_logic::game_mode::{LIMIT, PROGRAMS, allowed, allowed_name};
+use argus_view_logic::game_mode::{
+    AUTO, GAMES, LIMIT, NO_GAMES, PROGRAMS, Told, allowed, allowed_name, plays,
+};
 
 /// The button's anchor; tests reach it there (`clickAnchor`).
 const GAME: &str = "toolbar-game";
@@ -30,8 +32,91 @@ impl Desktop {
             cx.notify();
             return;
         }
-        crate::game_mode::set(on, &programs, self.snapshot.clone());
+        crate::game_mode::set(self.game_choice(on), !on, self.snapshot.clone());
         cx.notify();
+    }
+
+    fn game_choice(&self, on: bool) -> crate::game_mode::Choice {
+        crate::game_mode::Choice {
+            on,
+            auto: self.game_auto(),
+            programs: lower(self.game_programs()),
+            told: self.games_told(),
+        }
+    }
+
+    pub(in crate::frontend) fn game_auto(&self) -> bool {
+        self.prefs.get(AUTO, false)
+    }
+
+    /// Takes up a change to the choices: what was turned on by hand stays.
+    pub(in crate::frontend) fn apply_game_mode(&self) {
+        let on = crate::game_mode::by_hand() && !self.game_programs().is_empty();
+        crate::game_mode::set(self.game_choice(on), false, self.snapshot.clone());
+    }
+
+    /// Has it turn on by itself while a game runs, or no longer. Without any
+    /// program to lower, the running ones it would offer are taken: they are
+    /// listed above the switch and can be removed there.
+    pub(in crate::frontend) fn set_game_auto(&mut self, on: bool, cx: &mut Context<Self>) {
+        if on && self.game_programs().is_empty() {
+            let offers = self.game_offers(&[]);
+            self.set_game_programs(&offers, true, cx);
+        }
+        self.prefs.set(AUTO, on);
+        self.apply_game_mode();
+        cx.notify();
+    }
+
+    fn games_told(&self) -> Told {
+        Told {
+            games: lower(self.prefs.get(GAMES, Vec::new())),
+            no_games: lower(self.prefs.get(NO_GAMES, Vec::new())),
+        }
+    }
+
+    /// Takes `name` for a game, or for none.
+    pub(in crate::frontend) fn set_game_told(
+        &mut self,
+        name: &str,
+        game: bool,
+        cx: &mut Context<Self>,
+    ) {
+        for (key, has) in [(GAMES, game), (NO_GAMES, !game)] {
+            let mut names: Vec<String> = self.prefs.get(key, Vec::new());
+            names.retain(|had| !had.eq_ignore_ascii_case(name));
+            if has && names.len() < LIMIT {
+                names.push(name.to_owned());
+            }
+            self.prefs.set(key, &names);
+        }
+        self.apply_game_mode();
+        cx.notify();
+    }
+
+    /// A process row's menu item while game mode turns on by itself: whether
+    /// the program is a game.
+    pub(in crate::frontend) fn game_told_menu_item(
+        &self,
+        members: &[&argus_core::ProcessRow],
+    ) -> Option<MenuItem> {
+        let [process] = members else { return None };
+        if !self.game_auto() || process.session_id == 0 || process.windows_process {
+            return None;
+        }
+        let game = plays(process, &self.games_told());
+        let text = if game {
+            "processes.game.noGame"
+        } else {
+            "processes.game.isGame"
+        };
+        Some(
+            MenuItem::new(
+                label(text),
+                FrontendAction::GameTold(process.name.to_string(), !game),
+            )
+            .icon("PlayIcon"),
+        )
     }
 
     /// Adds `names` to the programs, or with false removes them; a change
@@ -52,9 +137,9 @@ impl Desktop {
             }
         }
         self.prefs.set(PROGRAMS, &programs);
-        if crate::game_mode::on() {
-            // The last program removed: nothing is left to do.
-            crate::game_mode::set(!programs.is_empty(), &programs, self.snapshot.clone());
+        // The last program removed: nothing is left to do.
+        if crate::game_mode::on() || self.game_auto() {
+            self.apply_game_mode();
         }
         cx.notify();
     }
@@ -64,16 +149,22 @@ impl Desktop {
         if !crate::game_mode::on() {
             return label("processes.game.off");
         }
-        let (lowered, refused) = crate::game_mode::counts();
-        let status = tr!("processes.game.active", count = lowered);
-        if refused == 0 {
-            status
-        } else {
-            format!(
-                "{status} {}",
-                tr!("processes.game.refused", count = refused)
-            )
+        let now = crate::game_mode::status().unwrap_or_default();
+        let mut status = tr!("processes.game.active", count = now.lowered);
+        let mut add = |more: String| {
+            status.push(' ');
+            status.push_str(&more);
+        };
+        if let Some(game) = now.game {
+            add(tr!("processes.game.playing", name = game));
         }
+        if !now.spared.is_empty() {
+            add(tr!("processes.game.spared", names = now.spared.join(", ")));
+        }
+        if now.refused > 0 {
+            add(tr!("processes.game.refused", count = now.refused));
+        }
+        status
     }
 
     /// The button in the process page's bar, lit while game mode is on.
@@ -145,4 +236,8 @@ impl Desktop {
         };
         Some(item.icon("GameIcon"))
     }
+}
+
+fn lower(names: Vec<String>) -> std::collections::BTreeSet<String> {
+    names.iter().map(|name| name.to_lowercase()).collect()
 }

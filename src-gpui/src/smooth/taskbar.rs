@@ -5,9 +5,11 @@
 //! the list of buttons (`MSTaskListWClass`) is moved within its own place.
 //! Explorer draws both anew now and then, so they are looked at again and
 //! again. Windows 11 draws its taskbar in another way: there nothing is done.
-use argus_view_logic::smoothing::{Taskbar, centred};
+use argus_view_logic::smoothing::{Orders, Taskbar, centred, round_color};
 use std::time::{Duration, Instant};
 use windows::Win32::Foundation::{HWND, LPARAM, RECT, WPARAM};
+use windows::Win32::Graphics::Dwm::{DWMWA_CLOAKED, DwmGetWindowAttribute};
+use windows::Win32::Graphics::Gdi::{MONITOR_DEFAULTTONEAREST, MonitorFromWindow};
 use windows::Win32::System::Com::{
     CLSCTX_INPROC_SERVER, COINIT_MULTITHREADED, CoCreateInstance, CoInitializeEx,
 };
@@ -18,16 +20,17 @@ use windows::Win32::UI::Accessibility::{
     TreeScope_Children, UIA_BoundingRectanglePropertyId,
 };
 use windows::Win32::UI::WindowsAndMessaging::{
-    FindWindowExW, FindWindowW, GetClassNameW, GetForegroundWindow, GetWindowRect,
-    SMTO_ABORTIFHUNG, SWP_ASYNCWINDOWPOS, SWP_NOACTIVATE, SWP_NOSENDCHANGING, SWP_NOSIZE,
-    SWP_NOZORDER, SendMessageTimeoutW, SetWindowPos, WM_DWMCOMPOSITIONCHANGED,
+    EnumWindows, FindWindowExW, FindWindowW, GetClassNameW, GetForegroundWindow, GetWindowRect,
+    IsIconic, IsWindowVisible, IsZoomed, SMTO_ABORTIFHUNG, SWP_ASYNCWINDOWPOS, SWP_NOACTIVATE,
+    SWP_NOSENDCHANGING, SWP_NOSIZE, SWP_NOZORDER, SendMessageTimeoutW, SetWindowPos,
+    WM_DWMCOMPOSITIONCHANGED,
 };
 use windows::core::{BOOL, PCWSTR, s, w};
 
 /// How often the buttons are measured while nothing seems to happen.
 const MEASURE: Duration = Duration::from_millis(600);
 /// How long the buttons take to slide to a new place.
-const SLIDE: Duration = Duration::from_millis(160);
+const SLIDE: Duration = Duration::from_millis(280);
 
 /// Whether this Windows draws its taskbar the way this knows.
 pub fn supported() -> bool {
@@ -133,7 +136,7 @@ fn paint(bar: HWND, state: u32, color: u32) {
 }
 
 /// Whether Windows draws its taskbar light, with dark text on it.
-fn light() -> bool {
+pub fn light() -> bool {
     let (mut value, mut size) = (0u32, size_of::<u32>() as u32);
     let read = unsafe {
         RegGetValueW(
@@ -147,6 +150,39 @@ fn light() -> bool {
         )
     };
     read.is_ok() && value != 0
+}
+
+fn monitor(window: HWND) -> isize {
+    unsafe { MonitorFromWindow(window, MONITOR_DEFAULTTONEAREST) }.0 as isize
+}
+
+/// The displays a maximized window fills.
+fn covered() -> Vec<isize> {
+    unsafe extern "system" fn look(window: HWND, found: LPARAM) -> BOOL {
+        let found = unsafe { &mut *(found.0 as *mut Vec<isize>) };
+        unsafe {
+            if IsZoomed(window).as_bool()
+                && IsWindowVisible(window).as_bool()
+                && !IsIconic(window).as_bool()
+            {
+                // Apps from the Store leave windows behind that are not shown.
+                let mut cloaked = 0u32;
+                let _ = DwmGetWindowAttribute(
+                    window,
+                    DWMWA_CLOAKED,
+                    (&raw mut cloaked).cast(),
+                    size_of::<u32>() as u32,
+                );
+                if cloaked == 0 {
+                    found.push(monitor(window));
+                }
+            }
+        }
+        true.into()
+    }
+    let mut found: Vec<isize> = Vec::new();
+    let _ = unsafe { EnumWindows(Some(look), LPARAM(&raw mut found as isize)) };
+    found
 }
 
 /// Puts the background and the buttons back as Windows has them.
@@ -256,6 +292,9 @@ pub struct Keeper {
     width: i32,
     measured: Option<Instant>,
     front: isize,
+    /// Since when the colour goes round, and the last one painted.
+    begun: Instant,
+    color: [u8; 3],
 }
 
 impl Keeper {
@@ -268,10 +307,14 @@ impl Keeper {
             width: 0,
             measured: None,
             front: 0,
+            begun: Instant::now(),
+            color: round_color(0.),
         }
     }
 
-    pub fn keep(&mut self, look: Taskbar, centre: bool) {
+    /// `still`: a game is played, and the colour stands still.
+    pub fn keep(&mut self, orders: &Orders, still: bool) {
+        let (look, centre) = (orders.taskbar, orders.centre);
         if !supported() {
             return;
         }
@@ -280,12 +323,25 @@ impl Keeper {
                 bars().into_iter().for_each(unpaint);
             }
         } else {
-            let (state, color) = match (look, light()) {
-                (Taskbar::Glass, true) => (ACCENT_ACRYLIC, 0x66FF_FFFF),
-                (Taskbar::Glass, false) => (ACCENT_ACRYLIC, 0x6600_0000),
-                _ => (ACCENT_TRANSPARENT, 0),
-            };
+            if look == Taskbar::Colors && !still {
+                self.color = round_color(self.begun.elapsed().as_secs_f64());
+            }
+            let light = light();
+            let covered = if orders.dim { covered() } else { Vec::new() };
             for bar in bars() {
+                let under = covered.contains(&monitor(bar));
+                let (state, color) = match (look, light) {
+                    (_, true) if under => (ACCENT_ACRYLIC, 0xB3FF_FFFF),
+                    (_, false) if under => (ACCENT_ACRYLIC, 0xB300_0000),
+                    (Taskbar::Glass, true) => (ACCENT_ACRYLIC, 0x66FF_FFFF),
+                    (Taskbar::Glass, false) => (ACCENT_ACRYLIC, 0x6600_0000),
+                    (Taskbar::Colors, _) => {
+                        let [red, green, blue] = self.color.map(u32::from);
+                        let color = 0x8000_0000 | blue << 16 | green << 8 | red;
+                        (ACCENT_TRANSPARENT, color)
+                    }
+                    _ => (ACCENT_TRANSPARENT, 0),
+                };
                 paint(bar, state, color);
             }
         }
@@ -366,7 +422,9 @@ impl Keeper {
             if passed >= 1. {
                 break;
             }
-            let eased = 1. - (1. - passed).powi(3);
+            // A little too far, and back: the icons settle like a spring.
+            let (rest, spring) = (passed - 1., 1.2);
+            let eased = 1. + (spring + 1.) * rest.powi(3) + spring * rest.powi(2);
             move_to(list, from + (f64::from(to - from) * eased).round() as i32);
             std::thread::sleep(Duration::from_millis(7));
         }
@@ -378,7 +436,7 @@ impl Keeper {
 #[cfg(test)]
 mod tests {
     use super::{Keeper, buttons, rect, supported};
-    use argus_view_logic::smoothing::Taskbar;
+    use argus_view_logic::smoothing::{Orders, Taskbar};
     use std::time::Duration;
 
     /// With the desktop's own taskbar (Windows 10). Run by the build, not
@@ -392,9 +450,15 @@ mod tests {
             rect(list).unwrap().left - rect(place).unwrap().left
         };
         assert_eq!(lies(), 0);
+        let orders = |taskbar, centre| Orders {
+            taskbar,
+            centre,
+            dim: true,
+            ..Orders::default()
+        };
         let mut keeper = Keeper::new();
         for _ in 0..10 {
-            keeper.keep(Taskbar::Clear, true);
+            keeper.keep(&orders(Taskbar::Clear, true), false);
             std::thread::sleep(Duration::from_millis(200));
         }
         let (place, _) = buttons().unwrap();
@@ -411,10 +475,10 @@ mod tests {
         keeper.slide(60);
         std::thread::sleep(Duration::from_millis(300));
         assert_eq!(lies(), 60);
-        keeper.keep(Taskbar::Own, false);
+        keeper.keep(&orders(Taskbar::Own, false), false);
         std::thread::sleep(Duration::from_millis(500));
         assert_eq!(lies(), 0);
-        keeper.keep(Taskbar::Glass, true);
+        keeper.keep(&orders(Taskbar::Colors, true), false);
         std::thread::sleep(Duration::from_millis(500));
         keeper.end();
         std::thread::sleep(Duration::from_millis(500));

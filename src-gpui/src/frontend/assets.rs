@@ -75,6 +75,7 @@ product_icons! {
     "KeyboardIcon" => Keyboard,
     "GameIcon" => Gamepad2,
     "SmoothIcon" => Mouse,
+    "RippleIcon" => Crosshair,
     "TaskbarIcon" => PanelBottom,
     "CentreIcon" => AlignHorizontalJustifyCenter,
     "ShieldIcon" => Shield,

@@ -14,6 +14,10 @@ pub const LEVEL: &str = "smooth.level";
 pub const SKIP: &str = "smooth.skip";
 pub const TASKBAR: &str = "smooth.taskbar";
 pub const CENTRE: &str = "smooth.centre";
+/// Glass instead of clear while a window fills the screen above it.
+pub const DIM: &str = "smooth.dim";
+/// A ring that spreads from each click.
+pub const RIPPLE: &str = "smooth.ripple";
 /// At most this many programs are left alone by name.
 pub const LIMIT: usize = 100;
 
@@ -68,16 +72,19 @@ pub enum Taskbar {
     Own,
     Clear,
     Glass,
+    /// Clear, in a colour that slowly goes round.
+    Colors,
 }
 
 impl Taskbar {
-    pub const ALL: [Self; 3] = [Self::Own, Self::Clear, Self::Glass];
+    pub const ALL: [Self; 4] = [Self::Own, Self::Clear, Self::Glass, Self::Colors];
 
     pub const fn key(self) -> &'static str {
         match self {
             Self::Own => "own",
             Self::Clear => "clear",
             Self::Glass => "glass",
+            Self::Colors => "colors",
         }
     }
 
@@ -101,12 +108,14 @@ pub struct Orders {
     pub game_runs: bool,
     pub taskbar: Taskbar,
     pub centre: bool,
+    pub dim: bool,
+    pub ripple: bool,
 }
 
 impl Orders {
     /// Whether there is anything to do.
     pub fn any(&self) -> bool {
-        self.scroll.is_some() || self.touches_taskbar()
+        self.scroll.is_some() || self.ripple || self.touches_taskbar()
     }
 
     pub fn touches_taskbar(&self) -> bool {
@@ -174,8 +183,57 @@ pub fn centred(bar_start: i32, bar: i32, room_start: i32, room: i32, buttons: i3
     (middle - buttons / 2 - room_start).clamp(0, (room - buttons).max(0))
 }
 
+/// The taskbar's colour `seconds` after it began, as red, green and blue:
+/// once round the colour wheel in `ROUND` seconds, soft enough for white and
+/// for black text.
+pub fn round_color(seconds: f64) -> [u8; 3] {
+    const ROUND: f64 = 36.;
+    let hue = (seconds / ROUND).rem_euclid(1.) * 6.;
+    let (low, high) = (0.28, 0.82);
+    let part = |offset: f64| {
+        let at = (hue + offset).rem_euclid(6.);
+        let share = if at < 1. {
+            at
+        } else if at < 3. {
+            1.
+        } else if at < 4. {
+            4. - at
+        } else {
+            0.
+        };
+        ((low + (high - low) * share) * 255.).round() as u8
+    };
+    [part(2.), part(0.), part(4.)]
+}
+
+/// A frame of the ring a click leaves, `size` pixels square: colours with
+/// their alpha multiplied in, as layered windows take them. `progress` runs
+/// from 0 to 1.
+pub fn ring(size: usize, progress: f64, color: [u8; 3], pixels: &mut [u32]) {
+    let eased = 1. - (1. - progress.clamp(0., 1.)).powi(3);
+    let middle = (size as f64 - 1.) / 2.;
+    let radius = middle * (0.15 + 0.8 * eased);
+    let width = (size as f64 / 24.).max(1.5) * (1. - 0.6 * eased);
+    let strength = (1. - eased).powf(0.8);
+    for (index, pixel) in pixels.iter_mut().take(size * size).enumerate() {
+        let (x, y) = (
+            (index % size) as f64 - middle,
+            (index / size) as f64 - middle,
+        );
+        let distance = x.hypot(y);
+        let edge = (width / 2. + 0.5 - (distance - radius).abs()).clamp(0., 1.);
+        let inside = if distance < radius { 0.16 } else { 0. };
+        let alpha = (edge * 0.85).max(inside) * strength;
+        let channel = |value: u8| (f64::from(value) * alpha).round() as u32;
+        *pixel = ((alpha * 255.).round() as u32) << 24
+            | channel(color[0]) << 16
+            | channel(color[1]) << 8
+            | channel(color[2]);
+    }
+}
+
 /// Folders games are installed in, as parts of a path in lower case.
-const GAMES: [&str; 9] = [
+const GAMES: [&str; 12] = [
     r"\riot games\",
     r"\steamapps\common\",
     r"\xboxgames\",
@@ -185,6 +243,9 @@ const GAMES: [&str; 9] = [
     r"\ubisoft game launcher\games\",
     r"\ea games\",
     r"\gog galaxy\games\",
+    r"\gog games\",
+    r"\epic games\games\",
+    r"\games\",
 ];
 
 /// Whether the program at `path` is taken for a game while it is in front.
@@ -241,7 +302,10 @@ pub fn may_play(name: &str) -> bool {
 
 #[cfg(test)]
 mod tests {
-    use super::{Glide, Level, NOTCH, Orders, Taskbar, centred, is_game, is_guarded, may_play};
+    use super::{
+        Glide, Level, NOTCH, Orders, Taskbar, centred, is_game, is_guarded, may_play, ring,
+        round_color,
+    };
 
     fn run(glide: &mut Glide) -> Vec<i32> {
         let mut parts = Vec::new();
@@ -336,6 +400,8 @@ mod tests {
             game_runs: true,
             taskbar: Taskbar::Glass,
             centre: true,
+            dim: true,
+            ripple: true,
         };
         let line = serde_json::to_string(&orders).unwrap();
         assert!(!line.contains('\n'));
@@ -347,5 +413,35 @@ mod tests {
         for look in Taskbar::ALL {
             assert_eq!(Taskbar::of(look.key()), look);
         }
+    }
+
+    #[test]
+    fn the_colour_goes_round_without_a_jump() {
+        let mut before = round_color(0.);
+        for step in 1..=360 {
+            let now = round_color(f64::from(step) / 10.);
+            for (a, b) in before.iter().zip(&now) {
+                assert!(a.abs_diff(*b) < 6, "{before:?} {now:?}");
+            }
+            before = now;
+        }
+        assert_eq!(round_color(0.), round_color(36.));
+        assert_ne!(round_color(0.), round_color(12.));
+    }
+
+    #[test]
+    fn the_ring_spreads_and_fades_with_its_alpha_multiplied_in() {
+        let size = 48;
+        let alpha = |progress| {
+            let mut pixels = vec![0; size * size];
+            ring(size, progress, [200, 120, 40], &mut pixels);
+            for pixel in &pixels {
+                let a = pixel >> 24;
+                assert!((pixel >> 16 & 255) <= a && (pixel & 255) <= a, "{pixel:x}");
+            }
+            pixels.iter().map(|pixel| pixel >> 24).max().unwrap()
+        };
+        assert!(alpha(0.) > alpha(0.3) && alpha(0.3) > alpha(0.7));
+        assert_eq!(alpha(1.), 0);
     }
 }

@@ -7,7 +7,7 @@
 //! made, the taskbar, programs that run as administrator when this one does
 //! not (they would take no turn from it), games and the programs the user
 //! chose.
-use super::{held, taskbar};
+use super::{held, ripple, taskbar};
 use argus_view_logic::smoothing::{Glide, Level, NOTCH, is_game};
 use std::collections::{BTreeSet, HashMap};
 use std::sync::atomic::{AtomicBool, AtomicU32, Ordering};
@@ -27,8 +27,8 @@ use windows::Win32::UI::Input::KeyboardAndMouse::{
 use windows::Win32::UI::WindowsAndMessaging::{
     CallNextHookEx, GA_ROOT, GetAncestor, GetCursorPos, GetMessageW, GetWindowThreadProcessId,
     HC_ACTION, HHOOK, LLMHF_INJECTED, MSG, MSLLHOOKSTRUCT, PM_NOREMOVE, PeekMessageW,
-    PostThreadMessageW, SetWindowsHookExW, UnhookWindowsHookEx, WH_MOUSE_LL, WM_APP, WM_MOUSEWHEEL,
-    WindowFromPoint,
+    PostThreadMessageW, SetWindowsHookExW, UnhookWindowsHookEx, WH_MOUSE_LL, WM_APP,
+    WM_LBUTTONDOWN, WM_MOUSEWHEEL, WindowFromPoint,
 };
 
 /// Marks the turns this thread makes.
@@ -63,6 +63,9 @@ static LEFT_ALONE: LazyLock<Mutex<HashMap<isize, (Instant, bool)>>> =
     LazyLock::new(Default::default);
 static THREAD: AtomicU32 = AtomicU32::new(0);
 static LISTENING: AtomicBool = AtomicBool::new(false);
+/// What of the mouse is wanted, while it is listened to.
+static GLIDES: AtomicBool = AtomicBool::new(false);
+static RIPPLES: AtomicBool = AtomicBool::new(false);
 /// A test turns the wheel with `SendInput`, which is otherwise left alone.
 static TAKES_INJECTED: AtomicBool = AtomicBool::new(false);
 
@@ -87,7 +90,12 @@ pub fn start() {
     });
 }
 
-pub fn choose(level: Option<Level>, skip: BTreeSet<String>) {
+pub fn choose(level: Option<Level>, skip: BTreeSet<String>, ripples: bool) {
+    GLIDES.store(level.is_some(), Ordering::Release);
+    RIPPLES.store(ripples, Ordering::Release);
+    if level.is_none() {
+        held(&TURN).glide.stop();
+    }
     *held(&CHOICE) = Choice {
         level: level.unwrap_or_default(),
         skip,
@@ -95,7 +103,7 @@ pub fn choose(level: Option<Level>, skip: BTreeSet<String>) {
     held(&LEFT_ALONE).clear();
 }
 
-/// Listens to the wheel, or takes the hook away altogether.
+/// Listens to the mouse, or takes the hook away altogether.
 pub fn listen(on: bool) {
     if LISTENING.swap(on, Ordering::AcqRel) != on {
         let thread = THREAD.load(Ordering::Acquire);
@@ -125,10 +133,14 @@ fn hook_loop() {
 
 /// Runs for every move of the mouse: whatever is not a turn goes on at once.
 unsafe extern "system" fn on_mouse(code: i32, message: WPARAM, data: LPARAM) -> LRESULT {
-    if code == HC_ACTION as i32 && message.0 as u32 == WM_MOUSEWHEEL {
-        let turn = unsafe { &*(data.0 as *const MSLLHOOKSTRUCT) };
-        if take(turn) {
-            return LRESULT(1);
+    if code == HC_ACTION as i32 {
+        let event = || unsafe { &*(data.0 as *const MSLLHOOKSTRUCT) };
+        match message.0 as u32 {
+            WM_MOUSEWHEEL if GLIDES.load(Ordering::Acquire) && take(event()) => {
+                return LRESULT(1);
+            }
+            WM_LBUTTONDOWN if RIPPLES.load(Ordering::Acquire) => ripple::click(event().pt),
+            _ => {}
         }
     }
     unsafe { CallNextHookEx(None, code, message, data) }
@@ -401,7 +413,7 @@ mod tests {
         pump(Duration::from_millis(500));
         assert_eq!(*GOT.lock().unwrap(), [-NOTCH]);
 
-        choose(Some(Level::Medium), BTreeSet::new());
+        choose(Some(Level::Medium), BTreeSet::new(), false);
         listen(true);
         pump(Duration::from_millis(300));
         GOT.lock().unwrap().clear();
@@ -416,13 +428,13 @@ mod tests {
         // Left alone for a program the user chose: this one.
         let name = std::env::current_exe().unwrap();
         let name = name.file_name().unwrap().to_str().unwrap().to_lowercase();
-        choose(Some(Level::Medium), [name].into());
+        choose(Some(Level::Medium), [name].into(), false);
         turn(NOTCH);
         pump(Duration::from_millis(500));
         assert_eq!(std::mem::take(&mut *GOT.lock().unwrap()), [NOTCH]);
 
         // And no longer listened to.
-        choose(Some(Level::Medium), BTreeSet::new());
+        choose(Some(Level::Medium), BTreeSet::new(), false);
         listen(false);
         pump(Duration::from_millis(300));
         turn(NOTCH);
