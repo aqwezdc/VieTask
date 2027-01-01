@@ -201,7 +201,7 @@ fn domains(text: &str) -> impl Iterator<Item = String> {
 fn identifiers(english: &str) -> impl Iterator<Item = &str> {
     const WHOLE: [&str; 3] = [
         "before.debugger",
-        "Program Files\\Argus Privileged\\setup",
+        "Program Files\\VietTask Privileged\\setup",
         "HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Image File Execution Options\\taskmgr.exe",
     ];
     const WORDS: [&str; 3] = ["Debugger", "UseFilter", "null"];

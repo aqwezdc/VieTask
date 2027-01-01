@@ -14,7 +14,7 @@ impl Desktop {
     ) -> AnyElement {
         let languages = std::iter::once(Language::System)
             .chain(
-                argus_core::i18n::Locale::ALL
+                argus_app::edition::LANGUAGES
                     .into_iter()
                     .map(Language::Locale),
             )

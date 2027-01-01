@@ -212,12 +212,15 @@ UninstPage custom un.ArgusPageDone
 !insertmacro MUI_LANGUAGE "Hebrew"
 !insertmacro MUI_LANGUAGE "Ukrainian"
 !insertmacro MUI_LANGUAGE "Arabic"
+!insertmacro MUI_LANGUAGE "Vietnamese"
 !insertmacro MUI_RESERVEFILE_LANGDLL
 !include "installer-locales.nsh"
 ; Argus: the pages; ARGUS_DIR is defined by installer-hooks.nsh.
 !include "${ARGUS_DIR}\installer-ui.nsh"
 
 Function .onInit
+  ; VietTask: Vietnamese whatever language Windows is shown in.
+  StrCpy $LANGUAGE ${LANG_VIETNAMESE}
   !if "${ARCH}" == "arm64"
     ${IfNot} ${IsNativeARM64}
       ${If} ${Silent}
@@ -458,6 +461,7 @@ Function un.onInit
   !endif
 
   !insertmacro MUI_UNGETLANGUAGE
+  StrCpy $LANGUAGE ${LANG_VIETNAMESE}
 
   ${GetOptions} $CMDLINE "/P" $PassiveMode
   ${IfNot} ${Errors}

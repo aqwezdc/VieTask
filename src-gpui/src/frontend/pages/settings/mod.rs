@@ -33,7 +33,7 @@ pub(in crate::frontend) use animation::AdapterListing;
 pub(in crate::frontend) use cards::BODY_INDENT;
 pub(in crate::frontend) use plugins::PluginPanel;
 
-pub(super) const SECTIONS: [&str; 10] = [
+pub(super) const SECTIONS: [&str; 9] = [
     "language",
     "startup",
     "hotkey",
@@ -42,7 +42,8 @@ pub(super) const SECTIONS: [&str; 10] = [
     "data",
     "ai",
     "rules",
-    "update",
+    // "update" is left out: this edition does not update itself
+    // (`argus_app::edition`).
     "transfer",
 ];
 fn section_icon(section: &str) -> &'static str {

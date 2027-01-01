@@ -202,7 +202,9 @@ pub fn init_updates(identifier: &str, settings_unread: bool) -> (Updates, bool) 
         .as_str()
         .unwrap_or_default()
         .is_empty();
-    let disabled = disabled_reason(cfg!(debug_assertions), key_empty, settings_unread);
+    let disabled = (!argus_app::edition::SELF_UPDATES)
+        .then(|| tr!("updater.removed"))
+        .or_else(|| disabled_reason(cfg!(debug_assertions), key_empty, settings_unread));
     let status = UpdateStatus {
         state: if disabled.is_some() {
             UpdatePhase::Disabled
@@ -1305,7 +1307,7 @@ mod tests {
             Some(portable),
             false
         ));
-        let interface = Path::new(r"C:\Program Files\Argus Privileged\argus-taskmgr-ui.exe");
+        let interface = Path::new(r"C:\Program Files\VietTask Privileged\argus-taskmgr-ui.exe");
         assert!(installed_image(interface, Some(installed), None, true));
     }
 
@@ -1314,7 +1316,7 @@ mod tests {
     /// than run an installer that would put another Argus in Program Files.
     #[test]
     fn the_task_manager_copy_of_a_portable_download_stays_portable() {
-        let interface = Path::new(r"C:\Program Files\Argus Privileged\argus-taskmgr-ui.exe");
+        let interface = Path::new(r"C:\Program Files\VietTask Privileged\argus-taskmgr-ui.exe");
         assert!(!installed_image(interface, None, None, true));
     }
 

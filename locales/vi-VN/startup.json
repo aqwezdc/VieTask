@@ -1,0 +1,78 @@
+{
+  "location": {
+    "hkcuRun": "Registry (người dùng hiện tại)",
+    "hklmRun": "Registry (mọi người dùng)",
+    "hklmRun32": "Registry (mọi người dùng, 32-bit)",
+    "userFolder": "Thư mục Startup (người dùng hiện tại)",
+    "commonFolder": "Thư mục Startup (mọi người dùng)",
+    "package": "Gói ứng dụng (người dùng hiện tại)",
+    "userTask": "Tác vụ theo lịch (người dùng hiện tại)",
+    "commonTask": "Tác vụ theo lịch (mọi người dùng)",
+    "systemTask": "Tác vụ theo lịch (SYSTEM)",
+    "otherTask": "Tác vụ theo lịch (người dùng khác)"
+  },
+  "delete": {
+    "title": "Xóa mục khởi động {name}?",
+    "registry": "“{entry}” sẽ bị xóa khỏi {location}. Thao tác này không hoàn tác được, còn bản thân chương trình vẫn được giữ.",
+    "file": "“{entry}” trong {location} sẽ được chuyển vào Thùng rác, còn bản thân chương trình vẫn được giữ.",
+    "program": "“{entry}” trong {location} sẽ được chuyển vào Thùng rác. Tệp này chính là chương trình hoặc tập lệnh chạy lúc khởi động.",
+    "task": "Tác vụ theo lịch “{entry}” sẽ bị xóa khỏi Task Scheduler. Thao tác này không hoàn tác được, còn bản thân chương trình vẫn được giữ.",
+    "done": "Đã xóa mục khởi động {name}.",
+    "error": {
+      "accessDenied": "Bị từ chối truy cập: không xóa được mục khởi động {name}. Các mục dùng chung cho mọi người dùng cần chạy VietTask bằng quyền quản trị; các mục khác có thể đang được bảo vệ bởi quyền của tệp hoặc registry.",
+      "taskAccessDenied": "Bị từ chối truy cập: không xóa được tác vụ theo lịch {name}. Hãy chạy VietTask bằng quyền quản trị rồi thử lại.",
+      "taskAccessDeniedElevated": "Bị từ chối truy cập: không xóa được tác vụ theo lịch {name}, kể cả khi VietTask chạy bằng quyền quản trị.",
+      "notFound": "Không tìm thấy mục khởi động {name}.",
+      "refused": "Không xóa được mục khởi động {name}. Tác vụ khởi động của gói ứng dụng chỉ có thể tắt.",
+      "generic": "Không xóa được mục khởi động {name}: {error}"
+    },
+    "disableOnly": "Chỉ có thể tắt"
+  },
+  "copied": {
+    "command": "lệnh"
+  },
+  "search": "Tìm theo tên, nhà phát hành hoặc lệnh",
+  "column": {
+    "publisher": "Nhà phát hành",
+    "location": "Vị trí",
+    "trigger": "Thời điểm chạy"
+  },
+  "missing": {
+    "label": "Mất tệp",
+    "title": "Chương trình mà lệnh này trỏ tới không còn tồn tại, bạn có thể tắt mục này"
+  },
+  "toggle": {
+    "enable": "Bật {name}",
+    "disable": "Tắt {name}",
+    "error": {
+      "accessDenied": "Bị từ chối truy cập: không thay đổi được mục khởi động {name}. Các mục và tác vụ theo lịch của mọi người dùng, của tài khoản khác hoặc của SYSTEM cần chạy VietTask bằng quyền quản trị.",
+      "taskAccessDenied": "Bị từ chối truy cập: không thay đổi được tác vụ theo lịch {name}. Hãy chạy VietTask bằng quyền quản trị rồi thử lại.",
+      "taskAccessDeniedElevated": "Bị từ chối truy cập: không thay đổi được tác vụ theo lịch {name}, kể cả khi VietTask chạy bằng quyền quản trị.",
+      "notFound": "Không tìm thấy mục khởi động {name}.",
+      "refused": "Không thể thay đổi mục khởi động {name}."
+    }
+  },
+  "blocked": {
+    "unavailable": "Không đọc được trạng thái của tác vụ khởi động này. Chưa có gì bị thay đổi."
+  },
+  "stateUnavailable": "Không rõ",
+  "loading": "Đang đọc các mục khởi động…",
+  "noMatch": "Không có mục khởi động phù hợp",
+  "summary": "Đang bật {enabled} trên {total}",
+  "note": "Mục đã tắt có thể bật lại. Muốn thay đổi mục khởi động của mọi người dùng thì cần quyền quản trị.",
+  "locationFilter": {
+    "all": "Tất cả",
+    "registry": "Registry",
+    "folder": "Thư mục Startup",
+    "package": "Gói ứng dụng",
+    "task": "Tác vụ theo lịch"
+  },
+  "trigger": {
+    "boot": "Khi bật máy",
+    "logon": "Khi đăng nhập",
+    "time": "Theo giờ hẹn",
+    "daily": "Hằng ngày",
+    "weekly": "Hằng tuần",
+    "monthly": "Hằng tháng"
+  }
+}

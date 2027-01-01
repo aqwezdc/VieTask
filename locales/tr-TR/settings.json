@@ -219,7 +219,7 @@
     "install": {
       "title": "Ayrıcalıklı hizmet etkinleştirilsin mi?",
       "body": "Hizmet Windows ile başlar ve Argus’un yeniden onay almadan şunları yapmasını sağlar:\n· herhangi bir kullanıcının işlemlerini (kritik sistem işlemleri hariç) sonlandırma, askıya alma veya sürdürme ve önceliklerini, CPU çekirdeklerini ve verimlilik modlarını değiştirme;\n· güvenlik yazılımlarına ve Windows Update'e ait olanlar dahil herhangi bir Windows hizmetini başlatma, durdurma ve silme ve başlangıç türünü değiştirme;\n· herhangi bir IPv4 TCP bağlantısını kapatma ve her işlemin kullanıcı adını, dosya kilitlerini, ağ trafiğini, disk okuma ve yazmalarını görme;\n· disk SMART ve çekirdek sensörü verilerini salt okunur olarak sorgulama.\n\nHizmeti yalnızca bu hesaptaki doğrulanmış Argus kopyaları kullanabilir. Yalnızca kişisel hesabınıza yükleyin. Kurulum yönetici onayı gerektirir. Hizmeti Ayarlar’dan kaldırabilirsiniz.",
-      "portableWarning": "Windows kaldırma girdisi olmayan taşınabilir sürümü kullanıyorsunuz. Kurulum, Program Files\\Argus Privileged altında otomatik başlayan bir hizmet kaydeder; bu dosyayı silmeden önce hizmeti kaldırın veya Ayarlar'da “Sistem bileşenlerini temizle” seçeneğini kullanın. Günlük kullanım için yükleyici önerilir.",
+      "portableWarning": "Windows kaldırma girdisi olmayan taşınabilir sürümü kullanıyorsunuz. Kurulum, Program Files\\VietTask Privileged altında otomatik başlayan bir hizmet kaydeder; bu dosyayı silmeden önce hizmeti kaldırın veya Ayarlar'da “Sistem bileşenlerini temizle” seçeneğini kullanın. Günlük kullanım için yükleyici önerilir.",
       "action": "Yükle ve etkinleştir"
     },
     "uninstall": {
@@ -258,7 +258,7 @@
     "confirm": {
       "title": "Görev Yöneticisi değiştirilsin mi?",
       "body": "Ctrl+Shift+Esc ve Görev Yöneticisi'ni açmanın diğer yolları Argus'u açacak. Değişiklik tüm bilgisayara uygulanır; diğer hesaplar yine Windows Görev Yöneticisi'ni açar. Açmak için yönetici izni gerekir. Argus başlatılamazsa yerleşik Görev Yöneticisi açılmaya çalışılır. Arayüz veya hizmet çalışamazsa değişikliğin geri alınabilmesi için bağımsız kurtarma aracını saklayın.",
-      "portableWarning": "Windows kaldırma girdisi olmayan taşınabilir sürümü kullanıyorsunuz. Değiştirme etkinken bu dosyayı veya Argus Privileged klasörünü doğrudan silmeyin; aksi halde Görev Yöneticisi kısayolları açılmaz. Kaldırmadan önce Windows Görev Yöneticisi'ni geri yükleyin veya “Sistem bileşenlerini temizle” seçeneğini kullanın."
+      "portableWarning": "Windows kaldırma girdisi olmayan taşınabilir sürümü kullanıyorsunuz. Değiştirme etkinken bu dosyayı veya VietTask Privileged klasörünü doğrudan silmeyin; aksi halde Görev Yöneticisi kısayolları açılmaz. Kaldırmadan önce Windows Görev Yöneticisi'ni geri yükleyin veya “Sistem bileşenlerini temizle” seçeneğini kullanın."
     },
     "enable": "Değiştirmeyi etkinleştir",
     "restore": "Windows Görev Yöneticisi'ni geri yükle",
@@ -728,7 +728,7 @@
     "afterOnboarding": "Yetkilendirdikten sonra kuruluma devam edin. Kurulum bittiğinde Argus seçilen izinlerle yeniden başlar.",
     "portableConfirm": {
       "title": "Taşınabilir sürümde yönetici olarak çalıştırma açılsın mı?",
-      "body": "Bu seçenek Görev Zamanlayıcı'ya kalıcı bir görev kaydeder ve Program Files\\Argus Privileged altında korumalı bir kopya tutar. Taşınabilir sürümde kaldırma girdisi yoktur; bu dosyayı taşımadan veya silmeden önce kapatın ya da “Sistem bileşenlerini temizle” seçeneğini kullanın. Günlük kullanım için yükleyici önerilir.",
+      "body": "Bu seçenek Görev Zamanlayıcı'ya kalıcı bir görev kaydeder ve Program Files\\VietTask Privileged altında korumalı bir kopya tutar. Taşınabilir sürümde kaldırma girdisi yoktur; bu dosyayı taşımadan veya silmeden önce kapatın ya da “Sistem bileşenlerini temizle” seçeneğini kullanın. Günlük kullanım için yükleyici önerilir.",
       "confirm": "Yine de aç"
     }
   },

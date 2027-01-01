@@ -547,9 +547,9 @@ fn log_dir() -> Option<std::path::PathBuf> {
 
 fn identifier() -> &'static str {
     if cfg!(debug_assertions) {
-        "dev.argus.taskmanager.devbuild"
+        "vn.viettask.taskmanager.devbuild"
     } else {
-        "dev.argus.taskmanager"
+        "vn.viettask.taskmanager"
     }
 }
 

@@ -32,6 +32,8 @@ pub enum Error {
     Reqwest(reqwest::Error),
     Interrupted,
     MirrorRedirect,
+    /// This edition does not update itself (`argus_app::edition`).
+    Removed,
 }
 impl fmt::Display for Error {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
@@ -41,6 +43,7 @@ impl fmt::Display for Error {
             Self::MirrorRedirect => {
                 f.write_str(&argus_core::tr!("settings.update.route.mirrorOnly"))
             }
+            Self::Removed => f.write_str(&argus_core::tr!("updater.removed")),
             Self::ReleaseNotFound | Self::Prerelease => {
                 f.write_str(&argus_core::tr!("updater.notFound"))
             }
@@ -94,6 +97,10 @@ impl PlatformEntry {
     }
 }
 fn client(timeout: Duration, policy: Policy) -> Result<reqwest::Client, Error> {
+    // The one way out of the updater: closed in this edition.
+    if !argus_app::edition::SELF_UPDATES {
+        return Err(Error::Removed);
+    }
     // Feeds and installers are https; a redirect must not drop to plain http.
     configured(reqwest::Client::builder().https_only(true), timeout, policy)
 }

@@ -179,6 +179,7 @@ fn describe(e: &Error) -> String {
         Error::Reqwest(e) => RequestFailure::of(e).text(),
         Error::Interrupted => tr!("updater.interrupted"),
         Error::MirrorRedirect => tr!("settings.update.route.mirrorOnly"),
+        Error::Removed => tr!("updater.removed"),
     }
 }
 

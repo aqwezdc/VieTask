@@ -219,7 +219,7 @@
     "install": {
       "title": "¿Habilitar el servicio privilegiado?",
       "body": "El servicio se inicia con Windows y permite a Argus, sin nueva autorización:\n· finalizar, suspender o reanudar procesos de cualquier usuario, excepto los críticos del sistema, y cambiar su prioridad, núcleos de CPU y modo de eficiencia;\n· iniciar, detener y eliminar cualquier servicio de Windows y cambiar su tipo de inicio, incluidos los del software de seguridad y Windows Update;\n· cerrar cualquier conexión IPv4 TCP y consultar los nombres de usuario, los archivos en uso, el tráfico de red y las lecturas y escrituras de disco de todos los procesos;\n· consultar, en modo de solo lectura, los datos SMART de los discos y los sensores del núcleo.\n\nSolo las copias verificadas de Argus de esta cuenta pueden usar el servicio. Instálelo solo en una cuenta personal. Se requiere autorización de administrador. Puede desinstalarlo en Configuración.",
-      "portableWarning": "Estás usando la versión portátil, que no tiene entrada de desinstalación en Windows. La instalación registra un servicio de inicio automático en Program Files\\Argus Privileged; desinstala el servicio o usa «Limpiar componentes del sistema» en Ajustes antes de eliminar este archivo. Para uso diario se recomienda el instalador.",
+      "portableWarning": "Estás usando la versión portátil, que no tiene entrada de desinstalación en Windows. La instalación registra un servicio de inicio automático en Program Files\\VietTask Privileged; desinstala el servicio o usa «Limpiar componentes del sistema» en Ajustes antes de eliminar este archivo. Para uso diario se recomienda el instalador.",
       "action": "Instalar y habilitar"
     },
     "uninstall": {
@@ -258,7 +258,7 @@
     "confirm": {
       "title": "¿Sustituir el Administrador de tareas?",
       "body": "Ctrl+Shift+Esc y otros accesos al Administrador de tareas abrirán Argus. El cambio afecta a todo el equipo; las demás cuentas seguirán abriendo el Administrador de tareas de Windows. La activación requiere autorización de administrador. Si Argus no se inicia, se intenta abrir el Administrador de tareas de Windows. Conserve la herramienta de recuperación independiente para restaurarlo si la interfaz o el servicio no pueden ejecutarse.",
-      "portableWarning": "Estás usando la versión portátil, sin entrada de desinstalación en Windows. No elimines este ejecutable ni la carpeta Argus Privileged mientras el reemplazo esté activo, o los accesos directos del Administrador de tareas fallarán; restaura primero el Administrador de tareas de Windows o usa «Limpiar componentes del sistema»."
+      "portableWarning": "Estás usando la versión portátil, sin entrada de desinstalación en Windows. No elimines este ejecutable ni la carpeta VietTask Privileged mientras el reemplazo esté activo, o los accesos directos del Administrador de tareas fallarán; restaura primero el Administrador de tareas de Windows o usa «Limpiar componentes del sistema»."
     },
     "enable": "Activar sustitución",
     "restore": "Restaurar el Administrador de tareas de Windows",
@@ -737,7 +737,7 @@
     "afterOnboarding": "Tras autorizar, puede continuar con la guía. Al finalizarla, Argus se reinicia para aplicar los permisos seleccionados.",
     "portableConfirm": {
       "title": "¿Activar la ejecución como administrador en la versión portátil?",
-      "body": "Esto registra una tarea persistente en el Programador de tareas y guarda una copia protegida en Program Files\\Argus Privileged. La versión portátil no tiene entrada de desinstalación en Windows; desactívala o usa «Limpiar componentes del sistema» antes de mover o eliminar este archivo. Para uso diario se recomienda el instalador.",
+      "body": "Esto registra una tarea persistente en el Programador de tareas y guarda una copia protegida en Program Files\\VietTask Privileged. La versión portátil no tiene entrada de desinstalación en Windows; desactívala o usa «Limpiar componentes del sistema» antes de mover o eliminar este archivo. Para uso diario se recomienda el instalador.",
       "confirm": "Activar de todos modos"
     }
   },

@@ -1,3 +1,5 @@
+> **VietTask:** tài liệu này là của Argus gốc. Bản VietTask không tự kiểm tra hay tải bản cập nhật, nên các phần nói về cập nhật không áp dụng. Xem [README.md](README.md).
+
 # 隐私政策 / Privacy policy
 
 [简体中文](#简体中文) · [English](#english)

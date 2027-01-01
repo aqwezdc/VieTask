@@ -27,6 +27,7 @@ pub(super) fn source(locale: Locale) -> &'static str {
         Locale::HeIl => packed_text!("he-IL.md"),
         Locale::UkUa => packed_text!("uk-UA.md"),
         Locale::ArSa => packed_text!("ar-SA.md"),
+        Locale::ViVn => packed_text!("vi-VN.md"),
     }
 }
 
@@ -336,7 +337,11 @@ mod tests {
             )
         };
         let original = entries(source(Locale::SOURCE));
-        for locale in Locale::ALL {
+        // The Vietnamese one is VietTask's own, not a translation.
+        for locale in Locale::ALL
+            .into_iter()
+            .filter(|locale| *locale != Locale::ViVn)
+        {
             let translated = entries(source(locale));
             let headings =
                 |list: &[(&str, &str)]| list.iter().map(|(h, _)| h.to_string()).collect::<Vec<_>>();

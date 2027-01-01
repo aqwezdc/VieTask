@@ -75,6 +75,7 @@
   "updater": {
     "devBuild": "Les versions de développement ne vérifient pas les mises à jour.",
     "noPublicKey": "Cette version ne dispose pas de clé publique de signature des mises à jour. Les mises à jour ne peuvent pas être vérifiées.",
+    "removed": "This edition does not look for updates or download them.",
     "proxyInvalid": "Adresse proxy invalide",
     "proxyNotHttps": "L’adresse proxy doit commencer par https://",
     "proxyQuery": "L’adresse du proxy ne doit contenir ni « ? » ni « # ».",
@@ -270,7 +271,7 @@
     "legacyLayout": "Une ancienne version de PawnIO a été trouvée, mais son emplacement ou ses informations de désinstallation ne correspondent pas à l’installation officielle par défaut. La migration automatique a été arrêtée. Désinstallez l’ancienne version dans la gestion des applications Windows, puis installez la nouvelle depuis le site officiel de PawnIO.",
     "driverInUse": "PawnIO ne peut pas s’arrêter pour le moment ou est toujours utilisé par une autre application. La mise à niveau a été arrêtée. Fermez les autres applications qui utilisent des capteurs matériels et réessayez ; si l’échec persiste, redémarrez Windows et réessayez.",
     "writableDriverStore": "Le répertoire du magasin de pilotes Windows DriverStore\\FileRepository permet aux utilisateurs standard d’écrire. PawnIO n’a pas été activé. Demandez à un administrateur de restaurer les autorisations de ce répertoire, puis réessayez.",
-    "unsafeSetupPath": "Le répertoire temporaire de l’installateur PawnIO n’a pas passé la vérification du propriétaire, des autorisations ou des liens. L’opération a été arrêtée. Un administrateur doit vérifier Program Files\\Argus Privileged\\setup et son dossier parent.",
+    "unsafeSetupPath": "Le répertoire temporaire de l’installateur PawnIO n’a pas passé la vérification du propriétaire, des autorisations ou des liens. L’opération a été arrêtée. Un administrateur doit vérifier Program Files\\VietTask Privileged\\setup et son dossier parent.",
     "notReady": "PawnIO ne fonctionne pas correctement. Les capteurs du noyau restent éteints. Vérifiez l’état du pilote ou les messages système et réessayez.",
     "deviceDisabled": "Le périphérique PawnIO est désactivé dans Windows. Les capteurs du noyau restent éteints. Activez PawnIO dans le Gestionnaire de périphériques et réessayez.",
     "storeImageMissing": "PawnIO.sys manque dans le paquet PawnIO du magasin de pilotes Windows. Suivez le guide de dépannage pour supprimer le paquet endommagé, puis réactivez les capteurs du noyau.",

@@ -1,0 +1,994 @@
+{
+  "sections": {
+    "language": "Ngôn ngữ và giao diện",
+    "startup": "Khởi động và khay hệ thống",
+    "hotkey": "Phím tắt",
+    "privilege": "Quyền",
+    "motion": "Hiệu ứng",
+    "data": "Dữ liệu và lịch sử",
+    "ai": "Truy cập AI",
+    "rules": "Quy tắc",
+    "update": "Cập nhật",
+    "transfer": "Nhập và xuất"
+  },
+  "toggle": {
+    "on": "Bật",
+    "off": "Tắt"
+  },
+  "refreshStatus": "Làm mới trạng thái",
+  "errorHelp": "Cách khắc phục",
+  "vitals": {
+    "title": "Dải tổng quan tiến trình",
+    "desc": "Ở chế độ tự động, dải tổng quan được thu gọn khi cửa sổ không đủ chỗ.",
+    "auto": "Tự động",
+    "show": "Luôn hiện",
+    "hide": "Ẩn"
+  },
+  "visibility": {
+    "title": "Quy tắc ẩn tiến trình hệ thống",
+    "desc": "Chọn các chương trình luôn hiện hoặc ẩn thêm. Trang Tiến trình và Kết nối dùng chung quy tắc này; dùng biểu tượng trên thanh công cụ để bật ẩn."
+  },
+  "userGroups": {
+    "title": "Nhóm tiến trình theo người dùng",
+    "desc": "Ở chế độ tự động, chỉ nhóm khi có từ hai người dùng đang đăng nhập, tính cả phiên đã ngắt kết nối.",
+    "auto": "Tự động",
+    "on": "Luôn nhóm",
+    "off": "Không nhóm"
+  },
+  "holdOrder": {
+    "title": "Tạm dừng sắp xếp khi rê chuột",
+    "desc": "Số liệu vẫn cập nhật; các dòng sắp xếp lại khi con trỏ rời khỏi danh sách."
+  },
+  "language": {
+    "title": "Ngôn ngữ hiển thị",
+    "notSaved": "Đã đổi ngôn ngữ nhưng không lưu được; lần mở sau VietTask có thể quay lại ngôn ngữ trước. {error}"
+  },
+  "theme": {
+    "title": "Chủ đề",
+    "system": "Theo Windows",
+    "light": "Sáng",
+    "dark": "Tối",
+    "notSaved": "Đã đổi chủ đề nhưng không lưu được; lần mở sau VietTask có thể quay lại chủ đề trước. {error}"
+  },
+  "navigation": {
+    "title": "Vị trí thanh điều hướng",
+    "desc": "Thanh bên mặc định chỉ hiện biểu tượng; nhấn nút ☰ ở góc trên bên trái để mở rộng.",
+    "side": "Bên cạnh",
+    "top": "Phía trên"
+  },
+  "startup": {
+    "autostart": {
+      "title": "Chạy khi đăng nhập Windows",
+      "desc": "Chạy lặng lẽ trong khay hệ thống.",
+      "portableNote": "Bản chạy ngay ghi đường dẫn của tệp này vào mục khởi động; hãy tắt tùy chọn này trước khi di chuyển hoặc xóa tệp.",
+      "error": "Không thay đổi được thiết lập khởi động: {error}"
+    },
+    "startPage": {
+      "title": "Trang mặc định"
+    },
+    "trayPage": {
+      "title": "Khi mở lại từ khay",
+      "desc": "Áp dụng khi mở lại cửa sổ đang ẩn bằng biểu tượng khay, khung trên thanh tác vụ hoặc phím tắt. Khôi phục cửa sổ đã thu nhỏ vẫn giữ trang hiện tại.",
+      "current": "Giữ trang hiện tại",
+      "default": "Mở trang mặc định"
+    },
+    "closeToTray": {
+      "title": "Tiếp tục chạy nền khi đóng",
+      "desc": "Đóng cửa sổ vẫn để VietTask chạy nền; khung trên thanh tác vụ, khung nổi, lịch sử và quy tắc tiếp tục hoạt động.",
+      "off": "Đóng cửa sổ sẽ thoát VietTask; khung trên thanh tác vụ, khung nổi, lịch sử và quy tắc cũng dừng theo.",
+      "error": "Không lưu được cài đặt: {error}"
+    }
+  },
+  "shortcuts": {
+    "title": "Phím tắt",
+    "view": "Xem phím tắt",
+    "scope": "Phím tắt cho thao tác hằng ngày, chuyển trang và danh sách.",
+    "global": "Toàn hệ thống",
+    "globalHint": "Thiết lập hiện tại. Dùng được cả khi đang ở ứng dụng khác.",
+    "inputHint": "Phím tắt trong ứng dụng không ảnh hưởng đến ứng dụng khác. Phím kết thúc tiến trình không có tác dụng trong ô nhập, hộp thoại và menu.",
+    "disabled": "Chưa bật",
+    "navigation": "Chuyển trang",
+    "cyclePages": "Trang sau / trang trước",
+    "pauseTitle": "Tạm dừng khi giữ phím",
+    "searchTitle": "Tìm kiếm",
+    "search": "Tìm trong trang hiện tại, hoặc tới ô tìm tiến trình nếu trang không có ô tìm. Phím / cũng dùng được khi không nhập chữ; ở trang Tiến trình, gõ chữ hoặc số sẽ bắt đầu tìm.",
+    "runTask": "Chạy chương trình hoặc mở tệp, thư mục từ bất kỳ trang nào. Không dùng khi đang nhập chữ.",
+    "pause": "Giữ để tạm dừng cập nhật ở trang Tiến trình hoặc Hiệu năng; thả ra để trở lại trạng thái trước đó.",
+    "end": "Kết thúc tiến trình hoặc nhóm ứng dụng đã chọn, có hỏi lại.",
+    "taskManager": "Mở VietTask khi đã bật thay thế Task Manager.",
+    "close": "Đóng bảng phím tắt",
+    "table": "Khi đang ở trong danh sách",
+    "select": "Chọn mục trước / sau",
+    "page": "Chọn lên / xuống một trang",
+    "ends": "Chọn mục đầu / cuối",
+    "selectRange": "Tiến trình: mở rộng vùng chọn lên / xuống",
+    "selectAll": "Tiến trình: chọn tất cả",
+    "pickRow": "Tiến trình: thêm mục vào vùng chọn hoặc bỏ ra",
+    "pickRange": "Tiến trình: chọn mọi mục từ mục nhấp trước đến mục này",
+    "expand": "Tiến trình: thu gọn / mở rộng nhóm, hoặc chọn mục cha / con",
+    "details": "Tiến trình: mở chi tiết",
+    "copyName": "Sao chép tên mục đã chọn",
+    "copyDetails": "Sao chép chi tiết mục đã chọn",
+    "endTable": "Tiến trình: kết thúc mục đã chọn, có hỏi lại",
+    "endDirect": "Tiến trình: kết thúc mục đã chọn, không hỏi lại",
+    "clear": "Bỏ chọn; nếu đang tìm tiến trình thì xóa nội dung tìm trước. Khi không có gì để bỏ, cửa sổ được thu nhỏ xuống thanh tác vụ.",
+    "scrollSideways": "Khi con trỏ nằm trên danh sách, cuộn ngang để xem các cột khác",
+    "history": "Khi đang ở trong biểu đồ lịch sử",
+    "time": "Chọn thời điểm trước / sau",
+    "timeJump": "Lùi / tiến một khoảng lớn hơn",
+    "timeFirst": "Chọn điểm sớm nhất trên biểu đồ",
+    "latest": "Về số liệu mới nhất và tiếp tục cập nhật",
+    "zoom": "Phóng to / thu nhỏ",
+    "zoomReset": "Hiện toàn bộ khoảng",
+    "clearCursor": "Xóa điểm đánh dấu và vùng chọn",
+    "historyMouse": "Dùng chuột trong biểu đồ lịch sử",
+    "mouse": {
+      "hover": "Rê chuột",
+      "hoverText": "Hiện số liệu và các tiến trình tại thời điểm đó",
+      "click": "Nhấp",
+      "clickText": "Ghim điểm đánh dấu; khi đường cong hiện giá trị trung bình thì chọn khoảng được nhấp",
+      "drag": "Kéo trên biểu đồ",
+      "dragText": "Chọn một khoảng",
+      "right": "Nhấp chuột phải vào biểu đồ",
+      "rightText": "Về số liệu mới nhất và tiếp tục cập nhật",
+      "pin": "Nhấp vào dấu của điểm đánh dấu",
+      "pinText": "Xóa điểm đánh dấu và vùng chọn",
+      "wheel": "Con lăn",
+      "wheelText": "Thu phóng khoảng thời gian; khi đang hiện số liệu mới nhất thì mép phải giữ nguyên",
+      "shiftWheel": "Shift + con lăn",
+      "shiftWheelText": "Dịch khoảng thời gian và tạm dừng cập nhật",
+      "ctrlClick": "Ctrl + nhấp",
+      "shiftClick": "Shift + nhấp",
+      "double": "Nhấp đúp vào biểu đồ",
+      "doubleText": "Hiện toàn bộ khoảng",
+      "navigator": "Kéo thanh điều hướng",
+      "navigatorText": "Dịch hoặc thu phóng; thao tác này chỉ tạm dừng cập nhật và không tự về số liệu mới nhất",
+      "divider": "Kéo đường ngăn giữa các làn",
+      "dividerText": "Đổi chiều cao các làn",
+      "grip": "Kéo tay nắm bên trái tên làn",
+      "gripText": "Đổi thứ tự các làn",
+      "reading": "Kéo một số liệu vào biểu đồ",
+      "readingText": "Chồng lên một làn hoặc thêm làn mới"
+    }
+  },
+  "hotkey": {
+    "title": "Hiện hoặc ẩn VietTask",
+    "help": "Nhấn rồi thả một tổ hợp phím để lưu. Esc để hủy; Backspace để tắt phím tắt.",
+    "recording": "Hãy nhấn tổ hợp phím mới…",
+    "change": "Thay đổi",
+    "reset": "Khôi phục mặc định",
+    "retry": "Thử lại",
+    "confirmUse": "Vẫn dùng",
+    "rerecord": "Nhập lại",
+    "done": {
+      "saved": "Đã lưu. Phím tắt giờ là {keys}",
+      "off": "Đã tắt phím tắt; bật lại bằng công tắc."
+    },
+    "unknownKey": "Phím này",
+    "hint": {
+      "order": "Hãy giữ phím bổ trợ (Ctrl, Alt, Shift hoặc Win) trước, rồi nhấn phím còn lại.",
+      "multipleKeys": "Phím tắt toàn hệ thống chỉ được có một phím thường.",
+      "lockKey": "Caps Lock, Num Lock và Scroll Lock không thuộc tổ hợp phím nên được bỏ qua.",
+      "maybeTaken": "Nếu nhấn tổ hợp phím mà không có gì xảy ra, có thể Windows hoặc ứng dụng khác đang dùng nó."
+    },
+    "warning": {
+      "common": "{shortcut} có công dụng riêng trong nhiều ứng dụng. Khi đặt làm phím tắt toàn hệ thống, nó sẽ không dùng được ở đó nữa.",
+      "inApp": "{shortcut} đang dùng để chuyển trang hoặc tìm kiếm trong VietTask. Khi đặt làm phím tắt toàn hệ thống, nó sẽ không còn làm việc đó nữa.",
+      "imeSwitch": "Ctrl+Space thường dùng để đổi bộ gõ. Khi đặt làm phím tắt toàn hệ thống, nó sẽ không còn làm việc đó nữa.",
+      "numpad": "Các phím số và dấu thập phân trên bàn phím số chỉ kích hoạt phím tắt khi Num Lock đang bật.",
+      "printScreen": "{shortcut} có thể trùng với phím chụp màn hình của Windows hoặc ứng dụng chụp màn hình."
+    },
+    "error": {
+      "invalid": "Không thể dùng {shortcut} làm phím tắt: {reason}",
+      "taken": "{shortcut} đang được Windows hoặc ứng dụng khác dùng (có thể là một VietTask khác đang chạy). Hãy chọn tổ hợp khác.",
+      "failed": "Không đăng ký được {shortcut} (lỗi {code}).",
+      "saveFailed": "Không lưu được cài đặt. Phím tắt không thay đổi."
+    },
+    "issue": {
+      "invalid": "Không nhận dạng được tổ hợp phím.",
+      "noKey": "Chỉ có phím bổ trợ thì không làm phím tắt được; hãy thêm một phím thường.",
+      "unsupported": "Không dùng được {key} trong phím tắt toàn hệ thống.",
+      "lockKey": "Caps Lock, Num Lock và Scroll Lock không thể nằm trong tổ hợp phím.",
+      "needsModifier": "Tổ hợp phím cần có Ctrl, Alt hoặc Win (trừ F13–F24 và Shift+F1–F11). Các tổ hợp khác chỉ có Shift sẽ cản trở việc gõ chữ trong mọi ứng dụng.",
+      "reserved": "{shortcut} đang được Windows hoặc phần lớn ứng dụng dùng.",
+      "taskManager": "Ctrl+Shift+Esc dùng để mở Task Manager. Muốn phím này mở VietTask, hãy bật “Thay thế Task Manager” trong Cài đặt → Quyền.",
+      "editing": "{shortcut} dùng để sao chép, dán và các thao tác chỉnh sửa khác."
+    }
+  },
+  "privilege": {
+    "desc": "Cho phép VietTask chạy bằng quyền thường vẫn quản lý được tiến trình và dịch vụ hệ thống, đồng thời thu thập dữ liệu cần quyền quản trị.",
+    "statusDesc": "VietTask tự kết nối với dịch vụ trong lúc chạy.",
+    "state": {
+      "busy": "Đang chờ cấp quyền quản trị hoặc đang xử lý dịch vụ…",
+      "checking": "Đang kiểm tra trạng thái dịch vụ…",
+      "unknown": "Lúc này không đọc được trạng thái",
+      "notInstalled": "Chưa cài",
+      "connected": "Đã kết nối · {version}",
+      "incompatible": "Đang chạy, phiên bản không tương thích",
+      "unreachable": "Đang chạy nhưng lúc này không kết nối được",
+      "stopped": "Đã dừng",
+      "startPending": "Đang bật",
+      "stopPending": "Đang dừng",
+      "unavailable": "Không dùng được",
+      "broken": "Bị hỏng",
+      "deletePending": "Đang được gỡ bỏ"
+    },
+    "outdated": "Phiên bản dịch vụ {service} không khớp với VietTask {app}. Hãy nhấp Cập nhật dịch vụ.",
+    "incompatible": "Nhấp Cập nhật dịch vụ để cài phiên bản khớp với VietTask; sau đó VietTask sẽ kết nối lại.",
+    "devClientMismatch": "Dịch vụ bản phát triển không xác minh được bản dựng này. Nếu lần dựng nào cũng bị hỏi cập nhật, hãy khởi động lại start.bat rồi cập nhật dịch vụ một lần trong cửa sổ mới.",
+    "install": {
+      "title": "Bật dịch vụ đặc quyền?",
+      "body": "Dịch vụ chạy cùng Windows và cho phép VietTask làm những việc sau mà không hỏi xin phép thêm:\n· kết thúc, tạm ngưng hoặc cho chạy tiếp tiến trình của bất kỳ người dùng nào (trừ tiến trình hệ thống quan trọng) và đổi mức ưu tiên, nhân CPU, chế độ tiết kiệm của chúng;\n· chạy, dừng, xóa bất kỳ dịch vụ Windows nào và đổi kiểu khởi động, kể cả dịch vụ của phần mềm bảo mật và Windows Update;\n· đóng bất kỳ kết nối IPv4 TCP nào, xem tên người dùng, tệp đang giữ, lưu lượng mạng và mức đọc ghi ổ đĩa của mọi tiến trình;\n· đọc dữ liệu SMART của ổ đĩa và cảm biến kernel, chỉ đọc.\n\nChỉ những bản VietTask đã xác minh chạy dưới tài khoản này mới dùng được dịch vụ. Chỉ nên cài trên tài khoản cá nhân. Cài đặt cần quản trị viên cho phép. Bạn có thể gỡ dịch vụ trong Cài đặt.",
+      "portableWarning": "Bạn đang dùng bản chạy ngay, không có mục gỡ cài đặt trong Windows. Khi cài, một dịch vụ tự khởi động sẽ được đăng ký trong Program Files\\VietTask Privileged; hãy gỡ dịch vụ hoặc dùng “Dọn thành phần hệ thống” trong Cài đặt trước khi xóa tệp này. Nên dùng bản cài đặt cho nhu cầu hằng ngày.",
+      "action": "Cài và bật"
+    },
+    "uninstall": {
+      "title": "Gỡ dịch vụ đặc quyền?",
+      "body": "{lead} Sau đó, các thao tác với tiến trình và dịch vụ hệ thống sẽ bị giới hạn theo quyền hiện tại của VietTask. Gỡ dịch vụ cần quyền quản trị.",
+      "confirm": "Gỡ dịch vụ",
+      "action": "Gỡ cài đặt",
+      "leadRestore": "Task Manager của Windows sẽ được khôi phục trước, sau đó dịch vụ nền bị dừng và gỡ bỏ.",
+      "leadNative": "Dịch vụ nền bị dừng và gỡ bỏ.",
+      "leadOther": "Dịch vụ nền bị dừng và gỡ bỏ; thiết lập Task Manager của chương trình khác vẫn giữ nguyên.",
+      "leadUnknown": "Nếu VietTask đang thay thế Task Manager, Task Manager của Windows sẽ được khôi phục trước, sau đó dịch vụ nền bị dừng và gỡ bỏ."
+    },
+    "start": "Chạy dịch vụ",
+    "update": "Cập nhật dịch vụ",
+    "manualUpdate": "Cập nhật thủ công",
+    "ready": "Dịch vụ đặc quyền đã sẵn sàng.",
+    "uninstalled": "Đã gỡ dịch vụ đặc quyền.",
+    "broken": {
+      "repair": "Nhấp Sửa dịch vụ để cài lại các tệp của dịch vụ và kết nối lại, hoặc nhấp Gỡ cài đặt để xóa phần đăng ký dịch vụ còn sót. Cả hai đều cần quyền quản trị.",
+      "remove": "Nhấp Gỡ cài đặt để xóa phần đăng ký dịch vụ còn sót; sau đó có thể cài lại dịch vụ. Gỡ cài đặt cần quyền quản trị.",
+      "notice": "Dịch vụ đặc quyền bị hỏng và không chạy được. Xem Cài đặt → Quyền.",
+      "view": "Xem"
+    },
+    "stopped": "Dịch vụ đặc quyền đã dừng nên không có số liệu cảm biến kernel. Hãy chạy lại trong Cài đặt → Quyền.",
+    "deletePending": "Đã gỡ dịch vụ. Windows sẽ hoàn tất việc xóa khi các chương trình đang hiện dịch vụ này, như cửa sổ Services, được đóng lại; hãy làm mới trạng thái để kiểm tra. Khởi động lại Windows cũng hoàn tất việc xóa.",
+    "repair": {
+      "title": "Sửa dịch vụ đặc quyền?",
+      "body": "Thiếu bản ghi cấp quyền nên không xác minh được tài khoản đã được phép trước đây. Việc sửa sẽ cài lại các tệp của dịch vụ và cấp quyền cho tài khoản Windows hiện tại (chỉ cho các bản VietTask đã xác minh). Nếu đang thay thế Task Manager thì Task Manager của Windows được khôi phục trước. Cần quyền quản trị.",
+      "confirm": "Sửa và bật",
+      "action": "Sửa dịch vụ"
+    }
+  },
+  "taskManager": {
+    "title": "Thay thế Task Manager",
+    "desc": "Để Ctrl+Shift+Esc và các cách mở Task Manager khác mở VietTask.",
+    "confirm": {
+      "title": "Thay thế Task Manager?",
+      "body": "Ctrl+Shift+Esc và các cách mở Task Manager khác sẽ mở VietTask. Thay đổi áp dụng cho cả máy; các tài khoản khác vẫn mở Task Manager của Windows. Bật tính năng này cần quyền quản trị. Nếu VietTask không mở được, nó sẽ thử mở Task Manager có sẵn. Hãy giữ lại công cụ khôi phục riêng để hoàn tác được khi giao diện hoặc dịch vụ không chạy.",
+      "portableWarning": "Bạn đang dùng bản chạy ngay, không có mục gỡ cài đặt trong Windows. Đừng xóa tệp này hoặc thư mục VietTask Privileged khi đang bật thay thế, nếu không các cách mở Task Manager sẽ bị lỗi; hãy khôi phục Task Manager của Windows hoặc dùng “Dọn thành phần hệ thống” trước."
+    },
+    "enable": "Bật thay thế",
+    "restore": "Khôi phục Task Manager của Windows",
+    "openNative": "Mở Task Manager của Windows một lần",
+    "openingNative": "Đang mở…",
+    "openNativeHint": "Mở Task Manager của Windows một lần và vẫn giữ thiết lập thay thế hiện tại.",
+    "openNativeFailed": "Không mở được Task Manager của Windows: {error}",
+    "enabled": "Đã bật thay thế Task Manager.",
+    "restored": "Đã khôi phục Task Manager của Windows.",
+    "busy": "Đang áp dụng thiết lập Task Manager…",
+    "checking": "Đang kiểm tra thiết lập Task Manager…",
+    "unknown": "Không đọc được trạng thái thay thế",
+    "state": {
+      "disabled": "Đang dùng Task Manager của Windows",
+      "revoked": "Thiết lập thay thế đã bị gỡ",
+      "enabled": "Đã thay bằng VietTask",
+      "recoveryNeeded": "Cần khôi phục",
+      "conflict": "Do chương trình khác thiết lập"
+    },
+    "retry": "Hãy làm mới trạng thái rồi thử lại.",
+    "recovery": "Nếu giao diện không mở được, hãy chạy công cụ khôi phục riêng: {path}"
+  },
+  "motion": {
+    "window": {
+      "title": "Chuyển cảnh cửa sổ",
+      "desc": "Làm mờ dần khi hiện, ẩn, thu nhỏ hoặc khôi phục cửa sổ. Mặc định theo thiết lập Hiệu ứng hoạt ảnh của Windows."
+    },
+    "ui": {
+      "title": "Hiệu ứng giao diện",
+      "desc": "Chuyển cảnh trang và hộp thoại, dấu chọn trượt và chuyển động của biểu tượng. Mặc định theo thiết lập Hiệu ứng hoạt ảnh của Windows."
+    },
+    "chart": {
+      "title": "Hiệu ứng biểu đồ",
+      "desc": "Tốc độ khung hình càng cao thì biểu đồ càng mượt nhưng tốn tài nguyên hơn.",
+      "fluid": "Mượt ({fps} khung hình/giây)",
+      "balanced": "Cân bằng ({fps} khung hình/giây)",
+      "pixel": "Tiết kiệm điện (dịch theo điểm ảnh)",
+      "off": "Tắt (mỗi lần đo dịch một bước)"
+    },
+    "acceleration": {
+      "title": "Tăng tốc phần cứng",
+      "desc": "Khi tắt, CPU vẽ giao diện thay cho GPU và mức dùng CPU sẽ tăng.",
+      "error": "Không thay đổi được tăng tốc phần cứng: {error}",
+      "recovery": "Lần khởi động trước bị dừng khi đang vẽ giao diện. Lần này VietTask dùng CPU để vẽ. Nếu vẫn lặp lại, hãy tắt tăng tốc phần cứng."
+    },
+    "gpu": {
+      "title": "GPU dùng để vẽ",
+      "desc": "Chọn GPU vẽ giao diện khi bật tăng tốc phần cứng. Mặc định theo lựa chọn của hệ thống, và chuyển sang GPU khác nếu GPU đã chọn không dùng được.",
+      "auto": "Tự động",
+      "numbered": "{name} #{index}",
+      "unavailable": "{name} (không dùng được)",
+      "error": "Không đổi được GPU dùng để vẽ: {error}"
+    },
+    "taskManager": {
+      "title": "Hiện dần khi mở bằng phím Task Manager",
+      "desc": "Làm cửa sổ hiện dần khi mở VietTask bằng Ctrl+Shift+Esc, menu thanh tác vụ hoặc cách mở Task Manager khác. Khi tắt, cửa sổ hiện ngay lập tức, kể cả khi máy đang chậm."
+    }
+  },
+  "data": {
+    "intervalDesc": "Làm mới càng nhanh thì biểu đồ càng chi tiết nhưng bản thân VietTask cũng tốn nhiều tài nguyên hơn.",
+    "minimized": {
+      "title": "Tốc độ làm mới khi thu nhỏ",
+      "desc": "Áp dụng khi cửa sổ được thu nhỏ xuống thanh tác vụ. Làm mới thưa hơn sẽ nhẹ máy hơn, nhưng quy tắc cho tiến trình mới và việc ghi lịch sử cũng chậm theo."
+    },
+    "tray": {
+      "title": "Tốc độ làm mới khi ở trong khay",
+      "desc": "Áp dụng khi VietTask chạy nền với cửa sổ đã đóng hoặc ẩn vào khay, không áp dụng khi cửa sổ được thu nhỏ. Làm mới thưa hơn sẽ nhẹ máy hơn, nhưng quy tắc cho tiến trình mới và việc ghi lịch sử cũng chậm theo."
+    },
+    "background": {
+      "error": "Không lưu được tốc độ làm mới: {error}",
+      "fastHint": "Làm mới nhanh hơn 5 giây sẽ tốn thêm CPU và điện khi chạy nền."
+    },
+    "releaseHidden": {
+      "title": "Giải phóng bộ nhớ khi ẩn",
+      "desc": "Sau khi cửa sổ được thu nhỏ hoặc nằm trong khay đủ lâu, VietTask giải phóng bộ nhớ dùng cho biểu đồ. Khi mở lại, cửa sổ có thể mất một chút thời gian.",
+      "option": "Sau {minutes} phút",
+      "never": "Không bao giờ"
+    },
+    "byteUnit": {
+      "title": "Đơn vị dung lượng",
+      "desc": "Đơn vị cho bộ nhớ, dung lượng lưu trữ, tốc độ truyền và các giá trị khác tính bằng byte. Tốc độ tính bằng bit luôn theo bội số của 1000.",
+      "iec": "Nhị phân IEC (1 MiB = 1024 KiB)",
+      "si": "Thập phân SI (1 MB = 1000 KB)",
+      "traditional": "Truyền thống (1 MB = 1024 KB)"
+    },
+    "netUnit": {
+      "title": "Đơn vị tốc độ mạng",
+      "desc": "Byte cùng đơn vị với tốc độ ổ đĩa; bit cùng đơn vị với tốc độ liên kết của bộ điều hợp mạng và gói cước internet."
+    },
+    "history": {
+      "title": "Ghi lịch sử",
+      "on": "Thường ghi mức dùng tài nguyên và các tiến trình dùng nhiều nhất 5 giây một lần. Dữ liệu chỉ nằm trên máy này.",
+      "off": "Đang tắt. Dữ liệu đã có vẫn được xóa theo giới hạn lưu giữ, hoặc bạn có thể xóa ngay.",
+      "error": "Không thay đổi được thiết lập lịch sử: {error}",
+      "saved": "Lịch sử đã lưu",
+      "counting": "Đang tính…",
+      "size": "Đang dùng {size}.",
+      "sizeSince": "Đang dùng {size}, có dữ liệu từ {date}.",
+      "empty": "Chưa có dữ liệu.",
+      "clear": "Xóa",
+      "confirm": {
+        "title": "Xóa lịch sử?",
+        "body": "Toàn bộ lịch sử đã ghi ({size}) sẽ bị xóa. Thao tác này không hoàn tác được."
+      },
+      "cleared": "Đã xóa lịch sử.",
+      "clearError": "Không xóa được lịch sử: {error}",
+      "record": {
+        "title": "Nội dung được ghi",
+        "desc": "Các số liệu cần dịch vụ đặc quyền sẽ được ghi khi có dịch vụ.",
+        "always": "Số liệu hệ thống",
+        "alwaysDesc": "Tổng của CPU, bộ nhớ, ổ đĩa, mạng, GPU và pin",
+        "alwaysBadge": "Luôn ghi",
+        "cpuExtra": "Bộ xử lý",
+        "cpuExtraDesc": "Thời gian kernel, tốc độ, công suất cả gói",
+        "sensors": "Cảm biến",
+        "sensorsDesc": "Nhiệt độ CPU, điện áp nhân, tốc độ quạt và nhiệt độ thiết bị",
+        "memoryDetail": "Chi tiết bộ nhớ",
+        "memoryDetailDesc": "Đã cam kết, đã lưu đệm, đã nén, vùng phân trang và không phân trang",
+        "counts": "Số lượng của hệ thống",
+        "countsDesc": "Tiến trình, luồng, handle",
+        "disks": "Từng ổ đĩa",
+        "disksDesc": "Tốc độ đọc và ghi, thời gian hoạt động, thời gian phản hồi trung bình",
+        "nics": "Từng bộ điều hợp mạng",
+        "nicsDesc": "Tốc độ nhận và gửi",
+        "gpus": "Từng GPU",
+        "gpusDesc": "Mức sử dụng, bộ nhớ GPU riêng, công suất",
+        "npus": "NPU",
+        "npusDesc": "Mức dùng NPU theo thiết bị và tiến trình",
+        "batteryDetail": "Chi tiết pin",
+        "batteryDetailDesc": "Điện áp và nhiệt độ",
+        "processDisk": "Tiến trình: ổ đĩa",
+        "processDiskDesc": "Tốc độ đọc và ghi ổ đĩa của từng tiến trình được ghi",
+        "processNetwork": "Tiến trình: mạng",
+        "processNetworkDesc": "Tốc độ gửi và nhận của từng tiến trình được ghi",
+        "processGpu": "Tiến trình: bộ nhớ GPU và số lượng",
+        "processGpuDesc": "Bộ nhớ GPU riêng, luồng, handle",
+        "processes": "Số tiến trình mỗi lần ghi",
+        "processesDesc": "Ghi càng nhiều tiến trình thì bảng xếp hạng theo khoảng càng đầy đủ nhưng dữ liệu càng lớn.",
+        "processes20": "Khoảng 20 (mặc định)",
+        "processes40": "Khoảng 40",
+        "processes0": "Mọi tiến trình đang hoạt động",
+        "estimate": "Với lựa chọn này, ghi trọn một ngày tốn khoảng {size}."
+      },
+      "limit": {
+        "title": "Giới hạn lưu giữ",
+        "time": "Thời gian",
+        "space": "Dung lượng",
+        "none": "Không giới hạn",
+        "year": "1 năm",
+        "days": {
+          "other": "{count} ngày"
+        },
+        "desc": "Khi đặt cả hai, giới hạn nào chạm trước sẽ được áp dụng; những ngày cũ nhất bị xóa trước.",
+        "estimate": {
+          "other": "Với cách ghi hiện tại, giữ được khoảng {count} ngày ({by}, khoảng {size})."
+        },
+        "byTime": "giới hạn bởi thời gian",
+        "bySpace": "giới hạn bởi dung lượng",
+        "unbounded": "Nếu không đặt giới hạn nào, lịch sử sẽ cứ lớn dần.",
+        "confirmTitle": "Giảm giới hạn lưu giữ?",
+        "confirmBody": "Lịch sử vượt giới hạn mới sẽ bị xóa, ngày cũ nhất trước. Thao tác này không hoàn tác được.",
+        "apply": "Áp dụng"
+      },
+      "detail": {
+        "title": "Độ chi tiết của dữ liệu cũ",
+        "full": "Giữ mọi bản ghi 5 giây",
+        "minute7": "Mỗi phút một bản sau 7 ngày",
+        "minute30": "Mỗi phút một bản sau 30 ngày",
+        "mergedDesc": "Những ngày đã gộp giữ lại mức trung bình, mức cao nhất và các tiến trình bận nhất của từng phút, dung lượng còn khoảng một phần tám.",
+        "confirmTitle": "Gộp dữ liệu cũ?",
+        "confirmBody": {
+          "other": "Dữ liệu cũ hơn {count} ngày sẽ được gộp thành mỗi phút một bản, chỉ giữ mức trung bình, mức cao nhất và các tiến trình bận nhất. Thao tác này không hoàn tác được."
+        },
+        "merge": "Gộp"
+      },
+      "place": {
+        "title": "Vị trí",
+        "default": "(mặc định)",
+        "open": "Mở",
+        "change": "Thay đổi…",
+        "pick": "Chọn thư mục lưu lịch sử",
+        "reset": "Khôi phục mặc định",
+        "new": "Vị trí mới",
+        "records": "Chuyển luôn dữ liệu hiện có ({size}); nếu không, việc ghi sẽ bắt đầu lại từ đầu ở vị trí mới",
+        "pause": "Việc ghi tạm dừng trong lúc chuyển rồi tiếp tục sau đó.",
+        "moveAndChange": "Chuyển và thay đổi",
+        "changeOnly": "Đổi vị trí",
+        "moved": "Đã đổi vị trí lưu lịch sử.",
+        "leftBehind": {
+          "other": "Đã đổi vị trí lưu lịch sử. Có {count} tệp không xóa được ở vị trí cũ, bạn có thể tự xóa: {dir}"
+        }
+      },
+      "part": "{name} {size}",
+      "parts": {
+        "system": "Số liệu hệ thống",
+        "processes": "Tiến trình",
+        "watch": "Theo dõi tiến trình"
+      }
+    },
+    "monitorPace": {
+      "desktop": "Khung nổi trên màn hình đang bật: tốc độ này không được áp dụng, số liệu được lấy mỗi {seconds} giây.",
+      "taskbar": "Khung trên thanh tác vụ đang bật: tốc độ này không được áp dụng, số liệu được lấy mỗi {seconds} giây.",
+      "both": "Khung nổi và khung trên thanh tác vụ đang bật: tốc độ này không được áp dụng, số liệu được lấy mỗi {seconds} giây."
+    }
+  },
+  "rules": {
+    "error": "Không lưu được quy tắc: {error}",
+    "efficiency": {
+      "off": "Tắt chế độ tiết kiệm",
+      "desc": "Tiết kiệm điện và hạ mức ưu tiên CPU, trừ khi đã chọn mức ở trên."
+    },
+    "toggle": "Bật quy tắc cho {name}",
+    "delete": "Xóa quy tắc",
+    "deleteLabel": "Xóa quy tắc cho {name}",
+    "summary": {
+      "disabled": "Đã tắt.",
+      "notSeen": "Chưa thấy chương trình này chạy.",
+      "applied": {
+        "other": "Đã áp dụng cho {count} tiến trình"
+      },
+      "denied": {
+        "other": "{count} tiến trình từ chối truy cập; hãy bật dịch vụ đặc quyền"
+      },
+      "failed": {
+        "other": "Không áp dụng được cho {count} tiến trình; hãy kiểm tra trạng thái dịch vụ đặc quyền rồi lưu lại quy tắc"
+      },
+      "separator": ". ",
+      "sentence": "{parts}.",
+      "limited": {
+        "other": "{count} tiến trình bị thiết lập khác giữ ở những nhân khác"
+      },
+      "noAction": "Hãy chọn nội dung cần áp dụng ở bên dưới."
+    },
+    "window": "Quy tắc tiến trình",
+    "title": "Áp dụng mức ưu tiên, chế độ tiết kiệm và nhân CPU khi một chương trình khởi chạy",
+    "none": "Chưa có quy tắc nào.",
+    "count": {
+      "other": "{count} quy tắc, {enabled} đang bật."
+    },
+    "manage": "Quản lý quy tắc…",
+    "filter": "Lọc quy tắc",
+    "noMatch": "Không có quy tắc phù hợp.",
+    "keep": "Không thay đổi",
+    "cpu": "Mức ưu tiên CPU",
+    "io": "Mức càng thấp thì việc đọc ghi ổ đĩa của nó càng nhường chương trình khác.",
+    "memory": "Mức càng thấp thì bộ nhớ của nó càng bị thu hồi sớm khi thiếu bộ nhớ.",
+    "cores": {
+      "custom": "Tùy chọn",
+      "missing": "Bộ xử lý này không có các nhân mà quy tắc yêu cầu nên không áp dụng.",
+      "elsewhere": "Các nhân này được chọn trên bộ xử lý khác nên không áp dụng ở đây. Hãy chọn lại."
+    },
+    "brief": {
+      "priority": "Ưu tiên: {level}",
+      "io": "I/O: {level}",
+      "memory": "Bộ nhớ: {level}",
+      "none": "Chưa đặt gì",
+      "off": "Tắt"
+    },
+    "shared": "Nhiều chương trình dùng chung tên {name}. Quy tắc này áp dụng cho mọi tiến trình có tên đó.",
+    "note": "Quy tắc áp dụng mỗi khi chương trình khởi chạy và, sau khi thay đổi, cho cả các tiến trình đang chạy. Tắt hoặc xóa quy tắc không hoàn tác những gì đã áp dụng; khởi động lại chương trình thì có.",
+    "removed": "Đã xóa quy tắc cho {name}.",
+    "programs": {
+      "hint": "Chọn một chương trình đang chạy hoặc nhập tên. Quy tắc nhận theo tên tệp chạy và áp dụng cho mọi tiến trình có tên đó.",
+      "placeholder": "Tên hoặc đường dẫn chương trình, ví dụ chrome.exe",
+      "none": "Không có chương trình phù hợp.",
+      "ruled": "Đã có quy tắc"
+    }
+  },
+  "update": {
+    "error": "Không lưu được thiết lập cập nhật: {error}",
+    "status": {
+      "loading": "Đang đọc trạng thái cập nhật…",
+      "disabled": "Không kiểm tra cập nhật",
+      "idle": "Chưa kiểm tra cập nhật",
+      "checking": "Đang kiểm tra cập nhật…",
+      "upToDate": "VietTask đang ở phiên bản mới nhất",
+      "available": "Đã có phiên bản mới: {version}",
+      "downloading": "Đang tải {version}",
+      "downloadingPercent": "Đang tải {version} · {percent}%",
+      "ready": "VietTask {version} đã sẵn sàng",
+      "installing": "Đang mở trình cài đặt của {version}…",
+      "error": "Cập nhật thất bại"
+    },
+    "current": "Phiên bản hiện tại {version} · {build}",
+    "detail": {
+      "ready": "Cài đặt cần quyền quản trị. VietTask sẽ thoát trong lúc cài và mở lại khi xong.",
+      "downloaded": "Đã tải {received} từ {source}.",
+      "downloadedOf": "Đã tải {received} trên {total} từ {source}.",
+      "checked": "Lần kiểm tra cuối: {time}.",
+      "checkedFrom": "Lần kiểm tra cuối: {time}, từ {source}.",
+      "source": "Bản cập nhật lấy từ GitHub Releases hoặc máy chủ chính thức của VietTask. VietTask xác minh chữ ký bộ cài trước khi cài."
+    },
+    "restart": "Khởi động lại và cập nhật",
+    "download": "Tải xuống",
+    "check": "Kiểm tra cập nhật",
+    "auto": {
+      "title": "Tự động kiểm tra cập nhật",
+      "desc": "Kiểm tra mỗi ngày một lần. Bản mới được tải ngầm và chỉ cài khi bạn xác nhận."
+    },
+    "whatsNew": {
+      "title": "Hiện nội dung mới sau khi cập nhật",
+      "desc": "Khi tắt, chỉ có một thông báo ở góc dưới bên phải cho biết VietTask đã được cập nhật.",
+      "view": "Xem thay đổi của phiên bản này"
+    },
+    "channel": {
+      "label": "Kênh cập nhật",
+      "desc": "Kênh thử nghiệm có tính năng mới sớm hơn nhưng có thể kém ổn định hơn kênh ổn định. Sau khi chuyển từ thử nghiệm về ổn định, VietTask chỉ cập nhật khi có bản ổn định mới hơn bản hiện tại.",
+      "stable": "Ổn định",
+      "beta": "Thử nghiệm"
+    },
+    "route": {
+      "label": "Nguồn tải",
+      "desc": "Proxy GitHub do bên thứ ba vận hành, có thể thấy địa chỉ IP của máy và các tệp được tải. Bộ cài phải qua được bước kiểm tra chữ ký và phiên bản.",
+      "mirrorOnly": "Chỉ lấy bản cập nhật từ máy chủ chính thức của VietTask. Nếu không dùng được, hãy thử lại sau hoặc đổi nguồn.",
+      "auto": "Tự động (GitHub, máy chủ chính thức, rồi proxy)",
+      "direct": "Chỉ GitHub",
+      "official": "Chỉ máy chủ chính thức",
+      "proxy": "Chỉ proxy GitHub"
+    },
+    "proxy": {
+      "label": "Proxy GitHub",
+      "fallback": "Nếu không dùng được GitHub và máy chủ chính thức, VietTask thử proxy này rồi đến các proxy có sẵn khác.",
+      "only": "Mọi yêu cầu cập nhật đều đi qua proxy này.",
+      "custom": "Tùy chọn…"
+    },
+    "custom": {
+      "title": "Proxy tùy chọn",
+      "desc": "Tiền tố được thêm vào trước địa chỉ GitHub. Phải dùng https, ví dụ https://example.com/.",
+      "label": "Địa chỉ proxy tùy chọn",
+      "save": "Lưu"
+    },
+    "notify": {
+      "title": "Báo cho tôi khi có bản cập nhật",
+      "desc": "Khi cửa sổ nằm trong khay hoặc không ở phía trước, Windows sẽ hiện thông báo về bản mới. Nhấp vào để xem có gì mới. Khi tắt, chỉ cửa sổ hiện thông báo.",
+      "manual": "Đang tắt tự động kiểm tra cập nhật: chỉ báo bản mới sau khi nhấp Kiểm tra cập nhật.",
+      "trayHidden": "Biểu tượng khay đang ẩn: bản mới được báo trong cửa sổ khi mở."
+    }
+  },
+  "about": {
+    "tagline": "Trình quản lý tác vụ tiếng Việt cho Windows, phát triển từ mã nguồn mở Argus.",
+    "admin": "Đang chạy bằng quyền quản trị.",
+    "service": "Đang chạy bằng quyền thường. Dịch vụ đặc quyền đã kết nối và thực hiện các thao tác cần quyền quản trị.",
+    "standard": "Đang chạy bằng quyền thường. Thông tin và thao tác với một số tiến trình hệ thống bị giới hạn.",
+    "whatsNew": "Có gì mới",
+    "quit": "Thoát VietTask",
+    "support": "Dự án và hỗ trợ",
+    "links": {
+      "website": {
+        "title": "Trang web của Argus (bản gốc)",
+        "download": "Tải xuống",
+        "guide": "Hướng dẫn sử dụng",
+        "changelog": "Nhật ký thay đổi"
+      },
+      "repository": {
+        "title": "Mã nguồn Argus (bản gốc)",
+        "issues": "Báo lỗi",
+        "discussions": "Thảo luận",
+        "releases": "Các bản phát hành"
+      }
+    },
+    "onboarding": {
+      "title": "Hướng dẫn lần đầu",
+      "desc": "Xem lại các cài đặt cần thiết và mẹo sử dụng.",
+      "open": "Mở hướng dẫn"
+    },
+    "community": {
+      "title": "Góp ý và cộng đồng",
+      "groupTitle": "Nhóm QQ (tiếng Trung)",
+      "desc": "Tham gia nhóm QQ {group} để báo lỗi, đề xuất tính năng hoặc trao đổi với người dùng khác (bằng tiếng Trung).",
+      "join": "Vào nhóm QQ",
+      "copy": "Sao chép số nhóm",
+      "number": "số nhóm"
+    },
+    "channel": {
+      "title": "Kênh Telegram",
+      "desc": "Theo dõi kênh Telegram {channel} để nhận tin về bản phát hành và dự án.",
+      "join": "Vào kênh",
+      "copy": "Sao chép liên kết",
+      "link": "liên kết kênh"
+    },
+    "license": {
+      "title": "Giấy phép",
+      "desc": "VietTask là phần mềm tự do, được chỉnh sửa từ Argus và phát hành theo cùng Giấy phép Công cộng GNU Affero phiên bản 3 hoặc mới hơn (AGPL-3.0-or-later). Bạn được phép phân phối lại và chỉnh sửa theo giấy phép đó, kèm theo mã nguồn. VietTask không kèm theo bảo hành nào.",
+      "view": "Xem giấy phép"
+    },
+    "notices": {
+      "title": "Thành phần của bên thứ ba",
+      "view": "Xem thông báo",
+      "dialog": "Thông báo về thành phần của bên thứ ba"
+    },
+    "log": {
+      "title": "Nhật ký",
+      "desc": "Nhật ký chẩn đoán chỉ nằm trên máy này và không ghi dòng lệnh, thông tin đăng nhập hay nội dung tệp. Hãy đính kèm nhật ký khi báo lỗi; trước khi chia sẻ công khai, hãy kiểm tra xem các đường dẫn có lộ tên người dùng không.",
+      "open": "Mở thư mục nhật ký"
+    },
+    "diagnostics": {
+      "title": "Thông tin chẩn đoán",
+      "desc": "Sao chép phiên bản, trạng thái chạy, phần cứng và thiết lập hiển thị hiện tại để dán vào báo lỗi.",
+      "copy": "Sao chép thông tin chẩn đoán",
+      "unknown": "Không rõ",
+      "version": "Phiên bản VietTask đầy đủ",
+      "windows": "Phiên bản Windows",
+      "build": "Loại bản dựng",
+      "installation": "Cách cài đặt",
+      "installed": "Bản cài đặt",
+      "portable": "Bản chạy ngay",
+      "source": "Bản phát triển",
+      "permission": "Quyền hiện tại",
+      "administrator": "Quản trị viên",
+      "standard": "Người dùng thường",
+      "sampleTime": "Thời điểm lấy số liệu (UTC)",
+      "cpuCores": "Số nhân / luồng CPU",
+      "board": "Bo mạch chủ và BIOS",
+      "display": "Độ phân giải màn hình hiện tại",
+      "window": "Vùng nội dung cửa sổ",
+      "systemScale": "Tỷ lệ hiển thị của Windows",
+      "fontSize": "Cỡ chữ",
+      "language": "Ngôn ngữ giao diện",
+      "refresh": "Tốc độ làm mới khi đang mở",
+      "paused": "Đang tạm dừng lấy số liệu",
+      "sensorReadings": "Trạng thái cảm biến lúc lấy số liệu",
+      "row": "{name}: {value}"
+    },
+    "discord": {
+      "title": "Máy chủ Discord chính thức",
+      "join": "Vào máy chủ",
+      "link": "Liên kết mời Discord"
+    }
+  },
+  "sensors": {
+    "title": "Cảm biến kernel",
+    "desc": "Đọc nhiệt độ CPU, xung nhịp và điện áp từng nhân, giới hạn công suất và tốc độ quạt trên bo mạch chủ (cần driver PawnIO; tắt tùy chọn này không gỡ driver).",
+    "off": "Đang tắt; vẫn dùng được các cảm biến của Windows.",
+    "resume": "Chưa thiết lập xong PawnIO. Ứng dụng khác cũng có thể mất số liệu cảm biến. Sau khi khởi động lại Windows, hãy bật lại cảm biến kernel.",
+    "driver": "Trang web PawnIO",
+    "repair": "Sửa driver",
+    "preparing": "Đang chuẩn bị driver. Hãy xác nhận nếu Windows hỏi quyền quản trị; lần cài đầu tiên sẽ tải bộ cài từ mạng.",
+    "needService": "Hãy cài dịch vụ đặc quyền trước rồi bật mục này.",
+    "driverUnavailable": "Driver PawnIO không dùng được hoặc không truy cập được. Nhấp “Sửa driver” để kiểm tra lại, cài lại hoặc chạy driver.",
+    "moduleRejected": "PawnIO từ chối mô-đun cảm biến. Nhấp “Sửa driver” để kiểm tra hoặc cập nhật driver chính thức.",
+    "portableConfirm": {
+      "title": "Bật cảm biến kernel trong bản chạy ngay?",
+      "body": "Khi cần, bật cảm biến kernel sẽ cài driver hệ thống dùng chung PawnIO. Vì các phần mềm theo dõi phần cứng khác có thể cùng dùng driver này, việc tắt mục này hoặc xóa tệp chạy sẽ không gỡ PawnIO; nếu không cần nữa, hãy gỡ riêng trong Cài đặt Windows → Ứng dụng.",
+      "confirm": "Tiếp tục"
+    }
+  },
+  "administrator": {
+    "title": "Chạy bằng quyền quản trị",
+    "allow": "Cho phép chạy bằng quyền quản trị",
+    "desc": "Cấp quyền một lần để VietTask chạy bằng quyền quản trị khi đăng nhập, khi mở từ lối tắt và từ các cách mở Task Manager.",
+    "authorized": "Đã cấp quyền",
+    "off": "Tắt",
+    "busy": "Đang xử lý",
+    "repair": "Sửa quyền",
+    "currentAdmin": "Tiến trình hiện tại: quyền quản trị",
+    "currentStandard": "Tiến trình hiện tại: quyền thường",
+    "restart": "VietTask sẽ khởi động lại sau khi chuyển, vẫn giữ cài đặt và lịch sử.",
+    "afterOnboarding": "Sau khi cấp quyền, hãy tiếp tục phần thiết lập. VietTask sẽ khởi động lại với quyền đã chọn khi thiết lập xong.",
+    "portableConfirm": {
+      "title": "Bật chạy bằng quyền quản trị trong bản chạy ngay?",
+      "body": "Thao tác này đăng ký một mục lâu dài trong Task Scheduler và giữ một bản sao được bảo vệ trong Program Files\\VietTask Privileged. Bản chạy ngay không có mục gỡ cài đặt trong Windows; hãy tắt tùy chọn này hoặc dùng “Dọn thành phần hệ thống” trước khi di chuyển hoặc xóa tệp. Nên dùng bản cài đặt cho nhu cầu hằng ngày.",
+      "confirm": "Vẫn bật"
+    }
+  },
+  "appearance": {
+    "scaleTitle": "Tỷ lệ giao diện",
+    "scaleDesc": "Đổi cỡ chữ, biểu tượng và các nút từ 80% đến 150%.",
+    "fontTitle": "Cỡ chữ",
+    "fontDesc": "Cỡ chữ cơ bản: 11–20 px. Tiêu đề và chữ phụ thay đổi theo tỷ lệ.",
+    "familyTitle": "Phông chữ giao diện",
+    "familyDesc": "Dùng cho toàn bộ chữ trên giao diện. Ký tự mà phông không có sẽ dùng phông của hệ thống.",
+    "monoTitle": "Phông chữ đều nét",
+    "monoDesc": "Dùng cho đường dẫn, dòng lệnh, địa chỉ mạng và cổng.",
+    "fontDefault": "Mặc định ({name})",
+    "fontMissing": "Máy chưa cài phông {name}. Đang dùng phông mặc định.",
+    "fontUnsuitable": "Phông {name} không hiện được chữ trên giao diện. Đang dùng phông mặc định.",
+    "reset": "Đặt lại",
+    "saveFailed": "Không lưu được tùy chọn giao diện. Hãy kiểm tra thư mục cấu hình có cho ghi không."
+  },
+  "leaks": {
+    "title": "Cảnh báo rò rỉ tài nguyên",
+    "desc": "Đánh dấu những chương trình trên trang Tiến trình có dấu hiệu rò rỉ handle hoặc tiến trình.",
+    "restore": {
+      "other": "Khôi phục {count} chương trình đã bỏ qua"
+    }
+  },
+  "ai": {
+    "title": "Cho phép ứng dụng AI",
+    "desc": "Ứng dụng AI trên máy này có thể đọc tiến trình, hiệu năng, lịch sử, dịch vụ và mục khởi động qua MCP. Chúng không thể kết thúc tiến trình hay đổi cài đặt.",
+    "scope": "Không cung cấp dòng lệnh, tên tài khoản, kết nối và địa chỉ mạng; thư mục người dùng trong đường dẫn được thay bằng biến môi trường.",
+    "guide": "Hướng dẫn",
+    "error": "Không lưu được cài đặt: {error}",
+    "state": {
+      "on": "Bật",
+      "off": "Tắt",
+      "failed": "Lỗi",
+      "checking": "Đang kiểm tra"
+    },
+    "status": {
+      "title": "Trạng thái truy cập",
+      "off": "Đang tắt; ứng dụng AI không kết nối được.",
+      "waiting": "Đang chờ ứng dụng AI kết nối.",
+      "last": "Lần truy cập cuối: {client}, {time}",
+      "unknownClient": "Ứng dụng AI",
+      "failed": "Không tạo được đường kết nối trong máy (lỗi {code}). Hãy tắt rồi bật lại để thử lần nữa."
+    },
+    "client": {
+      "title": "Thiết lập ứng dụng AI",
+      "desc": "Thêm lệnh này vào phần cài đặt MCP (stdio) của ứng dụng AI. VietTask phải đang chạy khi ứng dụng đọc dữ liệu.",
+      "copyConfig": "Sao chép cấu hình",
+      "copyCommand": "Sao chép lệnh",
+      "config": "cấu hình MCP",
+      "command": "lệnh"
+    },
+    "prompt": {
+      "title": "Để ứng dụng AI tự thiết lập",
+      "desc": "Sao chép lời hướng dẫn này và gửi cho một ứng dụng AI có thể chạy lệnh hoặc sửa tệp; nó sẽ tự thêm VietTask vào cấu hình MCP của mình.",
+      "copy": "Sao chép lời hướng dẫn",
+      "what": "lời hướng dẫn",
+      "text": "Hãy thêm VietTask làm máy chủ MCP cục bộ (tên argus, kiểu kết nối stdio, lệnh `{program}`, tham số `{args}`) vào cấu hình MCP của ứng dụng AI này, và giải thích cách nạp lại để thay đổi có hiệu lực."
+    }
+  },
+  "fonts": {
+    "monoDesc": "Chọn phông cho đường dẫn, dòng lệnh và địa chỉ mạng. Chỉ liệt kê các phông đều nét.",
+    "search": "Tìm phông chữ",
+    "loading": "Đang đọc các phông đã cài…",
+    "noMatch": "Không có phông phù hợp",
+    "sampleTitle": "Tiến trình và hiệu năng",
+    "sample": "Theo dõi tiến trình, hiệu năng và lịch sử theo thời gian thực, tìm ra chương trình đang ngốn tài nguyên.",
+    "lacksScript": "Phông này thiếu một số ký tự của ngôn ngữ giao diện. Các ký tự đó sẽ dùng phông hệ thống.",
+    "proportionalDigits": "Các chữ số của phông này không rộng bằng nhau nên số liệu có thể xê dịch khi thay đổi.",
+    "notMonospaced": "Phông này không đều nét nên ký tự của đường dẫn và địa chỉ sẽ không thẳng cột.",
+    "apply": "Áp dụng"
+  },
+  "unread": {
+    "title": "Không đọc được tệp cài đặt",
+    "notice": "Lần này VietTask dùng cài đặt mặc định và không lưu thay đổi; lịch sử và phím tắt đang tạm dừng. Hãy đóng chương trình đang dùng tệp rồi khởi động lại VietTask để lấy lại cài đặt của bạn."
+  },
+  "search": {
+    "placeholder": "Tìm trong cài đặt",
+    "noMatch": "Không có cài đặt phù hợp"
+  },
+  "transfer": {
+    "title": "Tệp cấu hình",
+    "desc": "Xuất cài đặt và tùy chọn giao diện ra một tệp để nhập vào máy khác hoặc sau khi cài lại. VietTask sẽ khởi động lại sau khi nhập.",
+    "excluded": "Không gồm lịch sử và các mục riêng của máy (chạy khi đăng nhập, quyền, truy cập AI, GPU, thư mục và vị trí cửa sổ).",
+    "export": "Xuất…",
+    "import": "Nhập…",
+    "filter": "Cấu hình VietTask",
+    "fileStem": "VietTask-config",
+    "exported": "Đã xuất tệp cấu hình.",
+    "confirm": {
+      "title": "Nhập cấu hình",
+      "body": "Thao tác này thay thế cài đặt và tùy chọn giao diện hiện tại, rồi khởi động lại VietTask.\n\nXuất từ VietTask {version}, {time}",
+      "action": "Nhập và khởi động lại"
+    },
+    "error": {
+      "export": "Không xuất được tệp cấu hình: {error}",
+      "read": "Không đọc được tệp cấu hình: {error}",
+      "tooLarge": "Tệp cấu hình lớn hơn 4 MiB nên không nhập được.",
+      "notConfig": "Tệp đã chọn không phải tệp cấu hình của VietTask.",
+      "newerVersion": "Tệp cấu hình này được xuất từ phiên bản VietTask mới hơn. Hãy cập nhật VietTask trước.",
+      "corrupt": "Tệp cấu hình bị hỏng nên không nhập được.",
+      "apply": "Không nhập được cấu hình: {error}",
+      "restart": "Đã nhập cấu hình nhưng VietTask không khởi động lại được: {error}"
+    }
+  },
+  "confirmEnd": {
+    "title": "Hỏi lại trước khi kết thúc tác vụ"
+  },
+  "portable": {
+    "useInstaller": "Lấy bản cài đặt"
+  },
+  "portableCleanup": {
+    "title": "Gỡ bản chạy ngay",
+    "desc": "Trước khi xóa tệp chạy, hãy khôi phục Task Manager, gỡ dịch vụ đặc quyền, xóa tác vụ theo lịch và mục khởi động chỉ trong một bước.",
+    "activeSummary": "Đang hoạt động: {items}. Hãy dọn các mục này trước khi xóa tệp để không sót dịch vụ hoặc làm hỏng các cách mở Task Manager.",
+    "cleanSummary": "Không có thành phần hệ thống nào đang hoạt động. Bạn có thể thoát rồi xóa thẳng tệp chạy.",
+    "open": "Dọn thành phần hệ thống",
+    "dialogTitle": "Dọn thành phần hệ thống của bản chạy ngay",
+    "dialogLead": "Các mục hệ thống đang hoạt động sẽ được khôi phục và gỡ theo thứ tự an toàn (nếu cần, Windows hỏi quyền quản trị một lần):",
+    "sharedScope": "Thay thế Task Manager và dịch vụ đặc quyền áp dụng cho cả máy nên sẽ bị gỡ dù do tài khoản khác hoặc bản VietTask đã cài bật lên. Chạy bằng quyền quản trị và chạy khi đăng nhập chỉ được dọn cho tài khoản này.",
+    "statusWillRestore": "Sẽ khôi phục Task Manager của Windows",
+    "statusWillUninstall": "Sẽ dừng và gỡ dịch vụ cùng các tệp được bảo vệ",
+    "statusWillRemove": "Sẽ gỡ",
+    "statusDeletePending": "Đang chờ Windows gỡ xong",
+    "statusNotEnabled": "Chưa bật",
+    "statusChecking": "Đang kiểm tra…",
+    "statusUnknown": "Không kiểm tra được",
+    "pawnioNote": "Driver dùng chung PawnIO không bị gỡ ở đây; nếu không có phần mềm nào khác dùng, hãy gỡ riêng trong Cài đặt Windows → Ứng dụng.",
+    "openApps": "Mở phần Ứng dụng",
+    "deleteData": "Xóa cả cài đặt, lịch sử và nhật ký chẩn đoán",
+    "deleteDataHint": "Xóa vĩnh viễn thư mục cấu hình và lịch sử của tài khoản này.",
+    "run": "Dọn dẹp",
+    "running": "Đang dọn thành phần hệ thống; hãy xác nhận nếu Windows hỏi quyền quản trị…",
+    "doneTitle": "Đã dọn thành phần hệ thống",
+    "doneBody": "Bây giờ bạn có thể thoát VietTask và xóa tệp chạy.",
+    "doneDeletePending": "Dịch vụ đặc quyền đã được đánh dấu để gỡ và sẽ biến mất khi các chương trình đang xem nó đóng lại hoặc khi khởi động lại Windows. Bây giờ bạn có thể thoát và xóa tệp chạy.",
+    "doneCopyLocked": "Đã gỡ dịch vụ, tác vụ theo lịch và thiết lập thay thế Task Manager; bản sao được bảo vệ đang chạy sẽ bị xóa vào lần khởi động Windows tiếp theo. Bây giờ bạn có thể thoát và xóa tệp chạy.",
+    "doneDataLeft": "Một số tệp trong các thư mục dữ liệu sau vẫn đang được dùng, có thể xóa sau khi thoát VietTask: {paths}",
+    "nothingToClean": "Không có thành phần hệ thống nào cần dọn. Bạn có thể thoát rồi xóa thẳng tệp chạy.",
+    "uncertain": "Một số thành phần hệ thống không kiểm tra được. Hãy chạy dọn dẹp trước khi xóa tệp; bước này sẽ kiểm tra lại và gỡ những gì còn hoạt động.",
+    "revealAndQuit": "Hiện tệp và thoát",
+    "quitOnly": "Thoát VietTask",
+    "failed": "Dọn dẹp thất bại: {error}"
+  },
+  "nameMarks": {
+    "title": "Dấu hiệu bên cạnh tên",
+    "desc": "Hiện trạng thái và đặc điểm của chương trình sau tên của nó ở trang Tiến trình và Lịch sử.",
+    "hung": "Chương trình không phản hồi",
+    "hungDesc": "Khi một cửa sổ của tiến trình ngừng phản hồi. Không tính tiến trình đang tạm ngưng.",
+    "x86": "Chương trình 32-bit",
+    "elevated": "Đang chạy bằng quyền quản trị",
+    "elevatedDesc": "Chỉ gồm tiến trình trong phiên của người dùng và không phải tiến trình hệ thống.",
+    "signature": "Chữ ký số",
+    "signatureDesc": "Đánh dấu chương trình chưa ký hoặc có chữ ký không hợp lệ. Khi tắt, chữ ký chỉ được kiểm tra lúc đang hiện cột Chữ ký số hoặc mở phần chi tiết.",
+    "summary": "Đang bật {on} trên {total}"
+  },
+  "hardwareSupport": {
+    "title": "Hỗ trợ phần cứng",
+    "none": "Không thấy phần cứng nào chưa được hỗ trợ.",
+    "found": "Chưa hỗ trợ: {items}",
+    "idle": "Sau khi kết nối cảm biến kernel mới nhận ra được bộ xử lý, bo mạch chủ và bộ nhớ chưa hỗ trợ.",
+    "disks": "Ổ đĩa được kiểm tra khi mở trang chi tiết của nó.",
+    "view": "Xem",
+    "submit": "Gửi dữ liệu phần cứng",
+    "table": "Cảm biến mở rộng của bộ xử lý này chưa được hỗ trợ ({version}). Thiếu giới hạn công suất, các đường điện và xung bộ nhớ; các số liệu khác không bị ảnh hưởng.",
+    "tableModel": "Cảm biến mở rộng ({version}) mới được kiểm chứng trên các bộ xử lý khác; kiểu này chưa được hỗ trợ. Thiếu giới hạn công suất, các đường điện và xung bộ nhớ; các số liệu khác không bị ảnh hưởng.",
+    "vendor": "Bộ xử lý của hãng này chưa được hỗ trợ. Không có các số liệu như nhiệt độ và điện áp.",
+    "module": "Bộ xử lý Hygon không có các số liệu như nhiệt độ và điện áp: mô-đun driver PawnIO cần dùng hiện chỉ hỗ trợ bộ xử lý AMD.",
+    "family": "Dòng bộ xử lý này chưa được hỗ trợ. Không có các số liệu như nhiệt độ và điện áp.",
+    "sockets": "Máy có nhiều hơn một bộ xử lý chưa được hỗ trợ. Không có các số liệu như nhiệt độ và điện áp.",
+    "boardChip": "Chip cảm biến của bo mạch chủ này chưa được hỗ trợ ({id}). Thiếu tốc độ quạt trên bo mạch chủ; các số liệu khác không bị ảnh hưởng.",
+    "memory": "Bộ điều khiển bộ nhớ của nền tảng này chưa được hỗ trợ ({kind}). Thiếu thông số thời gian bộ nhớ; các số liệu khác không bị ảnh hưởng.",
+    "disk": "Kiểu SSD này chưa được hỗ trợ ({model}). Thiếu các số liệu như tuổi thọ còn lại, tổng đã đọc và đã ghi; thuộc tính SMART vẫn được hiện.",
+    "usbBridge": "Chip cầu nối của ổ USB này chưa được hỗ trợ ({id}). Không đọc được thông tin sức khỏe của ổ.",
+    "intro": "Đây là toàn bộ báo cáo, không có số sê-ri, tên tài khoản hay đường dẫn. VietTask không tự gửi gì cả: hãy sao chép báo cáo rồi dán vào biểu mẫu GitHub.",
+    "load": "Hãy lấy mẫu lại khi máy tải nặng: báo cáo giữ cả hai bộ số liệu, so sánh lúc rảnh và lúc tải sẽ dễ kiểm tra hơn.",
+    "sampling": "Đang lấy mẫu…",
+    "resample": "Lấy mẫu lại",
+    "copy": "Sao chép báo cáo",
+    "open": "Mở biểu mẫu GitHub",
+    "report": "Báo cáo hỗ trợ phần cứng",
+    "updateService": "Dịch vụ đặc quyền không cùng phiên bản với VietTask. Hãy cập nhật dịch vụ trong Cài đặt → Quyền trước.",
+    "updateArgus": "Đã có phiên bản mới hơn và có thể đã hỗ trợ phần cứng này. Hãy cập nhật VietTask trước.",
+    "sampleMissing": "Báo cáo không có dữ liệu cảm biến thô. Vẫn có thể gửi.",
+    "sampleBusy": "Hãy chờ 10 giây giữa các lần lấy mẫu rồi thử lại.",
+    "clear": "Xóa mẫu",
+    "kept": "Số mẫu thô trong báo cáo: {groups}. Số khung mỗi mẫu: {frames}.",
+    "retryFailed": "Lấy mẫu thất bại. Báo cáo vẫn giữ dữ liệu thô trước đó.",
+    "recopy": "Báo cáo đã thay đổi. Hãy xem lại và sao chép lần nữa.",
+    "feedback": "Báo số liệu sai",
+    "metric": "Số liệu",
+    "life": "Tuổi thọ còn lại",
+    "notProvided": "Thiết bị không cung cấp",
+    "primary": "Vấn đề chính",
+    "copyOpen": "Sao chép và mở biểu mẫu",
+    "paste": "Xem lại báo cáo bên dưới rồi dán vào mục “Hardware support report” trên GitHub. Cắt ảnh chụp chỉ còn phần số liệu và che số sê-ri.",
+    "diskCompare": "So sánh tuổi thọ còn lại, tổng đã đọc và đã ghi tại cùng một thời điểm. Ghi kèm đơn vị.",
+    "ec": "Quạt do một bộ điều khiển nhúng quản lý. Hãy ghi kiểu máy, công cụ của hãng và tốc độ quạt vào biểu mẫu.",
+    "x99": "Mô-đun hiện tại không truy cập được thanh ghi thời gian của X99. Lấy mẫu lại cũng không thêm dữ liệu.",
+    "firmwareMismatch": "Firmware của bộ điều khiển quạt này chưa được hỗ trợ.",
+    "noInputs": "Không phát hiện đầu vào quạt nào đang bật.",
+    "readFailed": "Đọc thất bại. Hãy thử lại sau.",
+    "sizeUnknown": "Không rõ kích thước bảng. Hãy gửi báo cáo không kèm bảng thô. Không cần lấy mẫu lại.",
+    "quality": "Mẫu {groups} · khung {frames} · dùng được để so công suất {usable}",
+    "pasteReading": "Dán báo cáo vào mục “Incorrect value” trên GitHub, kèm một giá trị tham chiếu và nhật ký chẩn đoán. Cắt ảnh chụp chỉ còn phần số liệu và che số sê-ri.",
+    "busBusy": "Bus phần cứng đang bận. Hãy tạm dừng các công cụ theo dõi khác, chờ 10 giây rồi lấy mẫu lại."
+  },
+  "plugins": {
+    "title": "Gói ngôn ngữ",
+    "desc": "Bản dịch giao diện do bên thứ ba làm, VietTask không kiểm duyệt. Gói ngôn ngữ chỉ thay chữ trên giao diện và không chạy được gì. Các thông báo quan trọng như cấp quyền hoặc xóa luôn hiện chữ gốc của VietTask.",
+    "browse": "Xem gói của cộng đồng",
+    "browseHint": "Tìm và chia sẻ gói ngôn ngữ trong mục Language Plugins trên GitHub.",
+    "guide": "Hướng dẫn về gói",
+    "guideHint": "Vào trang web của Argus để biết cách tìm, thêm và chia sẻ gói ngôn ngữ.",
+    "add": "Thêm…",
+    "template": "Xuất mẫu…",
+    "follow": "Xem trước trực tiếp…",
+    "use": "Dùng",
+    "stop": "Ngừng dùng",
+    "inUse": "Đang dùng",
+    "export": "Xuất bản sao…",
+    "copyReport": "Sao chép kết quả kiểm tra",
+    "choice": "{name} (gói ngôn ngữ)",
+    "details": "Của {authors} · Phiên bản {version} · Ngôn ngữ {tag} · Đã dịch {percent}%",
+    "refused": "Số câu dịch không qua kiểm tra nên không được hiện: {texts}",
+    "stale": "Số câu dịch cần xem lại vì bản tiếng Anh đã đổi: {texts}",
+    "unreadable": "Gói không dùng được",
+    "interrupted": "Lần khởi động trước với gói ngôn ngữ chưa hoàn tất nên lần này đã bỏ qua nó. Bạn có thể dùng lại hoặc xóa.",
+    "unusable": "Không dùng được gói ngôn ngữ đã chọn nên đang hiện ngôn ngữ có sẵn. {error}",
+    "followTitle": "Đang xem trước một tệp gói ngôn ngữ",
+    "following": "Mỗi lần lưu tệp, giao diện sẽ cập nhật theo. Khi thoát VietTask, tệp này sẽ không còn được dùng.",
+    "unfollow": "Dừng xem trước",
+    "filter": "Gói ngôn ngữ Argus",
+    "askTitle": "Dùng “{name}”?",
+    "askBody": "Gói này do bên thứ ba viết và chưa được VietTask kiểm duyệt nên bản dịch có thể sai. Gói chỉ thay chữ trên giao diện và không chạy được gì.",
+    "keepTitle": "Giữ ngôn ngữ này?",
+    "keepBody": "Nếu bạn không giữ, ngôn ngữ trước đó sẽ trở lại sau {seconds} giây.",
+    "keep": "Giữ",
+    "removeTitle": "Xóa “{name}”?",
+    "removeBody": "Gói sẽ bị xóa khỏi VietTask. Tệp gốc của bạn không bị ảnh hưởng.",
+    "templateName": "Hãy đặt tên tệp theo mã ngôn ngữ, ví dụ nl-NL.argusplugin.",
+    "exported": "Đã xuất tệp gói ngôn ngữ.",
+    "reportCopied": "Đã sao chép kết quả kiểm tra.",
+    "error": {
+      "tooLarge": "Tệp lớn hơn 1 MB.",
+      "encoding": "Tệp không được mã hóa UTF-8 không BOM.",
+      "malformed": "Tệp không phải JSON hợp lệ. Lỗi ở dòng {line}, cột {column}.",
+      "newer": "Gói này cần phiên bản VietTask mới hơn.",
+      "kind": "Tệp này không phải gói ngôn ngữ.",
+      "field": "Thông tin gói bị thiếu hoặc sai mục “{field}”.",
+      "tooMany": "Có quá nhiều câu dịch.",
+      "duplicate": "Một câu dịch xuất hiện nhiều lần.",
+      "missing": "Không tìm thấy gói.",
+      "full": "Chỉ thêm được tối đa {most} gói. Hãy xóa bớt một gói không dùng trước.",
+      "linked": "Thư mục hoặc tệp của gói là một liên kết nên không được dùng, vì lý do bảo mật."
+    },
+    "templateHint": "Dành cho người dịch: xuất một tệp gói để điền vào.",
+    "followHint": "Dành cho người dịch: chọn tệp gói bạn đang sửa. Giao diện cập nhật ngay khi bạn lưu."
+  },
+  "typeGroups": {
+    "title": "Nhóm tiến trình theo loại",
+    "desc": "Trong chế độ xem Ứng dụng và Danh sách, nhóm tiến trình thành ứng dụng, tiến trình nền và tiến trình Windows. Ở chế độ tự động, chỉ nhóm khi sắp xếp theo tên.",
+    "auto": "Tự động",
+    "on": "Luôn nhóm",
+    "off": "Không nhóm"
+  },
+  "deviceApps": {
+    "title": "Ứng dụng bận nhất khi rê chuột",
+    "desc": "Rê chuột lên một thiết bị ở trang Hiệu năng để xem năm ứng dụng đang dùng tài nguyên đó nhiều nhất."
+  }
+}

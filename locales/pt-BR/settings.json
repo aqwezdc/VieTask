@@ -219,7 +219,7 @@
     "install": {
       "title": "Ativar o serviço privilegiado?",
       "body": "O serviço inicia com o Windows e permite que o Argus, sem nova confirmação, possa:\n· encerrar, suspender ou retomar processos de qualquer usuário (exceto processos críticos do sistema) e alterar sua prioridade, núcleos da CPU e modo de eficiência;\n· iniciar, parar e excluir qualquer serviço do Windows e alterar seu tipo de inicialização, incluindo serviços de software de segurança e do Windows Update;\n· encerrar qualquer conexão IPv4 TCP e consultar nomes de usuário, arquivos em uso, tráfego de rede e leituras e gravações em disco de todos os processos;\n· consultar, somente para leitura, dados SMART dos discos e dos sensores do kernel.\n\nSomente cópias verificadas do Argus nesta conta podem usar o serviço. Instale-o apenas em uma conta pessoal. A instalação requer permissão de administrador. Você pode desinstalá-lo em Configurações.",
-      "portableWarning": "Você está usando a versão portátil, que não tem entrada de desinstalação no Windows. A instalação registra um serviço de início automático em Program Files\\Argus Privileged; desinstale o serviço ou use “Limpar componentes do sistema” nas configurações antes de excluir este arquivo. O instalador é recomendado para uso diário.",
+      "portableWarning": "Você está usando a versão portátil, que não tem entrada de desinstalação no Windows. A instalação registra um serviço de início automático em Program Files\\VietTask Privileged; desinstale o serviço ou use “Limpar componentes do sistema” nas configurações antes de excluir este arquivo. O instalador é recomendado para uso diário.",
       "action": "Instalar e ativar"
     },
     "uninstall": {
@@ -258,7 +258,7 @@
     "confirm": {
       "title": "Substituir o Gerenciador de Tarefas?",
       "body": "Ctrl+Shift+Esc e outras formas de abrir o Gerenciador de Tarefas passarão a abrir o Argus. Esta alteração vale para todo o computador; outras contas continuarão abrindo o Gerenciador de Tarefas do Windows. A ativação requer permissão de administrador. Se o Argus falhar ao iniciar, ele tentará abrir o Gerenciador de Tarefas nativo. Mantenha a ferramenta de recuperação independente para desfazer a alteração caso a interface ou o serviço não consigam ser executados.",
-      "portableWarning": "Você está usando a versão portátil, sem entrada de desinstalação no Windows. Não exclua este executável nem a pasta Argus Privileged enquanto a substituição estiver ativa, ou os atalhos do Gerenciador de Tarefas falharão; restaure primeiro o Gerenciador de Tarefas do Windows ou use “Limpar componentes do sistema”."
+      "portableWarning": "Você está usando a versão portátil, sem entrada de desinstalação no Windows. Não exclua este executável nem a pasta VietTask Privileged enquanto a substituição estiver ativa, ou os atalhos do Gerenciador de Tarefas falharão; restaure primeiro o Gerenciador de Tarefas do Windows ou use “Limpar componentes do sistema”."
     },
     "enable": "Ativar substituição",
     "restore": "Restaurar o Gerenciador de Tarefas do Windows",
@@ -737,7 +737,7 @@
     "afterOnboarding": "Após autorizar, continue o guia de boas-vindas. O Argus será reiniciado com as permissões selecionadas ao final.",
     "portableConfirm": {
       "title": "Ativar execução como administrador na versão portátil?",
-      "body": "Isso registra uma tarefa persistente no Agendador de Tarefas e mantém uma cópia protegida em Program Files\\Argus Privileged. A versão portátil não tem entrada de desinstalação; desative esta opção ou use “Limpar componentes do sistema” antes de mover ou excluir este arquivo. O instalador é recomendado para uso diário.",
+      "body": "Isso registra uma tarefa persistente no Agendador de Tarefas e mantém uma cópia protegida em Program Files\\VietTask Privileged. A versão portátil não tem entrada de desinstalação; desative esta opção ou use “Limpar componentes do sistema” antes de mover ou excluir este arquivo. O instalador é recomendado para uso diário.",
       "confirm": "Ativar mesmo assim"
     }
   },

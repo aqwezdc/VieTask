@@ -638,7 +638,7 @@ mod tests {
 
     #[test]
     fn a_record_that_names_a_copy_of_argus_0_5_is_read() {
-        let dir = Path::new(r"C:\Program Files\Argus Privileged");
+        let dir = Path::new(r"C:\Program Files\VietTask Privileged");
         let owner = "S-1-5-21-1-2-3-1001";
         let record = |version: u32, owner: &str, image: &str, replacement: &Value| {
             serde_json::to_vec_pretty(&serde_json::json!({
@@ -750,7 +750,8 @@ mod tests {
     fn recovery_revokes_only_the_exact_argus_value_without_runtime_records() {
         let scratch = Scratch::new();
         let path = format!(r"{}\taskmgr.exe", scratch.0);
-        let expected = super::super::replacement(Path::new(r"C:\Program Files\Argus Privileged"));
+        let expected =
+            super::super::replacement(Path::new(r"C:\Program Files\VietTask Privileged"));
         // An absent key stays absent, including repeated recovery attempts.
         remove_owned_in(HKEY_CURRENT_USER, &path, &expected).unwrap();
         assert!(

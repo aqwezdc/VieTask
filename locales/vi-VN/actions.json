@@ -1,0 +1,245 @@
+{
+  "endAll": "Kết thúc tất cả",
+  "end": {
+    "title": "Kết thúc {name}?",
+    "body": "PID {pid}. Dữ liệu chưa lưu sẽ bị mất.",
+    "done": "Đã kết thúc {name}.",
+    "failed": "Không kết thúc được {name}. {error}",
+    "error": {
+      "critical": "Đây là tiến trình hệ thống quan trọng. Kết thúc nó sẽ làm Windows bị sập nên thao tác đã bị chặn.",
+      "criticalityUnknown": "VietTask không xác định được đây có phải tiến trình hệ thống quan trọng hay không nên thao tác đã bị chặn."
+    }
+  },
+  "endGroup": {
+    "body": {
+      "other": "Toàn bộ {count} tiến trình của {name} sẽ bị kết thúc. Dữ liệu chưa lưu sẽ bị mất."
+    },
+    "done": {
+      "other": "Đã kết thúc {count} tiến trình của {name}."
+    },
+    "partial": "{error} ({count} tiến trình chưa kết thúc)"
+  },
+  "endTree": {
+    "title": "Kết thúc cả cây tiến trình của {name}?",
+    "body": {
+      "other": "PID {pid} và {count} tiến trình con sẽ bị kết thúc. Dữ liệu chưa lưu sẽ bị mất."
+    },
+    "bodyAlone": "PID {pid} không có tiến trình con. Chỉ tiến trình này bị kết thúc.",
+    "done": {
+      "other": "Đã kết thúc {count} tiến trình."
+    },
+    "partial": {
+      "other": "Đã kết thúc {count} tiến trình; {failed} tiến trình không kết thúc được (bị từ chối truy cập hoặc đã thoát)."
+    },
+    "unchecked": "Đã kết thúc {count} tiến trình; {failed} tiến trình chưa kết thúc, trong đó {unchecked} tiến trình không kiểm tra được mức độ quan trọng.",
+    "failed": "Không kết thúc được cây tiến trình của {name}. {error}"
+  },
+  "priority": {
+    "confirmTitle": "Đặt {name} ở mức ưu tiên Thời gian thực?",
+    "confirmBody": "Tiến trình Thời gian thực được chạy trước cả tác vụ hệ thống. Nếu nó chiếm hết bộ xử lý, chuột và bàn phím có thể ngừng phản hồi.",
+    "confirm": "Đặt mức Thời gian thực",
+    "failed": "Không đổi được mức ưu tiên của {name}. {error}",
+    "downgraded": "Mức Thời gian thực cần quyền quản trị nên đã đặt mức Cao thay thế.",
+    "partial": {
+      "other": "Đã đổi mức ưu tiên của {count} tiến trình; {failed} tiến trình không đổi được (bị từ chối truy cập hoặc đã thoát)."
+    },
+    "done": "Đã đặt mức ưu tiên của {name} thành “{priority}”."
+  },
+  "ioPriority": {
+    "failed": "Không đổi được mức ưu tiên I/O của {name}. {error}",
+    "partial": {
+      "other": "Đã đổi mức ưu tiên I/O của {count} tiến trình; {failed} tiến trình không đổi được: {error}"
+    },
+    "done": "Đã đặt mức ưu tiên I/O của {name} thành “{priority}”."
+  },
+  "memoryPriority": {
+    "failed": "Không đổi được mức ưu tiên bộ nhớ của {name}. {error}",
+    "partial": {
+      "other": "Đã đổi mức ưu tiên bộ nhớ của {count} tiến trình; {failed} tiến trình không đổi được: {error}"
+    },
+    "done": "Đã đặt mức ưu tiên bộ nhớ của {name} thành “{priority}”."
+  },
+  "efficiency": {
+    "on": {
+      "failed": "Không bật được Chế độ tiết kiệm cho {name}. {error}",
+      "partial": {
+        "other": "Đã bật Chế độ tiết kiệm cho {count} tiến trình; {failed} tiến trình không đổi được (bị từ chối truy cập hoặc đã thoát)."
+      },
+      "done": "Đã bật Chế độ tiết kiệm cho {name}."
+    },
+    "off": {
+      "failed": "Không tắt được Chế độ tiết kiệm cho {name}. {error}",
+      "partial": {
+        "other": "Đã tắt Chế độ tiết kiệm cho {count} tiến trình; {failed} tiến trình không đổi được (bị từ chối truy cập hoặc đã thoát)."
+      },
+      "done": "Đã tắt Chế độ tiết kiệm cho {name}."
+    }
+  },
+  "suspend": {
+    "title": "Tạm ngưng {name}?",
+    "body": "PID {pid} sẽ ngừng chạy cho đến khi được tiếp tục; cửa sổ của nó sẽ không phản hồi và kết nối mạng có thể bị ngắt.",
+    "bodyGroup": {
+      "other": "Toàn bộ {count} tiến trình của {name} sẽ ngừng chạy cho đến khi được tiếp tục; cửa sổ của chúng sẽ không phản hồi và kết nối mạng có thể bị ngắt."
+    },
+    "confirm": "Tạm ngưng",
+    "error": {
+      "refused": "Đây là tiến trình hệ thống, tiến trình đang bị Windows đóng băng, hoặc tiến trình mà nếu tạm ngưng thì màn hình hay VietTask sẽ ngừng phản hồi.",
+      "critical": "{name} là tiến trình hệ thống quan trọng. Tạm ngưng nó sẽ làm Windows ngừng phản hồi nên thao tác đã bị chặn.",
+      "stillSuspended": "{name} có thể vẫn đang bị tạm ngưng: một số luồng chưa chạy tiếp được hoặc không đọc được trạng thái. Hãy thử lại."
+    },
+    "on": {
+      "failed": "Không tạm ngưng được {name}. {error}",
+      "partial": {
+        "other": "Đã tạm ngưng {count} tiến trình; {failed} tiến trình không tạm ngưng được: {error}"
+      },
+      "done": "Đã tạm ngưng {name}."
+    },
+    "off": {
+      "failed": "Không cho {name} chạy tiếp được. {error}",
+      "partial": {
+        "other": "Đã cho {count} tiến trình chạy tiếp; {failed} tiến trình không chạy tiếp được: {error}"
+      },
+      "done": "Đã cho {name} chạy tiếp."
+    }
+  },
+  "ruleScope": {
+    "title": "Thêm quy tắc cho mọi tiến trình có tên này?",
+    "body": "Quy tắc khớp theo tên tệp chạy {name}. Quy tắc sẽ áp dụng cho mọi tiến trình có tên này, dù thuộc ứng dụng nào hay cài ở đâu.",
+    "confirm": "Tiếp tục đến phần đặt quy tắc"
+  },
+  "copied": "Đã sao chép {what}.",
+  "staleProcess": "Thông tin về tiến trình này đã cũ. Hãy làm mới rồi thử lại.",
+  "copyWhat": {
+    "path": "đường dẫn",
+    "name": "tên",
+    "windowTitle": "tiêu đề cửa sổ",
+    "imageName": "tên tệp chạy",
+    "commandLine": "dòng lệnh",
+    "details": "chi tiết",
+    "version": "số phiên bản"
+  },
+  "dump": {
+    "writing": "Đang tạo tệp kết xuất bộ nhớ của {name}…",
+    "done": "Đã tạo tệp kết xuất bộ nhớ của {name}",
+    "failed": "Không tạo được tệp kết xuất bộ nhớ của {name}. {error}",
+    "error": {
+      "accessDenied": "Bị từ chối truy cập {name}. Hãy chạy VietTask bằng quyền quản trị để tạo tệp kết xuất bộ nhớ.",
+      "accessDeniedPrivileged": "{name} được Windows bảo vệ nên không tạo được tệp kết xuất bộ nhớ.",
+      "refused": "Không thể tạo tệp kết xuất bộ nhớ cho {name}."
+    }
+  },
+  "debug": {
+    "title": "Gỡ lỗi {name}?",
+    "body": "{debugger} sẽ gắn vào PID {pid}. Tiến trình có thể tạm dừng trong lúc gỡ lỗi và có thể thoát khi gỡ lỗi kết thúc; dữ liệu chưa lưu sẽ bị mất.",
+    "started": "Đã mở {debugger} cho {name}.",
+    "failed": "Không gỡ lỗi được {name}. {error}",
+    "error": {
+      "accessDenied": "Bị từ chối truy cập {name}. Hãy chạy VietTask bằng quyền quản trị để gỡ lỗi.",
+      "accessDeniedPrivileged": "{name} được Windows bảo vệ nên không gỡ lỗi được.",
+      "refused": "Không thể gỡ lỗi {name}: khi nó tạm dừng, màn hình hoặc VietTask sẽ ngừng phản hồi.",
+      "critical": "{name} là tiến trình hệ thống quan trọng. Nếu nó thoát khi gỡ lỗi kết thúc, Windows sẽ bị sập nên thao tác đã bị chặn.",
+      "criticalityUnknown": "Không kiểm tra được {name} có phải tiến trình hệ thống quan trọng hay không. Đã chặn gỡ lỗi."
+    }
+  },
+  "selection": {
+    "end": {
+      "title": {
+        "other": "Kết thúc {count} tiến trình đã chọn?"
+      },
+      "body": "Gồm {names}. Dữ liệu chưa lưu sẽ bị mất.",
+      "done": {
+        "other": "Đã kết thúc {count} tiến trình."
+      }
+    },
+    "suspend": {
+      "title": {
+        "other": "Tạm ngưng {count} tiến trình đã chọn?"
+      },
+      "body": "Gồm {names}. Các tiến trình này sẽ ngừng chạy cho đến khi được tiếp tục; cửa sổ của chúng sẽ không phản hồi và kết nối mạng có thể bị ngắt.",
+      "on": {
+        "failed": "Không tạm ngưng được các tiến trình đã chọn. {error}",
+        "done": {
+          "other": "Đã tạm ngưng {count} tiến trình."
+        }
+      },
+      "off": {
+        "failed": "Không cho các tiến trình đã chọn chạy tiếp được. {error}",
+        "done": {
+          "other": "Đã cho {count} tiến trình chạy tiếp."
+        }
+      }
+    },
+    "priority": {
+      "confirmTitle": {
+        "other": "Đặt {count} tiến trình đã chọn ở mức ưu tiên Thời gian thực?"
+      },
+      "failed": "Không đổi được mức ưu tiên của các tiến trình đã chọn. {error}",
+      "done": {
+        "other": "Đã đặt mức ưu tiên của {count} tiến trình thành “{priority}”."
+      }
+    },
+    "ioPriority": {
+      "failed": "Không đổi được mức ưu tiên I/O của các tiến trình đã chọn. {error}",
+      "done": {
+        "other": "Đã đặt mức ưu tiên I/O của {count} tiến trình thành “{priority}”."
+      }
+    },
+    "memoryPriority": {
+      "failed": "Không đổi được mức ưu tiên bộ nhớ của các tiến trình đã chọn. {error}",
+      "done": {
+        "other": "Đã đặt mức ưu tiên bộ nhớ của {count} tiến trình thành “{priority}”."
+      }
+    },
+    "efficiency": {
+      "on": {
+        "failed": "Không bật được Chế độ tiết kiệm cho các tiến trình đã chọn. {error}",
+        "done": {
+          "other": "Đã bật Chế độ tiết kiệm cho {count} tiến trình."
+        }
+      },
+      "off": {
+        "failed": "Không tắt được Chế độ tiết kiệm cho các tiến trình đã chọn. {error}",
+        "done": {
+          "other": "Đã tắt Chế độ tiết kiệm cho {count} tiến trình."
+        }
+      }
+    },
+    "cores": {
+      "failed": "Không đổi được nhân CPU mà các tiến trình đã chọn được dùng. {error}",
+      "done": "Các tiến trình đã chọn giờ dùng những nhân này: {cores}.",
+      "lifted": "Các tiến trình đã chọn lại được dùng mọi nhân.",
+      "undone": "Đã hoàn tác việc đổi nhân của các tiến trình đã chọn.",
+      "held": "Một số tiến trình đã chọn còn chịu giới hạn khác. Các nhân thực sự dùng được: {cores}.",
+      "confined": "Đã bỏ giới hạn nhân của các tiến trình đã chọn, nhưng một số chỉ dùng được các nhân trong nhóm bộ xử lý hiện tại cho đến khi được khởi động lại."
+    }
+  },
+  "window": {
+    "failed": "Không điều khiển được cửa sổ của {name}. {error}",
+    "error": {
+      "accessDenied": "Bị từ chối truy cập. Hãy chạy VietTask bằng quyền quản trị rồi thử lại.",
+      "accessDeniedPrivileged": "Cửa sổ từ chối thao tác, kể cả khi có quyền quản trị.",
+      "windowRejected": "Cửa sổ từ chối thao tác.",
+      "notFound": "Cửa sổ đã đóng hoặc tiến trình đã thoát.",
+      "refused": "VietTask không cho phép điều khiển cửa sổ này."
+    }
+  },
+  "error": {
+    "accessDenied": "Bị từ chối truy cập. Hãy bật dịch vụ đặc quyền trong Cài đặt, hoặc chạy VietTask bằng quyền quản trị.",
+    "accessDeniedPrivileged": "Windows từ chối thao tác, kể cả khi có quyền quản trị. Có thể Windows hoặc phần mềm bảo mật đang bảo vệ tiến trình này.",
+    "serviceOutdated": "Bị từ chối truy cập. Phiên bản dịch vụ đặc quyền không tương thích; hãy cập nhật dịch vụ rồi thử lại.",
+    "refused": "VietTask không cho phép thao tác này trên tiến trình này.",
+    "notFound": "Tiến trình đã thoát.",
+    "notFoundNamed": "{name} đã thoát."
+  },
+  "cores": {
+    "failed": "Không đổi được nhân CPU mà {name} được dùng. {error}",
+    "partial": {
+      "other": "Đã đổi nhân của {count} tiến trình; {failed} tiến trình không đổi được: {error}"
+    },
+    "done": "{name} giờ dùng những nhân này: {cores}.",
+    "lifted": "{name} lại được dùng mọi nhân.",
+    "undone": "Đã hoàn tác việc đổi nhân của {name}.",
+    "held": "{name} còn chịu giới hạn khác. Các nhân thực sự dùng được: {cores}.",
+    "confined": "Đã bỏ giới hạn nhân của {name}, nhưng nó chỉ dùng được các nhân trong nhóm bộ xử lý hiện tại cho đến khi được khởi động lại."
+  }
+}

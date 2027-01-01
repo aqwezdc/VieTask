@@ -212,8 +212,8 @@ mod tests {
         assert_eq!(
             restart_args(
                 false,
-                "dev.argus.taskmanager",
-                "dev.argus.taskmanager",
+                "vn.viettask.taskmanager",
+                "vn.viettask.taskmanager",
                 false,
                 pid(4242)
             ),
@@ -222,8 +222,8 @@ mod tests {
         assert_eq!(
             restart_args(
                 false,
-                "dev.argus.taskmanager.custom",
-                "dev.argus.taskmanager",
+                "vn.viettask.taskmanager.custom",
+                "vn.viettask.taskmanager",
                 true,
                 Predecessor {
                     pid: 99,
@@ -232,7 +232,7 @@ mod tests {
             ),
             vec![
                 "--identifier",
-                "dev.argus.taskmanager.custom",
+                "vn.viettask.taskmanager.custom",
                 "--hidden",
                 AFTER_EXIT_ARG,
                 "99",
@@ -242,15 +242,15 @@ mod tests {
         assert_eq!(
             restart_args(
                 true,
-                "dev.argus.taskmanager.test.transfer",
-                "dev.argus.taskmanager",
+                "vn.viettask.taskmanager.test.transfer",
+                "vn.viettask.taskmanager",
                 false,
                 pid(1234)
             ),
             vec![
                 "--test",
                 "--identifier",
-                "dev.argus.taskmanager.test.transfer",
+                "vn.viettask.taskmanager.test.transfer",
                 AFTER_EXIT_ARG,
                 "1234"
             ]

@@ -1,0 +1,416 @@
+{
+  "metric": {
+    "peak": "Cao nhất {value}"
+  },
+  "copied": {
+    "name": "tên",
+    "namePid": "tên và PID"
+  },
+  "noRecordAt": "Không có dữ liệu tại thời điểm này",
+  "earliest": "Dữ liệu sớm nhất",
+  "note": "Thường ghi 5 giây một lần, hoặc thưa hơn nếu chạy nền lấy số liệu chậm hơn. 10 phút gần nhất có đủ mọi lần đo.",
+  "off": "Đang tắt ghi lịch sử. <link>Mở Cài đặt</link>",
+  "watch": {
+    "title": "Theo dõi tiến trình",
+    "empty": "Chọn “Theo dõi tiến trình” trong menu chuột phải hoặc phần chi tiết của một tiến trình để liên tục ghi bộ nhớ, CPU, GPU, ổ đĩa và mạng của chương trình đó, kể cả khi nó không nằm trong nhóm dùng nhiều nhất.",
+    "openProcesses": "Tới trang Tiến trình",
+    "start": "Theo dõi tiến trình",
+    "stop": "Dừng ghi",
+    "delete": "Xóa bản ghi",
+    "note": "Dữ liệu được giữ tối đa 7 ngày; phải bật theo dõi lại sau khi khởi động lại VietTask.",
+    "metric": {
+      "memory": "Working set riêng",
+      "commit": "Bộ nhớ cam kết riêng"
+    },
+    "state": {
+      "recording": "Đang ghi",
+      "gap": "Không có số liệu hợp lệ",
+      "exited": "Tiến trình này đã thoát",
+      "stopped": "Đã dừng ghi",
+      "interrupted": "Việc ghi bị gián đoạn và chưa được tiếp tục",
+      "limit": "Đã chạm giới hạn ghi"
+    },
+    "error": {
+      "unavailable": "Bộ lấy số liệu không trả lời kịp nên chưa rõ kết quả; hãy xem trạng thái ghi trước khi thử lại.",
+      "identity": "Không xác nhận được tiến trình đã chọn. Hãy làm mới rồi thử lại.",
+      "access": "Quyền hiện tại không đọc được tiến trình này.",
+      "existing": "Đã có một lượt theo dõi. Hãy dừng và xóa nó trước khi bắt đầu lượt khác.",
+      "missing": "Chưa có lượt theo dõi nào.",
+      "storage": "Không đọc hoặc ghi được bản ghi. Đã dừng ghi.",
+      "invalid": "Bản ghi bị hỏng hoặc có định dạng không hỗ trợ. Bạn có thể xóa nó."
+    },
+    "runSummary": "Đang hiện {shown}/{total} lần chạy; lần này đã lưu {points} điểm",
+    "damaged": "Một số dữ liệu bị hỏng. Các khoảng bị ảnh hưởng được để trống.",
+    "earlierRuns": "Những lần chạy trước",
+    "latestRuns": "Lần chạy mới nhất",
+    "waiting": "Đang chờ lần chạy tiếp theo",
+    "liveCount": "{count} đang chạy",
+    "unconfirmed": "Không xác nhận được {count} tiến trình cùng tên; đang thử lại mỗi phút một lần.",
+    "column": {
+      "pid": "PID",
+      "started": "Bắt đầu lúc",
+      "last": "Lần ghi cuối",
+      "duration": "Thời lượng",
+      "points": "Số điểm",
+      "state": "Trạng thái"
+    }
+  },
+  "instanceUnavailable": "Tiến trình {name} (PID {pid}) đã được ghi lại này đã thoát hoặc không xác nhận được danh tính.",
+  "range": {
+    "5m": "5 phút",
+    "1h": "1 giờ",
+    "3h": "3 giờ",
+    "6h": "6 giờ",
+    "1d": "1 ngày",
+    "3d": "3 ngày",
+    "7d": "7 ngày",
+    "30d": "30 ngày",
+    "all": "Tất cả",
+    "custom": "Tùy chọn",
+    "customMenu": "Tùy chọn…"
+  },
+  "now": "Bây giờ",
+  "withOffset": "{time} ({offset})",
+  "live": {
+    "on": "Trực tiếp",
+    "onTitle": "Tạm dừng bám theo số liệu mới nhất",
+    "off": "Về mới nhất",
+    "offTitle": "Tiếp tục bám theo số liệu mới nhất (nhấp chuột phải vào biểu đồ hoặc nhấn End)"
+  },
+  "toast": {
+    "latest": "Đã về số liệu mới nhất",
+    "paused": "Đã tạm dừng cập nhật"
+  },
+  "menu": {
+    "band": "Hiện khoảng từ thấp nhất đến cao nhất",
+    "settings": "Cài đặt lịch sử…",
+    "needsService": "Cần dịch vụ đặc quyền",
+    "notRecorded": "Không được ghi",
+    "curve": "Hiện đường cong trên biểu đồ",
+    "curveOff": "Bỏ đường cong khỏi biểu đồ",
+    "copy": "Sao chép tên và PID",
+    "none": "Không có",
+    "showTitle": "Hiện ở làn hiện tại",
+    "addTitle": "Thêm một làn",
+    "overlayTitle": "Chồng thêm số liệu thứ hai (trục phải)",
+    "byService": "Do dịch vụ đặc quyền cung cấp"
+  },
+  "group": {
+    "cpu": "Bộ xử lý",
+    "memory": "Bộ nhớ",
+    "disk": "Lưu trữ",
+    "network": "Mạng",
+    "gpu": "Đồ họa",
+    "battery": "Pin",
+    "system": "Hệ thống"
+  },
+  "reading": {
+    "long": {
+      "cpu": "Mức sử dụng CPU",
+      "memUsed": "Bộ nhớ đang dùng",
+      "disk": "Đọc và ghi ổ đĩa",
+      "network": "Gửi và nhận qua mạng",
+      "gpu": "Mức sử dụng GPU",
+      "battery": "Mức pin",
+      "cpuKernel": "Thời gian CPU ở kernel",
+      "cpuClock": "Tốc độ CPU",
+      "cpuPower": "Công suất gói CPU",
+      "cpuTemp": "Nhiệt độ CPU",
+      "cpuVoltage": "Điện áp nhân CPU",
+      "commitUsed": "Bộ nhớ đã cam kết",
+      "memCached": "Bộ nhớ đệm",
+      "memCompressed": "Bộ nhớ nén",
+      "pagedPool": "Vùng nhớ phân trang",
+      "nonpagedPool": "Vùng nhớ không phân trang",
+      "memoryTemp": "Nhiệt độ bộ nhớ",
+      "batteryRate": "Công suất sạc và xả pin",
+      "batteryVoltage": "Điện áp pin",
+      "batteryTemp": "Nhiệt độ pin",
+      "processes": "Tiến trình",
+      "threads": "Luồng",
+      "handles": "Handle",
+      "npu": "Mức sử dụng NPU"
+    },
+    "short": {
+      "cpuKernel": "Kernel",
+      "cpuClock": "Tốc độ CPU",
+      "cpuPower": "Công suất CPU",
+      "cpuTemp": "Nhiệt CPU",
+      "cpuVoltage": "Điện áp CPU",
+      "commitUsed": "Đã cam kết",
+      "memCached": "Bộ nhớ đệm",
+      "memCompressed": "Đã nén",
+      "pagedPool": "Phân trang",
+      "nonpagedPool": "Không phân trang",
+      "memoryTemp": "Nhiệt bộ nhớ",
+      "batteryRate": "Công suất pin",
+      "batteryVoltage": "Điện áp pin",
+      "batteryTemp": "Nhiệt pin"
+    }
+  },
+  "device": {
+    "fan": "Quạt {name}",
+    "diskOf": "Đọc và ghi {name}",
+    "nicOf": "Gửi và nhận {name}",
+    "diskActive": "Thời gian hoạt động {name}",
+    "diskResponse": "Thời gian phản hồi trung bình {name}",
+    "deviceTemp": "Nhiệt độ {name}",
+    "gpuUtil": "Mức sử dụng {name}",
+    "gpuDedicated": "Bộ nhớ GPU riêng {name}",
+    "gpuShared": "Bộ nhớ GPU chung {name}",
+    "gpuPower": "Công suất {name}",
+    "gpuClock": "Tốc độ {name}",
+    "gpuHotspot": "Nhiệt độ điểm nóng {name}",
+    "gpuMemoryTemp": "Nhiệt độ VRAM {name}",
+    "gpuFan": "Quạt {name}"
+  },
+  "part": {
+    "read": "Đọc",
+    "write": "Ghi",
+    "receive": "Nhận",
+    "send": "Gửi"
+  },
+  "gap": {
+    "sleep": "Ngủ",
+    "shutdown": "Tắt máy hoặc khởi động lại",
+    "notRunning": "VietTask không chạy",
+    "off": "Tắt ghi",
+    "unknown": "Không có dữ liệu",
+    "tip": "Không có dữ liệu: {reason}",
+    "missing": "Không có số liệu hợp lệ"
+  },
+  "duration": {
+    "seconds": {
+      "other": "{count} giây"
+    },
+    "minutes": {
+      "other": "{count} phút"
+    },
+    "hoursMinutes": "{hours} giờ {minutes} phút",
+    "daysHours": "{days} ngày {hours} giờ"
+  },
+  "drop": {
+    "overlay": "Chồng lên làn này (trục phải)",
+    "lane": "Làn mới",
+    "move": "Chuyển tới đây"
+  },
+  "lane": {
+    "add": "Làn",
+    "addTitle": "Thêm một làn",
+    "grip": "Kéo để đổi thứ tự",
+    "remove": "Bỏ làn này"
+  },
+  "overlay": {
+    "add": "Chồng thêm",
+    "addTitle": "Chồng thêm số liệu thứ hai lên trục phải",
+    "shared": "Dùng chung trục trái",
+    "right": "Trục phải",
+    "remove": "Bỏ số liệu chồng thêm",
+    "change": "Đổi số liệu chồng thêm"
+  },
+  "unrecorded": {
+    "title": "Không có dữ liệu về {name}",
+    "hint": "Có thể máy không có thiết bị hoặc bộ đếm cần thiết.",
+    "serviceTitle": "{name} cần dịch vụ đặc quyền",
+    "serviceHint": "Việc ghi bắt đầu từ lần đo kế tiếp sau khi bật dịch vụ. Các khoảng trước đó vẫn trống.",
+    "install": "Cài dịch vụ đặc quyền…",
+    "sensorsState": "Cảm biến kernel: {state}",
+    "sensorsOff": "Cảm biến kernel đang tắt"
+  },
+  "tip": {
+    "second": "Số liệu từng giây",
+    "every": "Số liệu mỗi {seconds} giây",
+    "frame": "Bản ghi 5 giây",
+    "average": "Trung bình",
+    "allGpus": "Mức dùng trên mọi GPU (không ghi riêng từng GPU)",
+    "gpuMemoryPeaks": "Mọi bộ điều hợp GPU · Tổng VRAM cao nhất của các tiến trình",
+    "hint": "Nhấp để ghim · Nhấp chuột phải để về mới nhất · Esc để xóa",
+    "otherPrograms": {
+      "other": "{count} chương trình khác"
+    }
+  },
+  "tab": {
+    "add": "Hiện trong làn mới",
+    "title": "Nhấp để hiện ở làn hiện tại; kéo vào biểu đồ để chồng thêm hoặc thêm làn",
+    "more": "Số liệu khác"
+  },
+  "table": {
+    "latest": "Tiến trình lúc {time} (mới nhất)",
+    "moment": "Tiến trình lúc {time}",
+    "range": "Tiến trình trong {range}",
+    "pid": "PID {pid}",
+    "lastSeen": "Lần cuối VietTask thấy nó đang chạy: {mark}",
+    "loading": "Đang đọc…",
+    "modeMoment": "Thời điểm",
+    "modeRange": "Khoảng",
+    "columns": "Cột",
+    "chooser": {
+      "moment": "Cột cho “Thời điểm”",
+      "range": "Cột cho “Khoảng”"
+    },
+    "trend": "Biểu đồ xu hướng nhỏ",
+    "resetColumns": "Khôi phục cột mặc định",
+    "rest": {
+      "other": "Còn {count} tiến trình nữa"
+    },
+    "search": "Tìm tiến trình",
+    "emptyRange": "Không ghi được tiến trình nào trong khoảng này",
+    "netService": "Muốn ghi mức dùng mạng của từng tiến trình khi chạy quyền thường thì cần dịch vụ đặc quyền.",
+    "live": "Tiến trình mới nhất"
+  },
+  "column": {
+    "moment": {
+      "cpu": "CPU",
+      "mem": "Bộ nhớ",
+      "disk": "Ổ đĩa",
+      "diskRead": "Đọc ổ đĩa",
+      "diskWrite": "Ghi ổ đĩa",
+      "io": "I/O",
+      "net": "Mạng",
+      "gpu": "GPU",
+      "gpuMem": "Bộ nhớ GPU riêng",
+      "power": "Mức dùng điện",
+      "threads": "Luồng",
+      "handles": "Handle",
+      "npu": "NPU"
+    },
+    "range": {
+      "cpu": "CPU trung bình",
+      "cpuMax": "CPU cao nhất",
+      "mem": "Bộ nhớ cao nhất",
+      "disk": "Đã đọc và ghi ổ đĩa",
+      "diskRead": "Đã đọc ổ đĩa",
+      "diskWrite": "Đã ghi ổ đĩa",
+      "io": "I/O đã truyền",
+      "net": "Mạng đã truyền",
+      "gpu": "GPU trung bình",
+      "gpuMem": "Bộ nhớ GPU riêng cao nhất",
+      "power": "Mức dùng điện",
+      "seen": "Thời gian được ghi",
+      "threads": "Luồng",
+      "handles": "Handle",
+      "npu": "NPU trung bình"
+    },
+    "trend": "Xu hướng · {name}",
+    "trendTitle": "Thay đổi trong khoảng đã chọn, theo số liệu của làn trên cùng"
+  },
+  "trend": {
+    "cpu": "CPU",
+    "mem": "Bộ nhớ",
+    "disk": "Ổ đĩa",
+    "net": "Mạng",
+    "gpu": "GPU",
+    "npu": "NPU"
+  },
+  "clearCursor": "Xóa điểm đánh dấu (Esc)",
+  "selection": {
+    "zoom": "Phóng to vùng chọn"
+  },
+  "copy": {
+    "text": "{name} (PID {pids})"
+  },
+  "error": {
+    "directory": "Hãy chọn thư mục ghi được với đường dẫn đầy đủ; vị trí mới và vị trí hiện tại không được nằm trong nhau.",
+    "standardRights": "VietTask chạy bằng quyền thường không ghi được vào thư mục này nên lịch sử sẽ không được lưu khi mở bằng quyền thường. Hãy chọn thư mục khác.",
+    "move": "Không chuyển được lịch sử. Hãy kiểm tra xem nơi đến có tệp trùng tên không và quyền truy cập của cả hai thư mục.",
+    "save": "Không lưu được cài đặt lịch sử.",
+    "open": "Không mở được thư mục lịch sử trong File Explorer.",
+    "clear": "Không xóa được lịch sử. Hãy kiểm tra quyền của thư mục và xem các tệp có đang được dùng không."
+  },
+  "picker": {
+    "title": "Tùy chọn khoảng thời gian",
+    "last5m": "5 phút vừa qua",
+    "last15m": "15 phút vừa qua",
+    "last1h": "1 giờ vừa qua",
+    "last6h": "6 giờ vừa qua",
+    "last24h": "24 giờ vừa qua",
+    "today": "Hôm nay",
+    "yesterday": "Hôm qua",
+    "last7d": "7 ngày vừa qua",
+    "last30d": "30 ngày vừa qua",
+    "all": "Mọi dữ liệu",
+    "month": "{month} {year}",
+    "weekdays": "T2 T3 T4 T5 T6 T7 CN",
+    "start": "Bắt đầu",
+    "end": "Kết thúc",
+    "apply": "Áp dụng",
+    "follow": "Bám theo dữ liệu mới nhất khi kết thúc là bây giờ",
+    "overview": "Hiện tổng quan 30 ngày và sự kiện",
+    "dayTip": {
+      "other": "{date} · đã ghi {count} giờ · CPU trung bình {cpu}"
+    },
+    "error": {
+      "format": "Nhập thời gian theo dạng {example}",
+      "order": "Thời điểm kết thúc phải sau thời điểm bắt đầu",
+      "none": "Lúc đó chưa ghi gì (dữ liệu đầu tiên từ {first})",
+      "empty": "Chưa có dữ liệu"
+    },
+    "heatTitle": "Tổng quan 30 ngày",
+    "heatHint": "Mỗi ô là một giờ",
+    "noRecord": "Không có dữ liệu",
+    "heat": {
+      "cpu": "Mức dùng CPU",
+      "gpu": "Mức dùng GPU",
+      "mem": "Mức dùng bộ nhớ",
+      "temp": "Nhiệt độ CPU",
+      "net": "Nhận qua mạng",
+      "npu": "Mức dùng NPU"
+    },
+    "eventsTitle": "Sự kiện",
+    "eventsCount": {
+      "other": "{range} · {count} sự kiện"
+    },
+    "noEvents": "Không có sự kiện trong những ngày đã chọn",
+    "eventsLoading": "Đang tìm sự kiện…",
+    "filter": {
+      "all": "Tất cả",
+      "cpu": "CPU",
+      "temp": "Nhiệt độ",
+      "mem": "Bộ nhớ",
+      "gpu": "GPU",
+      "net": "Mạng",
+      "disk": "Ổ đĩa",
+      "gap": "Không có dữ liệu",
+      "npu": "NPU"
+    },
+    "event": {
+      "cpu": "CPU tải cao",
+      "temp": "CPU quá nóng",
+      "mem": "Thiếu bộ nhớ",
+      "gpu": "GPU tải cao kéo dài",
+      "net": "Tải xuống nhiều",
+      "disk": "Ổ đĩa bận",
+      "npu": "NPU tải cao kéo dài"
+    },
+    "eventPeak": "{time} · cao nhất {peak}"
+  },
+  "chooser": {
+    "search": "Tìm số liệu",
+    "all": "Tất cả",
+    "empty": "Không có số liệu phù hợp"
+  },
+  "devicePart": {
+    "diskOf": "Đọc và ghi",
+    "diskActive": "Thời gian hoạt động",
+    "diskResponse": "Thời gian phản hồi trung bình",
+    "deviceTemp": "Nhiệt độ",
+    "nicOf": "Gửi và nhận",
+    "gpuUtil": "Mức sử dụng",
+    "gpuDedicated": "Bộ nhớ GPU riêng",
+    "gpuShared": "Bộ nhớ GPU chung",
+    "gpuPower": "Công suất",
+    "gpuClock": "Tốc độ",
+    "gpuHotspot": "Nhiệt độ điểm nóng",
+    "gpuMemoryTemp": "Nhiệt độ VRAM",
+    "gpuFan": "Quạt"
+  },
+  "page": {
+    "system": "Lịch sử hệ thống"
+  },
+  "notSaved": {
+    "denied": "Lịch sử không được lưu: VietTask không ghi được vào thư mục lịch sử.",
+    "full": "Lịch sử không được lưu: ổ đĩa chứa thư mục lịch sử đã đầy.",
+    "other": "Lịch sử không được lưu: ghi vào thư mục lịch sử thất bại. Xem chi tiết trong nhật ký chẩn đoán.",
+    "locate": "Đổi vị trí"
+  }
+}

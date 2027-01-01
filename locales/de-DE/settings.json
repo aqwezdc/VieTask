@@ -219,7 +219,7 @@
     "install": {
       "title": "Privilegierten Dienst aktivieren?",
       "body": "Der Dienst startet mit Windows. Argus kann ohne erneute Freigabe:\n· Prozesse beliebiger Benutzer beenden, anhalten oder fortsetzen, ausgenommen kritische Systemprozesse, und deren Priorität, CPU-Kerne und Effizienzmodus ändern;\n· beliebige Windows-Dienste starten, beenden und löschen und ihren Starttyp ändern, einschließlich Diensten von Sicherheitssoftware und Windows Update;\n· beliebige IPv4 TCP-Verbindungen schließen und Benutzernamen, Dateisperren, Netzwerkverkehr sowie Datenträger-Lese- und Schreibzugriffe aller Prozesse abfragen;\n· SMART-Daten der Datenträger und Kernelsensoren ausschließlich lesend abfragen.\n\nNur geprüfte Argus-Kopien dieses Kontos können den Dienst nutzen. Nur für ein persönliches Konto installieren. Die Installation erfordert Administratorrechte. Der Dienst lässt sich in den Einstellungen entfernen.",
-      "portableWarning": "Sie nutzen die portable Version ohne Windows-Deinstallationseintrag. Die Installation registriert einen Autostart-Dienst unter Program Files\\Argus Privileged; deinstallieren Sie den Dienst oder nutzen Sie „Systemkomponenten bereinigen“ in den Einstellungen, bevor Sie diese Datei löschen. Für den Alltag wird die installierte Version empfohlen.",
+      "portableWarning": "Sie nutzen die portable Version ohne Windows-Deinstallationseintrag. Die Installation registriert einen Autostart-Dienst unter Program Files\\VietTask Privileged; deinstallieren Sie den Dienst oder nutzen Sie „Systemkomponenten bereinigen“ in den Einstellungen, bevor Sie diese Datei löschen. Für den Alltag wird die installierte Version empfohlen.",
       "action": "Installieren und aktivieren"
     },
     "uninstall": {
@@ -258,7 +258,7 @@
     "confirm": {
       "title": "Task-Manager ersetzen?",
       "body": "Strg+Umschalt+Esc und andere Task-Manager-Aufrufe öffnen Argus. Die Änderung gilt für den gesamten PC; andere Konten öffnen weiterhin den Windows-Task-Manager. Die Aktivierung erfordert eine Administratorfreigabe. Schlägt der Start fehl, wird versucht, den Windows-Task-Manager zu öffnen. Bewahren Sie das unabhängige Wiederherstellungsprogramm auf, damit die Wiederherstellung auch ohne Oberfläche oder Dienst möglich bleibt.",
-      "portableWarning": "Sie nutzen die portable Version ohne Windows-Deinstallationseintrag. Löschen Sie diese Datei oder den Ordner Argus Privileged nicht bei aktiver Ersetzung, sonst schlagen Task-Manager-Verknüpfungen fehl; stellen Sie zuerst den Windows Task-Manager wieder her oder nutzen Sie „Systemkomponenten bereinigen“."
+      "portableWarning": "Sie nutzen die portable Version ohne Windows-Deinstallationseintrag. Löschen Sie diese Datei oder den Ordner VietTask Privileged nicht bei aktiver Ersetzung, sonst schlagen Task-Manager-Verknüpfungen fehl; stellen Sie zuerst den Windows Task-Manager wieder her oder nutzen Sie „Systemkomponenten bereinigen“."
     },
     "enable": "Ersetzung aktivieren",
     "restore": "Windows-Task-Manager wiederherstellen",
@@ -728,7 +728,7 @@
     "afterOnboarding": "Setzen Sie die Einrichtung nach der Autorisierung fort. Argus startet mit den ausgewählten Berechtigungen neu, wenn das Setup abgeschlossen ist.",
     "portableConfirm": {
       "title": "Als Administrator ausführen in der portablen Version aktivieren?",
-      "body": "Dadurch wird eine dauerhafte Aufgabe in der Aufgabenplanung registriert und eine geschützte Kopie unter Program Files\\Argus Privileged abgelegt. Die portable Version hat keinen Deinstallationseintrag; deaktivieren Sie dies oder nutzen Sie „Systemkomponenten bereinigen“, bevor Sie die Datei verschieben oder löschen. Für den Alltag wird die installierte Version empfohlen.",
+      "body": "Dadurch wird eine dauerhafte Aufgabe in der Aufgabenplanung registriert und eine geschützte Kopie unter Program Files\\VietTask Privileged abgelegt. Die portable Version hat keinen Deinstallationseintrag; deaktivieren Sie dies oder nutzen Sie „Systemkomponenten bereinigen“, bevor Sie die Datei verschieben oder löschen. Für den Alltag wird die installierte Version empfohlen.",
       "confirm": "Trotzdem aktivieren"
     }
   },

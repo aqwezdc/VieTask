@@ -362,10 +362,12 @@ impl Desktop {
             )
             .element,
         );
-        if self.kernel_sensors_supported() {
+        if argus_app::edition::UPSTREAM_PROMPTS && self.kernel_sensors_supported() {
             cards.push(self.support_card(cx).element);
         }
-        cards.push(self.community_links(content, window, cx));
+        if argus_app::edition::UPSTREAM_PROMPTS {
+            cards.push(self.community_links(content, window, cx));
+        }
         if self.portable() {
             cards.push(
                 self.setting_text(

@@ -1,0 +1,73 @@
+{
+  "title": "Chạy tác vụ mới",
+  "description": "Mở ứng dụng, thư mục hoặc tài liệu. Có thể kèm tham số khởi chạy.",
+  "command": "Mở",
+  "placeholder": "explorer.exe hoặc đường dẫn ứng dụng",
+  "browse": "Duyệt…",
+  "administrator": "Chạy bằng quyền quản trị",
+  "administratorHint": "Windows sẽ hỏi xin phép trước khi chạy.",
+  "run": "Chạy",
+  "running": "Đang khởi chạy…",
+  "waiting": "Đang chờ Windows khởi chạy tác vụ hoặc hỏi xin phép.",
+  "started": "Đã gửi yêu cầu chạy tác vụ.",
+  "code": "Mã lỗi: {code}",
+  "explorer": {
+    "title": "Khởi động lại Windows Explorer",
+    "restart": "Khởi động lại",
+    "confirm": "Màn hình nền và thanh tác vụ sẽ biến mất trong chốc lát. Các cửa sổ Explorer và thao tác tệp đang chạy có thể bị ảnh hưởng.",
+    "restarting": "Đang khởi động lại Windows Explorer…",
+    "done": "Đã khởi động lại Windows Explorer. Màn hình nền và thanh tác vụ đã sẵn sàng.",
+    "recover": "Chạy Windows Explorer",
+    "errorCode": "{error} ({code})",
+    "error": {
+      "stale": "Windows Explorer đã thoát hoặc đã thay đổi. Hãy làm mới danh sách rồi thử lại.",
+      "unsupported": "Phiên Explorer này không hỗ trợ khởi động lại an toàn. Nó chưa bị đóng.",
+      "permission": "Không truy cập được Explorer của màn hình nền hiện tại. Nó chưa bị đóng.",
+      "prepare": "Không chuẩn bị được môi trường để khởi động lại Explorer. Nó chưa bị đóng.",
+      "shutdown": "Windows Explorer chưa khởi động lại xong. Hãy thử lại sau giây lát.",
+      "restore": "Windows Explorer chưa phục hồi. Chọn Chạy Windows Explorer để mở lại.",
+      "busy": "Windows Explorer đang khởi động lại. Hãy thử lại sau giây lát."
+    }
+  },
+  "error": {
+    "invalid": "Hãy nhập tên ứng dụng, đường dẫn hoặc lệnh hợp lệ, tối đa 8192 ký tự.",
+    "emptyUser": "Hãy nhập tên người dùng hợp lệ (ví dụ DOMAIN\\User hoặc một tài khoản trên máy).",
+    "cancelled": "Bạn đã hủy yêu cầu cấp quyền của Windows. Tác vụ chưa được chạy.",
+    "notFound": "Không tìm thấy ứng dụng hoặc đường dẫn. Hãy kiểm tra lại nội dung nhập hoặc chọn Duyệt.",
+    "accessDenied": "Windows từ chối khởi chạy. Hãy kiểm tra quyền truy cập.",
+    "logonFailed": "Sai tên người dùng hoặc mật khẩu, hoặc tài khoản này không được phép đăng nhập trực tiếp.",
+    "identityUnavailable": "Không lấy được token của danh tính hệ thống đã chọn. Hãy chắc chắn dịch vụ Windows tương ứng không bị tắt.",
+    "standardUnavailable": "Không chuẩn bị được môi trường để chạy bằng quyền thường.",
+    "elevationRequired": "Ứng dụng này cần quyền quản trị. Hãy chọn Chạy bằng quyền quản trị rồi thử lại.",
+    "noAssociation": "Chưa có ứng dụng nào được gán để mở mục này.",
+    "busy": "Một yêu cầu khởi chạy khác vẫn đang xử lý. Hãy thử lại sau giây lát.",
+    "os": "Windows không khởi chạy được tác vụ này."
+  },
+  "identity": {
+    "label": "Chạy với tư cách",
+    "standard": "Người dùng hiện tại (quyền thường)",
+    "administrator": "Người dùng hiện tại (quyền quản trị)",
+    "otherUser": "Người dùng khác…",
+    "system": "SYSTEM",
+    "trustedInstaller": "TrustedInstaller"
+  },
+  "allPrivileges": "Bật toàn bộ đặc quyền",
+  "allPrivilegesHint": "Bật mọi đặc quyền có trong token đích (gỡ lỗi, sao lưu, khôi phục, chiếm quyền sở hữu và các đặc quyền khác).",
+  "otherUser": {
+    "user": "Tên người dùng",
+    "userPlaceholder": "DOMAIN\\User hoặc tài khoản trên máy",
+    "pickSession": "Chọn tài khoản đang đăng nhập",
+    "password": "Mật khẩu",
+    "passwordPlaceholder": "Mật khẩu tài khoản (để trống nếu không có)",
+    "showPassword": "Hiện mật khẩu",
+    "hidePassword": "Ẩn mật khẩu",
+    "elevatedHint": "Chạy bằng token quản trị của tài khoản đích; nếu đang chạy bằng quyền thường, Windows sẽ hỏi xin phép trước."
+  },
+  "danger": {
+    "hint": "Danh tính này có thể sửa tệp hệ thống được bảo vệ và registry.",
+    "title": "Cảnh báo quyền cao",
+    "intro": "Tác vụ này sẽ chạy với danh tính và đặc quyền đã chọn, có thể sửa tệp hệ thống được bảo vệ và registry. Thao tác sai có thể làm hỏng Windows hoặc mất dữ liệu. Hãy kiểm tra kỹ lệnh và tham số bên dưới trước khi tiếp tục.",
+    "identityWithPrivileges": "{identity} · Toàn bộ đặc quyền",
+    "confirm": "Vẫn chạy"
+  }
+}

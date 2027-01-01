@@ -1,0 +1,88 @@
+{
+  "state": {
+    "running": "Đang chạy",
+    "stopped": "Đã dừng",
+    "startPending": "Đang bật",
+    "stopPending": "Đang dừng",
+    "paused": "Tạm dừng",
+    "pausePending": "Đang tạm dừng",
+    "continuePending": "Đang chạy tiếp"
+  },
+  "startType": {
+    "auto": "Tự động",
+    "autoDelayed": "Tự động (chạy trễ)",
+    "manual": "Thủ công",
+    "disabled": "Đã tắt",
+    "boot": "Khi bật máy",
+    "system": "Hệ thống",
+    "pending": "{type} sau khi khởi động lại máy"
+  },
+  "filter": {
+    "all": "Tất cả",
+    "running": "Đang chạy",
+    "stopped": "Đã dừng"
+  },
+  "search": "Tìm theo tên, mô tả hoặc PID",
+  "control": {
+    "start": "Chạy dịch vụ",
+    "stop": "Dừng dịch vụ",
+    "restart": "Khởi động lại dịch vụ",
+    "openConsoleTitle": "Mở cửa sổ Services của Windows"
+  },
+  "menu": {
+    "startType": "Kiểu khởi động: {type}"
+  },
+  "delete": {
+    "title": "Xóa dịch vụ {name}?",
+    "body": "Dịch vụ {service} và các thiết lập của nó sẽ bị xóa. Thao tác này không hoàn tác được, còn tệp chương trình của dịch vụ vẫn được giữ.",
+    "running": "Dịch vụ chưa dừng; Windows sẽ xóa nó khi nó dừng lại.",
+    "system": "Tệp chạy của dịch vụ nằm trong thư mục Windows. Xóa dịch vụ này có thể làm mất tính năng hệ thống hoặc khiến Windows không khởi động được.",
+    "done": "Đã xóa dịch vụ {name}.",
+    "pending": "Dịch vụ {name} đã được đánh dấu để xóa. Windows sẽ xóa khi nó dừng và không còn chương trình nào dùng đến.",
+    "error": {
+      "accessDenied": "Bị từ chối truy cập: không xóa được dịch vụ {name}. Hãy bật dịch vụ đặc quyền trong Cài đặt, hoặc chạy VietTask bằng quyền quản trị.",
+      "notFound": "Không tìm thấy dịch vụ {name}.",
+      "refused": "Không thể xóa dịch vụ {name}.",
+      "serviceOutdated": "Bị từ chối truy cập: không xóa được dịch vụ {name}. Phiên bản dịch vụ đặc quyền không tương thích; hãy cập nhật dịch vụ rồi thử lại.",
+      "generic": "Không xóa được dịch vụ {name}: {error}",
+      "accessDeniedPrivileged": "Windows từ chối yêu cầu xóa dịch vụ “{name}”. Có thể Windows hoặc phần mềm bảo mật đang bảo vệ dịch vụ này."
+    }
+  },
+  "copied": {
+    "name": "tên dịch vụ"
+  },
+  "column": {
+    "display": "Dịch vụ",
+    "startType": "Kiểu khởi động",
+    "description": "Mô tả"
+  },
+  "loading": "Đang đọc dịch vụ…",
+  "noMatch": "Không có dịch vụ phù hợp",
+  "clearFilter": "Xóa bộ lọc",
+  "summary": "Đang chạy {running} trên {total}",
+  "manageHint": "Quản lý phần lớn dịch vụ cần có dịch vụ đặc quyền hoặc quyền quản trị.",
+  "packaged": {
+    "title": "Đổi kiểu khởi động trong registry?",
+    "body": "Windows từ chối đổi kiểu khởi động của dịch vụ thuộc gói ứng dụng “{name}”. VietTask có thể ghi “{type}” vào khóa registry của dịch vụ.\n\nDanh sách dịch vụ sẽ cho biết khi nào cần khởi động lại Windows. Một bản cập nhật ứng dụng có thể đưa kiểu khởi động về như cũ.",
+    "confirm": "Ghi vào registry",
+    "done": "Đã ghi kiểu khởi động vào registry."
+  },
+  "error": {
+    "accessDenied": "Không đủ quyền với dịch vụ “{name}”. Hãy bật dịch vụ đặc quyền trong Cài đặt hoặc chạy VietTask bằng quyền quản trị.",
+    "notFound": "Không tìm thấy dịch vụ {name}.",
+    "refused": "VietTask không thể thay đổi dịch vụ {name}.",
+    "serviceOutdated": "Không thay đổi được dịch vụ {name}: bị từ chối truy cập. Phiên bản dịch vụ đặc quyền không tương thích; hãy cập nhật dịch vụ rồi thử lại.",
+    "accessDeniedPrivileged": "Windows từ chối thay đổi dịch vụ “{name}”. Có thể Windows hoặc phần mềm bảo mật đang bảo vệ dịch vụ này."
+  },
+  "failed": {
+    "start": "Không chạy được dịch vụ {name}: {error}",
+    "stop": "Không dừng được dịch vụ {name}: {error}",
+    "restart": "Không khởi động lại được dịch vụ {name}: {error}",
+    "startType": "Không đổi được kiểu khởi động của dịch vụ {name}: {error}"
+  },
+  "cause": {
+    "notFound": "Không tìm thấy dịch vụ.",
+    "refused": "VietTask không cho phép thao tác này trên dịch vụ.",
+    "accessDeniedPrivileged": "Windows từ chối thao tác. Có thể Windows hoặc phần mềm bảo mật đang bảo vệ dịch vụ này."
+  }
+}

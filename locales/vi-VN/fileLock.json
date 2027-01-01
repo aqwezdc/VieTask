@@ -1,0 +1,48 @@
+{
+  "title": "Ứng dụng nào đang giữ tệp",
+  "intro": "Kéo tệp hoặc thư mục thả vào cửa sổ để kiểm tra.",
+  "dropZone": "Thả tệp hoặc thư mục vào cửa sổ, hoặc",
+  "pickFile": "Chọn tệp",
+  "pickFolder": "Chọn thư mục",
+  "recheck": "Kiểm tra lại",
+  "checking": "Đang kiểm tra…",
+  "error": {
+    "notFound": "Không tìm thấy tệp hoặc thư mục.",
+    "failed": "Kiểm tra thất bại: {error}"
+  },
+  "none": "Không thấy tiến trình nào đang dùng đường dẫn này.",
+  "found": {
+    "other": "Có {count} tiến trình đang dùng các tệp hoặc thư mục này."
+  },
+  "kind": {
+    "service": "Dịch vụ",
+    "explorer": "File Explorer",
+    "console": "Cửa sổ lệnh",
+    "critical": "Quan trọng với hệ thống"
+  },
+  "service": "Dịch vụ {name}",
+  "handleCount": {
+    "other": "{count} handle"
+  },
+  "showProcess": "Xem trong trang Tiến trình",
+  "end": "Kết thúc tác vụ",
+  "checked": {
+    "other": "Đã kiểm tra {count} tệp. {handles}"
+  },
+  "handles": {
+    "service": {
+      "other": "Dịch vụ đặc quyền đã kiểm tra {count} handle."
+    },
+    "local": {
+      "other": "Đã kiểm tra {count} handle bằng quyền hiện tại."
+    },
+    "unfinished": "Chưa quét xong handle."
+  },
+  "incomplete": "Kết quả chưa đầy đủ. Tiến trình không truy cập được: {denied}; handle không đọc được: {skipped}; truy vấn quá thời gian: {timeouts}. {limit}",
+  "limitReached": "Đã chạm giới hạn truy vấn.",
+  "serviceHint": "Bật dịch vụ đặc quyền trong Cài đặt để kiểm tra thêm các tiến trình hệ thống.",
+  "unchecked": {
+    "other": "Không kiểm tra được {count} tệp khác."
+  },
+  "truncated": "Thư mục có quá nhiều tệp, chỉ kiểm tra {count} tệp đầu tiên."
+}

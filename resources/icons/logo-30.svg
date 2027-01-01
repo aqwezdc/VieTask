@@ -1,28 +1,15 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 30 30" width="30" height="30">
-  <!-- Argus at 30 px: whole pixels, 4 × 3 dots. -->
-  <rect x="1" y="1" width="28" height="28" rx="6.5" fill="#1f2228"/>
-  <rect x="1.5" y="1.5" width="27" height="27" rx="6" fill="none" stroke="#fff" stroke-opacity="0.2"/>
-  <g fill="#4cc2ff">
-    <rect x="4" y="5" width="2" height="2" rx="0.5"/>
-    <rect x="22" y="10" width="4" height="4" rx="1.6"/>
-    <rect x="22" y="16" width="4" height="4" rx="1.6"/>
-    <rect x="22" y="22" width="4" height="4" rx="1.6"/>
-  </g>
-  <g fill="#dfe1e5" fill-opacity=".7">
-    <rect x="8" y="5" width="2" height="2" rx="0.5"/>
-    <rect x="12" y="5" width="2" height="2" rx="0.5"/>
-  </g>
-  <g fill="#dfe1e5">
-    <rect x="4" y="22" width="4" height="4" rx="1.6"/>
-    <rect x="10" y="16" width="4" height="4" rx="1.6"/>
-    <rect x="10" y="22" width="4" height="4" rx="1.6"/>
-    <rect x="16" y="22" width="4" height="4" rx="1.6"/>
-  </g>
-  <g fill="#dfe1e5" fill-opacity="0.12">
-    <rect x="4" y="10" width="4" height="4" rx="1.6"/>
-    <rect x="4" y="16" width="4" height="4" rx="1.6"/>
-    <rect x="10" y="10" width="4" height="4" rx="1.6"/>
-    <rect x="16" y="10" width="4" height="4" rx="1.6"/>
-    <rect x="16" y="16" width="4" height="4" rx="1.6"/>
+  <!-- Logo riêng của VietTask: chữ V là một đường đo đi xuống rồi vọt lên tới số liệu mới nhất. -->
+  <defs>
+    <linearGradient id="tile" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#d8343a"/>
+      <stop offset="1" stop-color="#96141f"/>
+    </linearGradient>
+  </defs>
+  <g transform="scale(0.117188)">
+    <rect x="12" y="12" width="232" height="232" rx="56" fill="url(#tile)"/>
+    <path d="M62 74L122 190L186 80" fill="none" stroke="#ffd75e" stroke-width="38" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="190" cy="72" r="31" fill="#b5222b"/>
+    <circle cx="190" cy="72" r="22" fill="#fff"/>
   </g>
 </svg>

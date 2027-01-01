@@ -75,6 +75,7 @@
   "updater": {
     "devBuild": "Le build di sviluppo non cercano aggiornamenti.",
     "noPublicKey": "Questa build non ha una chiave pubblica di firma degli aggiornamenti configurata, quindi gli aggiornamenti non possono essere verificati.",
+    "removed": "This edition does not look for updates or download them.",
     "proxyInvalid": "Indirizzo proxy non valido",
     "proxyNotHttps": "L'indirizzo proxy deve iniziare con https://",
     "proxyQuery": "L'indirizzo proxy non può contenere ? o #",
@@ -270,7 +271,7 @@
     "legacyLayout": "È stato trovato un driver PawnIO precedente, ma il percorso o le informazioni di disinstallazione non corrispondono all'installazione predefinita ufficiale. La migrazione automatica è stata interrotta. Disinstallare la versione precedente tramite App di Windows, quindi installare la versione più recente dal sito web di PawnIO.",
     "driverInUse": "PawnIO non può arrestarsi in questo momento o è ancora in uso da un'altra applicazione. L'aggiornamento è stato interrotto. Chiudere le altre applicazioni che utilizzano i sensori hardware e riprovare; se il problema persiste, riavviare Windows e riprovare.",
     "writableDriverStore": "La directory dell'archivio driver di Windows DriverStore\\FileRepository consente la scrittura agli utenti standard. PawnIO non è stato abilitato. Chiedere a un amministratore di ripristinare le autorizzazioni di questa directory, quindi riprovare.",
-    "unsafeSetupPath": "La directory di staging del programma di installazione di PawnIO non ha superato il controllo di proprietà, autorizzazioni o collegamenti. L'operazione è stata interrotta. Chiedere a un amministratore di controllare Program Files\\Argus Privileged\\setup e la relativa directory superiore.",
+    "unsafeSetupPath": "La directory di staging del programma di installazione di PawnIO non ha superato il controllo di proprietà, autorizzazioni o collegamenti. L'operazione è stata interrotta. Chiedere a un amministratore di controllare Program Files\\VietTask Privileged\\setup e la relativa directory superiore.",
     "notReady": "PawnIO non è in esecuzione correttamente. I sensori del kernel rimangono disattivati. Controllare lo stato del driver o i messaggi di sistema e riprovare.",
     "deviceDisabled": "Il dispositivo PawnIO è disabilitato in Windows. I sensori del kernel rimangono disattivati. Abilitare PawnIO in Gestione dispositivi e riprovare.",
     "storeImageMissing": "PawnIO.sys manca dal pacchetto PawnIO nell'archivio driver di Windows. Seguire la guida alla risoluzione dei problemi per rimuovere il pacchetto danneggiato, quindi riattivare i sensori del kernel.",

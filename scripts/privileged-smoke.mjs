@@ -34,8 +34,8 @@ assert(elevated(), "run as an administrator");
 const root = resolve(import.meta.dirname, "..");
 const output = resolve(option("--output", join(root, "target", "nightly", "privileged")));
 mkdirSync(output, { recursive: true });
-const SERVICE = "ArgusPrivileged";
-const folder = join(process.env.ProgramFiles, "Argus Privileged");
+const SERVICE = "VietTaskPrivileged";
+const folder = join(process.env.ProgramFiles, "VietTask Privileged");
 const sid = currentSid();
 const report = { sid: "current account", steps: [] };
 const step = (name, details = {}) => {

@@ -384,7 +384,7 @@ pub struct Settings {
 impl Default for Settings {
     fn default() -> Self {
         Self {
-            language: Language::default(),
+            language: Language::Locale(crate::edition::DEFAULT_LANGUAGE),
             language_plugin: None,
             theme: Theme::default(),
             onboarding: 0,

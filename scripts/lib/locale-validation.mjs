@@ -28,7 +28,7 @@ export function textErrors(source, text, context = {}) {
 
 const SWITCH = /(?<![\w-])--[a-z][\w-]*/g;
 export function technicalLiterals(source) {
-  const fixed = ["before.debugger", "Program Files\\Argus Privileged\\setup",
+  const fixed = ["before.debugger", "Program Files\\VietTask Privileged\\setup",
     "HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Image File Execution Options\\taskmgr.exe"];
   return new Set([
     ...fixed.filter(value => source.includes(value)),

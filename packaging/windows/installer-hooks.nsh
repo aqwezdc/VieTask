@@ -12,7 +12,7 @@
 !macroend
 
 !macro NSIS_HOOK_POSTINSTALL
-!if "${BUNDLEID}" == "dev.argus.taskmanager"
+!if "${BUNDLEID}" == "vn.viettask.taskmanager"
   ; Restart Manager (CheckIfAppIsRunning) closed only $INSTDIR's argus.exe. An
   ; Argus the task manager replacement opened, left in the tray, is a copy in
   ; the service's folder: it would keep the single-instance lock, so every
@@ -31,7 +31,7 @@
   ; another one. Argus reads the service's state itself when it starts, says
   ; that it is damaged and offers the repair. Never blocks the install.
   ClearErrors
-  ReadRegStr $1 HKLM "SYSTEM\CurrentControlSet\Services\ArgusPrivileged" "ImagePath"
+  ReadRegStr $1 HKLM "SYSTEM\CurrentControlSet\Services\VietTaskPrivileged" "ImagePath"
   ${IfNot} ${Errors}
     !insertmacro ARGUS_TEXT $2 ArgusServiceUpdating
     DetailPrint "$2"
@@ -50,7 +50,7 @@
 !macroend
 
 !macro NSIS_HOOK_PREUNINSTALL
-!if "${BUNDLEID}" == "dev.argus.taskmanager"
+!if "${BUNDLEID}" == "vn.viettask.taskmanager"
   ; An installer that uninstalls before upgrading (the base template offers it;
   ; Argus's upgrade in place) runs the old uninstaller in place (with _?=). A
   ; real uninstall, from Apps or from uninstall.exe, runs a copy from %TEMP%.
@@ -76,14 +76,14 @@
     ; may have deleted the registration and left its files: those go without a
     ; question. --argus-service-remove does only that then, and returns 0.
     ClearErrors
-    ReadRegStr $1 HKLM "SYSTEM\CurrentControlSet\Services\ArgusPrivileged" "ImagePath"
+    ReadRegStr $1 HKLM "SYSTEM\CurrentControlSet\Services\VietTaskPrivileged" "ImagePath"
     ${If} ${Errors}
       ExecWait '"$INSTDIR\${MAINBINARYNAME}.exe" --argus-service-remove'
     ${EndIf}
 
     !insertmacro ARGUS_TEXT $2 ArgusRemoveService
     ClearErrors
-    ReadRegStr $1 HKLM "SYSTEM\CurrentControlSet\Services\ArgusPrivileged" "ImagePath"
+    ReadRegStr $1 HKLM "SYSTEM\CurrentControlSet\Services\VietTaskPrivileged" "ImagePath"
     ${IfNot} ${Errors}
     ${AndIf} ${Cmd} `MessageBox MB_YESNO|MB_ICONQUESTION "$2" /SD IDYES IDYES`
       ClearErrors

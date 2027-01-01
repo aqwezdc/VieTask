@@ -1115,7 +1115,7 @@ mod tests {
         ] {
             assert!(!valid_id(id));
         }
-        assert!(valid_id("dev.argus.taskmanager.admin-test"));
+        assert!(valid_id("vn.viettask.taskmanager.admin-test"));
         for name in ["argus-admin-../../other.exe", r"..\argus-admin.exe", ""] {
             assert!(!image_name(name), "{name}");
         }

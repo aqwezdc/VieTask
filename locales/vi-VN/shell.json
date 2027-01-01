@@ -1,0 +1,134 @@
+{
+  "loadingProcesses": "Đang đọc tiến trình…",
+  "nav": {
+    "expand": "Mở rộng thanh điều hướng",
+    "collapse": "Thu gọn thanh điều hướng",
+    "resize": "Đổi độ rộng thanh điều hướng"
+  },
+  "page": {
+    "processes": "Tiến trình",
+    "performance": "Hiệu năng",
+    "services": "Dịch vụ",
+    "startup": "Khởi động",
+    "network": "Kết nối",
+    "history": "Lịch sử",
+    "components": "Khung theo dõi",
+    "settings": "Cài đặt",
+    "about": "Giới thiệu"
+  },
+  "pageTitle": "{page} (Ctrl+{key})",
+  "elevation": {
+    "admin": "Quản trị viên",
+    "service": "Dịch vụ đặc quyền",
+    "standard": "Người dùng thường"
+  },
+  "interval": {
+    "label": "Tốc độ làm mới",
+    "option": "Mỗi {seconds} giây"
+  },
+  "background": {
+    "notice": {
+      "minimized": "Khi cửa sổ được thu nhỏ, VietTask làm mới mỗi {to} giây thay vì {from} giây để tiết kiệm tài nguyên.",
+      "tray": "Khi VietTask nằm trong khay hệ thống, ứng dụng làm mới mỗi {to} giây thay vì {from} giây để tiết kiệm tài nguyên.",
+      "adjust": "Điều chỉnh",
+      "quiet": "Không nhắc lại"
+    }
+  },
+  "pause": "Tạm dừng cập nhật",
+  "resume": "Tiếp tục cập nhật",
+  "window": {
+    "onTop": "Luôn nằm trên cùng",
+    "onTopOff": "Tắt luôn nằm trên cùng"
+  },
+  "more": {
+    "label": "Thao tác khác",
+    "runTask": "Chạy tác vụ mới…",
+    "fileLock": "Tìm tiến trình đang giữ tệp…",
+    "fileLockDetail": "Hoặc kéo thả tệp",
+    "rules": "Quy tắc tiến trình…",
+    "exportCsv": "Xuất trang hiện tại ra CSV…",
+    "csvFile": "Tệp CSV",
+    "csvSaved": "Đã xuất tệp CSV.",
+    "csvFailed": "Không lưu được tệp CSV. Hãy kiểm tra thư mục có cho ghi không và tệp có đang bị ứng dụng khác dùng không.",
+    "csvRows": {
+      "other": "{count} dòng"
+    }
+  },
+  "details": {
+    "label": "Khung chi tiết",
+    "mode": {
+      "open": "Luôn hiện",
+      "auto": "Hiện khi chọn một tiến trình",
+      "closed": "Ẩn"
+    },
+    "current": "Khung chi tiết: {mode}",
+    "next": "Nhấp để chuyển sang “{mode}”; nhấp chuột phải để chọn"
+  },
+  "search": {
+    "processes": "Tìm theo tên, PID, đường dẫn hoặc dịch vụ",
+    "short": "Tìm kiếm",
+    "clear": "Xóa nội dung tìm",
+    "suggest": {
+      "fields": "Trường để lọc",
+      "values": "Giá trị của {field}:",
+      "hint": "Dấu cách là VÀ, | là HOẶC · Tab để điền",
+      "window": "Tiêu đề cửa sổ",
+      "user": "Người dùng",
+      "port": "Cổng trên máy hoặc từ xa",
+      "address": "Địa chỉ trên máy hoặc từ xa",
+      "account": "Tài khoản đăng nhập",
+      "entry": "Tên mục",
+      "frozen": "Đang đóng băng"
+    }
+  },
+  "viewMode": {
+    "apps": {
+      "label": "Ứng dụng"
+    },
+    "tree": {
+      "label": "Cây"
+    },
+    "list": {
+      "label": "Danh sách"
+    },
+    "treemap": {
+      "label": "Phân bố"
+    }
+  },
+  "status": {
+    "threads": "Luồng",
+    "handles": "Handle",
+    "cached": "Đã lưu đệm",
+    "pagedPool": "Vùng nhớ phân trang",
+    "uptime": "Thời gian hoạt động",
+    "boot": "Bật máy lúc",
+    "availableMemory": "Bộ nhớ còn trống",
+    "dedicated": "Bộ nhớ GPU riêng",
+    "runtime": "Thời lượng pin còn lại",
+    "orderHeld": "Đang giữ thứ tự",
+    "orderHeldHint": "Con trỏ đang nằm trên danh sách tiến trình: các dòng giữ nguyên vị trí trong khi số liệu vẫn cập nhật, và sẽ sắp xếp lại khi con trỏ rời khỏi danh sách.",
+    "paused": "Đã tạm dừng cập nhật",
+    "holdHint": "Giữ Ctrl ở trang Tiến trình hoặc Hiệu năng để tạm dừng nhanh",
+    "interval": "Cập nhật mỗi {seconds} giây",
+    "version": "v{version}",
+    "versionHint": "VietTask {version} · {build}\nNhấp để xem có gì mới trong phiên bản này; nhấp chuột phải để sao chép số phiên bản"
+  },
+  "star": {
+    "title": "Tặng sao cho VietTask trên GitHub",
+    "body": "VietTask miễn phí và có mã nguồn mở. Một ngôi sao trên GitHub giúp nhiều người biết đến dự án hơn và tiếp sức cho việc phát triển.",
+    "open": "Tặng sao trên GitHub",
+    "quiet": "Không nhắc lại",
+    "settings": "Mở Cài đặt"
+  },
+  "portable": {
+    "title": "Đây là bản chạy ngay, không cần cài",
+    "body": "Bản chạy ngay không tự cập nhật, không có lối tắt trong menu Start và không có mục gỡ cài đặt trong Windows. Nếu bạn đã bật dịch vụ đặc quyền, khởi động cùng quyền quản trị hoặc thay thế Task Manager, hãy tắt chúng trong Cài đặt trước khi xóa tệp chạy. Nên dùng bản cài đặt cho nhu cầu hằng ngày (cài đặt và lịch sử vẫn được giữ).",
+    "website": "Tải từ trang web",
+    "github": "Tải từ GitHub"
+  },
+  "pickWindow": {
+    "label": "Tìm tiến trình của một cửa sổ",
+    "hint": "Nhấn giữ và kéo vào một cửa sổ rồi thả ra để tìm tiến trình của nó",
+    "dragNotice": "Nhấn giữ rồi kéo dấu chữ thập vào cửa sổ cần tìm, sau đó thả ra để tìm tiến trình của nó."
+  }
+}

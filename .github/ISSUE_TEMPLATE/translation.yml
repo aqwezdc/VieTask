@@ -34,6 +34,7 @@ body:
         - Italiano (it-IT)
         - עברית (he-IL)
         - Українська (uk-UA)
+        - Tiếng Việt (vi-VN)
         - العربية (ar-SA)
         - 简体中文 (zh-CN)
     validations:

@@ -1,8 +1,8 @@
 {
-  "productName": "Argus",
+  "productName": "VietTask",
   "version": "0.10.1",
-  "identifier": "dev.argus.taskmanager",
-  "publisher": "Argus contributors",
+  "identifier": "vn.viettask.taskmanager",
+  "publisher": "VietTask",
   "copyright": "© 2026 Argus contributors",
   "homepage": "https://argustask.com",
   "community": {
